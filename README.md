@@ -1,93 +1,218 @@
-# CoffeeRobot
+__Table of Contents__
 
+[[_TOC_]]
 
+# 1. Introduction
 
-## Getting started
+__RoboDK Stations__ contains the [RoboDK][robodk] _station files_ that students
+are to use as the basis of their assignment. These station files (also known as
+_RDK files_) are specific to a particular robot / coffee cart combination. This
+repository also contains supporting files that student will need to refer to in
+order to successfully complete the assignment.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+# 2. Warnings
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+It is of __UTMOST IMPORTANCE__ that students use the station file corresponding
+to the coffee cart apparatus to which they have been assigned. Failure to do so
+will result in differences in behaviour when running code offline (that is, in
+simulation only) and online (when the motion of both the virtual and physical
+robot is synchronised).
 
-## Add your files
+This is likely to result in damage to both the robot and tooling due to slight
+variations in the location of fixtures across the three carts.
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+In order to reduce the chances that students will select the incorrect station
+file, the name of each cart is prominently displayed in multiple locations on
+the cart itself. Station files have then been named after the coffee cart
+apparatus to which they pertain.
 
-```
-cd existing_repo
-git remote add origin https://eng-git.canterbury.ac.nz/smo197/coffeerobot.git
-git branch -M main
-git push -uf origin main
-```
+| Cart Name | Station File     | Robot Details                |
+| --------- | -----------------| ---------------------------- |
+| Robot 1   | Robot_1_2025.rdk | UR5 serial number 2019350471 |
+| Robot 2   | Robot_2_2025.rdk | UR5 serial number 2020350569 |
+| Robot 3   | Robot_3_2025.rdk | UR5 serial number 2023350546 |
 
-## Integrate with your tools
+# 3. Robot Programs
 
-- [ ] [Set up project integrations](https://eng-git.canterbury.ac.nz/smo197/coffeerobot/-/settings/integrations)
+In addition to an accurate model of the coffee cart after which it is named,
+each station file also contains a number of so-called _robot programs_.
 
-## Collaborate with your team
+## 3.1. Tool Programs
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+The first group of robot programs comprise those that students may use to
+perform certain real-world tasks, specifically:
 
-## Test and Deploy
+ - Changing robot tools
+ - Actuating robot tools
+ - Actuating cart fixtures
 
-Use the built-in continuous integration in GitLab.
+This group of robot programs are located in the _Tool_Programs_ directory of
+the RoboDK station tree.
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+If called when online - that is, when a TCP/IP socket connection has been
+established between the laboratory computer running RoboDK and the physical
+robot - these programs will result in synchronous changes to the state of the
+coffee cart apparatus in both simulation and the real world. This includes
+movement of the robot, actuation of cart fixtures, and so on. If called when
+offline, only the state of the simulation will change.
 
-***
+> [!important]
+> Tool programs within the RoboDK station tree are not designed to be called
+> from Python. Their purpose is to aid students in making the most of their
+> allocated time on the robots by providing a means to quickly change tools,
+> actuate fixtures, et cetera. Students must use methods from the _tools_ class
+> to perform these actions from Python. See the [Tools Class](#5-tools-class)
+> section below for details.
 
-# Editing this README
+## 3.2. Visual Programs
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+The second group of programs only change the state of the simulation, and have
+no real-world effect whether they are called when online or offline. A classic
+example of this type of program is the one that may be used to reset the state
+of the simulation when things go awry.
 
-## Suggestions for a good README
+This group of programs are located in the _Visual_Programs_ directory of the
+RoboDK station tree.
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+> [!important]
+> Despite the fact that the visual programs have no real-world effect, if they
+> are to be called from code that is running online, they must have their "Run
+> on Robot" property set to true, otherwise RoboDK will throw an error. To set
+> the property, right-click on the visual program in the station tree and check
+> the "Run on Robot" box.
 
-## Name
-Choose a self-explaining name for your project.
+# 4. Python Programs
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+__RoboDK Stations__ also contains two example Python programs. These are
+intended to provide students with a framework to use as the basis for their own
+code, and to serve as an introduction to the RoboDK [Python API][python_api].
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+These Python programs may be called when online or offline. Note however that
+these programs will have a different effect run on the laboratory computers
+directly connected to the robot / coffee cart. This includes the program that
+requests a Modbus Ethernet server daemon to provide the current scale weight
+(grams), or to tare (zero) the scale. It is only when called from a computer
+that is on the same network as the scales that the daemon is able to respond
+to such requests.
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+## 4.1. robodk_basics
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+Before attempting to run the _robodk_basics_ module, it is important to clarify
+if the intent is to run offline or online.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+If the intent is to run online, the first step is to change the run mode on
+line 102 to _RUNMODE_RUN_ROBOT_.
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+Next, establish a TCP/IP socket connection between the laboratory computer
+running RoboDK and the physical robot by selecting _Connect -> Connect robot_
+from the RoboDK menu bar. A small docked window titled _Connection to UR5_ will
+then appear below the station tree. From within this window, press the
+_Connect_ button and wait for the _Connection status_ bar display to change
+from _disconnected_ to _connected_. Once the _Connection status_ bar has turned
+green, press the _Get Position_ button to synchronise the position of the
+simulated robot with the physical robot. The module is now ready to be run -
+simply right-click on it in the station tree and select _Run on Robot_ to run
+online.
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+If instead the intent is to run offline, the first step is to change the run
+mode on line 102 to _RUNMODE_SIMULATE_.
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+Next, close the TCP/IP socket connection between the laboratory computer
+running RoboDK and the physical robot by pressing the _Disconnect_ button in
+the _Connection to UR5_ window. The module is now ready to be run - simply
+right-click on it in the station tree and select _Run_ to run offline.
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+Irrespective of whether the intent is to run the _robodk_basics_ module offline
+or online, it is called in the same manner.
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+        C:\RoboDK\Python-Embedded\python C:\<path>\robodk_basics.py
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+Be sure to replace `<path>` with the path to the module.
 
-## License
-For open source projects, say how it is licensed.
+> [!tip]
+> Copy the Python examples to `C:\RoboDK\Python-Embedded\` to avoid having to
+> type the path.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+## 4.2. robodk_scale
+
+Before attempting to run the _robodk_scales_ module, there are two operations
+that must first be performed. The first is to ensure that the requirements of
+the __modbus_scale_client__ repository upon which _robodk_scales_ depends have
+been satisfied.
+
+The simplest way to ensure that the dependencies are installed correctly is to
+use [pip][pip] to install the package.
+
+        C:\> C:\RoboDK\Python-Embedded\python -m pip install modbus-scale-client
+
+This will install the required packages to:
+
+        C:\RoboDK\Python-Embedded\Lib\site-packages\
+
+_robodk_scales_ may then called in the same manner as _robodk_basics_.
+
+        C:\RoboDK\Python-Embedded\python C:\<path>\robodk_scales.py
+
+# 5. Tools Class
+
+The _tools_ class contains methods that replicate the functionality of the tool
+programs located within the RoboDK station tree. It includes methods to attach
+and detach tools, as well as actuate tools and cart fixtures. In the case of
+the former, left and right hand versions have been provided so that students
+may select the method that best matches the current robot configuration.
+
+See the _robodk_basics_ module for an example of how to include the _tools_
+class and use the methods it contains.
+
+# 6. Points Spreadsheet
+
+The _points_ Excel spreadsheet contains the Cartesian coordinates of the world
+and local frame origins of coffee cart fixtures, as well as the coordinates of
+functional points within each fixture's local frame.
+
+As was the case with the RoboDK station files, it is of __UTMOST IMPORTANCE__
+that students use the point coordinates from the sheet corresponding to the
+coffee cart apparatus to which they have been assigned. This is because the
+location of points differ slightly between the three carts.
+ 
+1. Column "A". Contains a numeric key that uniquely identifies every point
+within the spreadsheet. This key is used in the [Lab Frames](#7-lab-frames)
+document as the point descriptor.
+
+2. Column "B" indicates if the point coordinates are in the
+world or local frame.
+
+3. Column "C" indicates if the point is the origin of the frame.
+
+4. Columns "E" through "G". Contain the point Cartesian coordinates.
+
+5. Column "H". Contains a brief description of the point location.
+
+> [!note]
+> Key points 63 and 64 are unique in that they contain geometry data for the
+> _rancilio_tool_, rather than point coordinates.
+
+# 7. Lab Frames
+
+The _lab frames_ file contains images that illustrate the location of each key
+point listed within the _points_ spreadsheet.
+
+# 8. Documentation
+
+Code has been documented using [Doxygen][doxygen].
+
+# 9. License
+
+__RoboDK Stations__ is released under the [GNU General Public License][gpl].
+
+# 10. Authors
+
+Code by Rodney Elliott, <rodney.elliott@canterbury.ac.nz>
+
+Lab frames file by Kailan Paul, <kailan.paul@canterbury.ac.nz>
+
+[robodk]: https://robodk.com
+[python_api]: https://robodk.com/doc/en/PythonAPI/index.html
+[pip]: https://pypi.org/project/pip/
+[doxygen]: https://www.doxygen.nl
+[gpl]: https://www.gnu.org/licenses/gpl-3.0.html
