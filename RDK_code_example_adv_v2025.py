@@ -25,15 +25,14 @@ tls = tools.Tools(RDK)
 J_intermediatepoint = [-139.034020, -77.862852, -123.118833, -68.988563, 89.998268, 3.296280]
 
 # define an HT for a pose in the world frame, near the cup dispenser. This could be something calculated or copied from the RoboDK GUI
-# T_nearcupdispenser_np = np.array([[ -0.288352,     0.481536,    -0.827633,  -422.157000 ],
-#                                   [  0.922363,     0.371767,    -0.105054,  -151.004000 ],
-#                                   [  0.257100,    -0.793670,    -0.551351,   232.946000 ],
-#                                   [  0.000000,     0.000000,     0.000000,     1.000000 ]])
-
 T_nearcupdispenser_np = np.array([[ -0.288352,     0.481536,    -0.827633,  -422.157000 ],
                                   [  0.922363,     0.371767,    -0.105054,  -151.004000 ],
                                   [  0.257100,    -0.793670,    -0.551351,   232.946000 ],
                                   [  0.000000,     0.000000,     0.000000,     1.000000 ]])
+
+
+
+
 
 # convert numpy array into an RDK matrix
 T_nearcupdispenser = rm.Mat(T_nearcupdispenser_np.tolist())
@@ -62,9 +61,3 @@ tls.mazzer_tool_detach_r_ati()
 
 # go back home
 UR5.MoveJ(RDK.Item("Home_R", ITEM_TYPE_TARGET), True)
-
-
-[    -0.000000,    -1.000000,    -0.000000,   486.750000 ;
-     -1.000000,     0.000000,    -0.000000,  -109.300000 ;
-      0.000000,     0.000000,    -1.000000,   532.760000 ;
-      0.000000,     0.000000,     0.000000,     1.000000 ];
