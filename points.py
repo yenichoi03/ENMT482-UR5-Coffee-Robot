@@ -48,19 +48,26 @@ def coordinateFrameMatrix(F1P1, F1P2, F1P3, F2P1, F2P2, F2P3):
 
     return R_F1_F2
 
+
+def coordinateFrameMatrix3point(F1P1, F1P2, F1P3):
+    """
+    Converts from one coordinate system to another assuming you know which points to correctly plug in for the direction vector of the new system
+    """
+    X_F2_F1 = ((F1P2 - F1P1)/(la.norm(F1P2 - F1P1))).reshape(-1,1)# the x axis transformation of frame 2 in terms of frame 1 
+    # print(f"X transform : {X_F2_F1}")
+    Y_F2_F1 = ((F1P3 - F1P1)/(la.norm(F1P3 - F1P1))).reshape(-1,1)
+    # print(f"Y transform : {Y_F2_F1}")
+    Z_F2_F1 = (la.cross(Y_F2_F1.T, X_F2_F1.T)).T
+    # print(f"Y transform : {Z_F2_F1}")
+
+    F2_transform = np.concatenate((X_F2_F1, Y_F2_F1, Z_F2_F1), axis=1)
+    # print (f"Rotation matrix: {F2_transform}")
+    return F2_transform
+
+
+
 points = get_points()
 
-rotation  = coordinateFrameMatrix(points[23], points[21], points[22], points[5], points[3], points[4])
-
-transform = np.zeros((4,4))
-
-transform[0:3,0:3] = rotation
-
-transform[0:3,3:] = points[3].reshape(-1,1)
-
-transform[-1:-1] = 1 
-
-print (points[23] @ rotation + points[3]) 
-
+Rotation_mazzer_world  = coordinateFrameMatrix3point(points[3], points[4], points[5])
 
 
