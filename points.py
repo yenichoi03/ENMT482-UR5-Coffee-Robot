@@ -57,8 +57,10 @@ transform = np.zeros((4,4))
 transform[0:3,0:3] = rotation
 
 transform[0:3,3:] = points[3].reshape(-1,1)
-print(points[3].reshape(-1,1))
 
-print(transform)
+transform[-1:-1] = 1 
+
+print (points[23] @ rotation + points[3]) 
+
 
 
