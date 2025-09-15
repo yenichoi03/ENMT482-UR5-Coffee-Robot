@@ -112,8 +112,9 @@ def coordinateFrameMatrix2point(F1P1, F1P2, F2P1, F2P2 , rotation_axis = 0):
 
     cos_theta = (vector_a.T @ vector_b / (la.norm(vector_b) * la.norm(vector_a)))
     # print(cos_theta)
-    theta = np.arccos(cos_theta[0,0])
-    return (theta * 180 /np.pi)
+    theta = np.arccos(cos_theta[0,0]) * 180 / np.pi
+    F2_transform = get_rotation_matrix('z', theta)
+    return F2_transform
 
 
 def HomogeneousTransform(rotation_F2_F1: np.ndarray , translation_F2_F1: np.ndarray) -> np.ndarray:
@@ -126,11 +127,11 @@ def HomogeneousTransform(rotation_F2_F1: np.ndarray , translation_F2_F1: np.ndar
     transform = np.zeros((4,4))
     transform[0:3,0:3] = rotation_F2_F1
     transform[-1,-1] = 1
-    print (translation_F2_F1)
+    # print (translation_F2_F1)
     transform[0:3,3] = translation_F2_F1.T
     # print(f"waa{ transform[0:3,3]}")
-    print(f"transform matrix: ")
-    print(transform)
+    # print(f"transform matrix: ")
+    # print(transform)
     return transform 
 
 def resize3to4(point):
@@ -143,19 +144,22 @@ def resize3to4(point):
 
 points = get_points()
 
-# Rotation_mazzer_world  = coordinateFrameMatrix3point(points[3], points[4], points[5])
+Rotation_mazzer_world  = coordinateFrameMatrix3point(points[3], points[4], points[5])
 
-# T_mazzer_world = HomogeneousTransform(Rotation_mazzer_world, points[3])
+Rotation_mazzerscale_world = coordinateFrameMatrix2point(points[6], points[7], points[27], points[28] , rotation_axis = 0)
 
-# point_23 = resize3to4(points[23])
+T_mazzer_world = HomogeneousTransform(Rotation_mazzer_world, points[3])
+
+T_mazzerscale_world = HomogeneousTransform(Rotation_mazzerscale_world.T, points[6])
+
+point_23 = resize3to4(points[23])
+point_28 = resize3to4(points[28])
 
 
 
 # print(point_23)
 
 # print(T_mazzer_world @ point_23)
-
-print(coordinateFrameMatrix2point(points[6], points[7], points[27], points[28] , rotation_axis = 0))
-
+print(T_mazzerscale_world @ point_28)
 # print(f"39->40{points[40]-points[39]}")
 # print(f"7->8{points[8]-points[7]}")
