@@ -97,7 +97,7 @@ def coordinateFrameMatrix3point(F1P1, F1P2, F1P3):
     # print(f"Y transform : {Z_F2_F1}")
 
     F2_transform = np.concatenate((X_F2_F1, Y_F2_F1, Z_F2_F1), axis=1)
-    print (f"Rotation matrix: {F2_transform}")
+    # print (f"Rotation matrix: {F2_transform}")
     return F2_transform
 
 
