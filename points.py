@@ -117,7 +117,7 @@ def coordinateFrameMatrix2point(F1P1, F1P2, F2P1, F2P2 , rotation_axis = 0):
     return F2_transform
 
 
-def HomogeneousTransform(rotation_F2_F1: np.ndarray , translation_F2_F1: np.ndarray) -> np.ndarray:
+def HT(rotation_F2_F1: np.ndarray , translation_F2_F1: np.ndarray) -> np.ndarray:
     """
     Takes a rotation matrix and translation vector for moving from frame 1 to frame 2
 
@@ -142,24 +142,23 @@ def resize3to4(point):
     return resize
 
 
-points = get_points()
+# points = get_points()
 
-Rotation_mazzer_world  = coordinateFrameMatrix3point(points[3], points[4], points[5])
+# Rotation_mazzer_world  = coordinateFrameMatrix3point(points[3], points[4], points[5])
 
-Rotation_mazzerscale_world = coordinateFrameMatrix2point(points[6], points[7], points[27], points[28] , rotation_axis = 0)
+# Rotation_mazzerscale_world = coordinateFrameMatrix2point(points[6], points[7], points[27], points[28] , rotation_axis = 0)
 
-T_mazzer_world = HomogeneousTransform(Rotation_mazzer_world, points[3])
+# T_mazzer_world = HomogeneousTransform(Rotation_mazzer_world, points[3])
 
-T_mazzerscale_world = HomogeneousTransform(Rotation_mazzerscale_world.T, points[6])
+# T_mazzerscale_world = HomogeneousTransform(Rotation_mazzerscale_world.T, points[6])
 
-point_23 = resize3to4(points[23])
-point_28 = resize3to4(points[28])
+# print(np.round(T_mazzerscale_world, 3))
 
 
 
 # print(point_23)
 
 # print(T_mazzer_world @ point_23)
-print(T_mazzerscale_world @ point_28)
+# print(T_mazzerscale_world @ point_28)
 # print(f"39->40{points[40]-points[39]}")
 # print(f"7->8{points[8]-points[7]}")

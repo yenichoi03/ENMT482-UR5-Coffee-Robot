@@ -50,44 +50,63 @@ def X_rotation(theta_x):
                         ])
     return rotation
 
-
-
 #----------------------------------------
-# Retrieving Robot Coordinates
+# Joint Point Defintion
 #----------------------------------------
 
-# file = pd.read_excel('points.xlsx', sheet_name = 'robot_3')
-
-coords = points.get_points()
-
-
-
-
-
-
-
-
-
-
-# mazzerscale
-Rotation_mazzerscale_world = points.coordinateFrameMatrix2point(coords[6], coords[7], coords[27], coords[28] , rotation_axis = 0)
-T_mazzerscale_world = points.HomogeneousTransform(Rotation_mazzerscale_world.T, coords[6])
-
-# mazzertool
-mazzertool_rotation = points.get_rotation_matrix('z', 50)
-T_mazzerpointer_mastertool = points.HomogeneousTransform(mazzertool_rotation, coords[51])
-
-T_mazzerlockleverright_mazzerscale = points.HomogeneousTransform(np.identity(3), coords[31])
-
-T_point_A_np = T_mazzerscale_world @ T_mazzerlockleverright_mazzerscale @ la.inv(T_mazzerpointer_mastertool)
-
-T_point_A = rm.Mat(T_point_A_np.tolist())
-
-print(T_point_A_np)
 J_intermediatepoint = [-11.021151, -108.791889, -88.973377, -72.233102, 89.999439, -156.021151]
 
 
-print(f"point A: {T_point_A}")
+
+#----------------------------------------
+# Homogeneous Transforms Calculations
+#----------------------------------------
+
+# file = pd.read_excel('points.xlsx', sheet_name = 'robot_3')
+# coords = points.get_points()
+
+# Mazzer Transform in UR Coordinates
+UR_T_MZR = np.array([[ 8.620e-01,  2.070e-01, -4.630e-01,  5.021e+02],
+                    [ 5.070e-01, -3.530e-01,  7.860e-01, -4.204e+02],
+                    [ 0.000e+00,  9.120e-01,  4.090e-01,  3.174e+02],
+                    [ 0.000e+00,  0.000e+00,  0.000e+00,  1.000e+00]])
+
+# Mazzer Scale Transform in UR Coordinates
+UR_T_MZRSCL = np.array([[   0.492,    0.871,    0.,     440.9  ],
+                        [  -0.871,    0.492,   0.,    -274.4  ],
+                        [   0.,       0.,       1.,      41.7  ],
+                        [   0.,       0.,       0.,       1.   ]])
+
+# Mazzer tool in TCP coordinates
+TCP_T_MT = points.HT(Z_rotation(-50),np.zeros((3,1)))
+
+# Mazzer lock left locked position in mazzer scale coordinates
+MZRSCL_T_PB_CLOSE = points.HT(np.array([[1,0,0],[0,-1,0],[0,0,-1],]), np.array([[31.5,21.53,-10]]).T)
+
+# Push button in the mazzer tool coordinates
+MT_T_PB = points.HT(np.identity(3), (np.array([[0,0,103]])).T)
+
+MZRSCL_T_PB_OPEN = points.HT(np.array([[1,0,0],[0,-1,0],[0,0,-1],]), np.array([[0,21.53,-10]]).T)
+
+#----------------------------------------
+# HT Point Calculation
+#----------------------------------------
+
+T_point_A_np = UR_T_MZRSCL @ MZRSCL_T_PB_CLOSE @ la.inv(MT_T_PB) @ la.inv(TCP_T_MT)
+
+T_point_B_np = UR_T_MZRSCL @ MZRSCL_T_PB_OPEN @ la.inv(MT_T_PB) @ la.inv(TCP_T_MT)
+
+
+
+
+#----------------------------------------
+# HT Point Conversion
+#----------------------------------------
+
+T_point_A = rm.Mat(T_point_A_np.tolist())
+
+T_point_B = rm.Mat(T_point_B_np.tolist())
+
 #----------------------------------------
 # Set up Robot
 #----------------------------------------
@@ -100,20 +119,24 @@ UR5 = RDK.Item("UR5", ITEM_TYPE_ROBOT)
 tls = tools.Tools(RDK)
 
 
+#----------------------------------------
+# Reset Robot
+#----------------------------------------
 
-# reset the sim
 robot_program = RDK.Item("Reset_Simulation_R", ITEM_TYPE_PROGRAM)
 robot_program.RunCode()
 robot_program.WaitFinished()
 
-#start code here
+#----------------------------------------
+# Start Code here
+#----------------------------------------
 
 #pick up mazzer tool
 tls.mazzer_tool_attach_r_ati()
 
 time.sleep(1)
 
-###### Task A ######
+###### Task B ######
 
 UR5.MoveJ(J_intermediatepoint, blocking=True)
 
@@ -121,7 +144,6 @@ time.sleep(1)
 
 UR5.MoveL(T_point_A, blocking=False)
 
-# [    -0.968397,     0.249412,     0.000026,   394.267550 ;
-#       0.249412,     0.968397,    -0.000015,   298.130142 ;
-#      -0.000029,    -0.000008,    -1.000000,   365.549240 ;
-#       0.000000,     0.000000,     0.000000,     1.000000 ];
+time.sleep(1)
+
+UR5.MoveL(T_point_B, blocking=False)
