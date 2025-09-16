@@ -82,12 +82,12 @@ UR_T_MZRSCL = np.array([[   0.492,    0.871,    0.,     440.9  ],
 TCP_T_MT = points.HT(Z_rotation(-50),np.zeros((3,1)))
 
 # Mazzer lock left locked position in mazzer scale coordinates
-MZRSCL_T_PB_CLOSE = points.HT(np.array([[0,0,-1],[0,1,0],[1,0,0],]), np.array([[31.5,-59.53,-15]]).T)
+MZRSCL_T_PB_CLOSE = points.HT(np.array([[0,0,1],[1,0,0],[0,1,0],]).T, np.array([[31.5,-59.53,-15]]).T)
 
 # Push button in the mazzer tool coordinates
 MT_T_PB = points.HT(np.identity(3), (np.array([[0,0,103]])).T)
 
-MZRSCL_T_PB_OPEN = points.HT(np.array([[1,0,0],[0,-1,0],[0,0,-1],]), np.array([[0,21.53,-10]]).T)
+MZRSCL_T_PB_OPEN = points.HT(np.array([[0,0,1],[1,0,0],[0,1,0],]).T, np.array([[31.5,-59.53 ,-15]]).T)
 
 #----------------------------------------
 # HT Point Calculation
@@ -133,17 +133,17 @@ robot_program.WaitFinished()
 #----------------------------------------
 
 #pick up mazzer tool
-tls.mazzer_tool_attach_r_ati()
+tls.mazzer_tool_attach_l_ati()
 
-time.sleep(3)
+time.sleep(1)
 
 ###### Task B ######
 
-# UR5.MoveJ(J_intermediatepoint2, blocking=True)
+UR5.MoveJ(J_intermediatepoint2, blocking=True)
 
 # time.sleep(1)
 
-# UR5.MoveL(T_point_A, blocking=False)
+UR5.MoveL(T_point_A, blocking=False)
 
 # time.sleep(1)
 
