@@ -45,8 +45,8 @@ def X_rotation(theta_x):
 
     theta_rads = theta_x * pi / 180 
     rotation = np.array([[1,               0,               0],
-                        [0,  cos(theta_rads), sin(theta_rads)],
-                        [0, -sin(theta_rads), cos(theta_rads)],
+                        [0,  cos(theta_rads), -sin(theta_rads)],
+                        [0, sin(theta_rads), cos(theta_rads)],
                         ])
     return rotation
 
@@ -55,7 +55,7 @@ def X_rotation(theta_x):
 #----------------------------------------
 
 J_intermediatepoint = [-11.021151, -108.791889, -88.973377, -72.233102, 89.999439, -156.021151]
-J_intermediatepoint2 = [97.085008, -62.363428, 106.204833, -45.877177, -22.533252, -245.673500]
+J_intermediatepoint2 = [102.045953, -59.293004, 103.190639, -43.897636, -17.344047, -37.820000]
 
 
 
@@ -82,20 +82,23 @@ UR_T_MZRSCL = np.array([[   0.492,    0.871,    0.,     440.9  ],
 TCP_T_MT = points.HT(Z_rotation(-50),np.zeros((3,1)))
 
 # Mazzer lock left locked position in mazzer scale coordinates
-MZRSCL_T_PB_CLOSE = points.HT(np.array([[0,0,1],[1,0,0],[0,1,0],]).T, np.array([[31.5,-59.53,-15]]).T)
+MZRSCL_T_PB_CLOSE = points.HT(np.array([[-1,0,0],[0,0,1],[0,1,0]]).T, np.array([[41.5,-59.53, -15]]).T)
+
+PB_T_PB_ANGLE = points.HT(X_rotation(30), (np.zeros(3)).T)
 
 # Push button in the mazzer tool coordinates
 MT_T_PB = points.HT(np.identity(3), (np.array([[0,0,103]])).T)
 
-MZRSCL_T_PB_OPEN = points.HT(np.array([[0,0,1],[1,0,0],[0,1,0],]).T, np.array([[31.5,-59.53 ,-15]]).T)
+MZRSCL_T_PB_OPEN = points.HT(np.array([[-1,0,0],[0,0,1],[0,1,0]]).T, np.array([[-20.5,-59.53 ,-15]]).T)
+
 
 #----------------------------------------
 # HT Point Calculation
 #----------------------------------------
 
-T_point_A_np = UR_T_MZRSCL @ MZRSCL_T_PB_CLOSE @ la.inv(MT_T_PB) @ la.inv(TCP_T_MT)
+T_point_A_np = UR_T_MZRSCL @ MZRSCL_T_PB_CLOSE @ PB_T_PB_ANGLE @ la.inv(MT_T_PB) @ la.inv(TCP_T_MT)
 
-T_point_B_np = UR_T_MZRSCL @ MZRSCL_T_PB_OPEN @ la.inv(MT_T_PB) @ la.inv(TCP_T_MT)
+T_point_B_np = UR_T_MZRSCL @ MZRSCL_T_PB_OPEN @ PB_T_PB_ANGLE @ la.inv(MT_T_PB) @ la.inv(TCP_T_MT)
 
 
 
@@ -141,9 +144,13 @@ time.sleep(1)
 
 UR5.MoveJ(J_intermediatepoint2, blocking=True)
 
-# time.sleep(1)
+time.sleep(1)
 
 UR5.MoveL(T_point_A, blocking=False)
+
+time.sleep(1)
+
+UR5.MoveL(T_point_B, blocking=False)
 
 # time.sleep(1)
 
