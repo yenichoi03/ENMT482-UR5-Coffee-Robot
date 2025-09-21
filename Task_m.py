@@ -10,6 +10,9 @@ from robodk.robolink import *
 import robodk.robomath as rm
 
 import tools
+import points 
+
+
 
 THETA = (90 * pi) / 180
 # ----------------------------------------
@@ -62,11 +65,9 @@ def X_rotation(theta_x):
 # ----------------------------------------
 # Intermediate Point
 # ----------------------------------------
-
-CS_Prime_IntermediatePoint = [-90, 142, 0, 1]
-
-
-
+loc_pt_19 = np.array([-9.60, 70.80, -38.70]).T  
+loc_pt_18 = np.array([-10.70, 70.70, -72.30]).T
+t_offset = np.array([-589.90, -221.10, 212.90]).T   # Translation offset from CD_PRIME to UR base
 # ----------------------------------------
 # Homogeneous Transforms Calculations
 # ----------------------------------------
@@ -89,39 +90,47 @@ UR_T_CS = np.array([[0, 0, -1, -590],
                     [1, 0, 0, 212], 
                     [0, 0, 0, 1]])
 
+CDPRIME_T_pt19 = points.HT(np.array([[0,0,-1],[0,1,0],[1,0,0]]).T, loc_pt_19)
+CDPRIME_T_pt18 = points.HT(np.array([[0,0,-1],[0,1,0],[1,0,0]]).T, loc_pt_18)
+
+# Transform from CD_PRIME to UR frame
+UR_T_CSPrime = points.HT(CD_PRIME_T_CD[:3,:3], np.zeros((3,1)))
+
+# Add the offset in UR frame
+UR_offset = points.HT(np.eye(3), t_offset)
+
 # ----------------------------------------
-# HT Point Conversion
+# HT Point Calculation 
 # ----------------------------------------
+CSPrime_pt_19_HT = UR_T_CS @ UR_T_CSPrime @ CDPRIME_T_pt19 @ UR_offset
+CSPrime_pt_18_HT = UR_T_CS @ UR_T_CSPrime @ CDPRIME_T_pt18 @ UR_offset
+
+CSPrime_pt_19_RDK = rm.Mat(CSPrime_pt_19_HT.tolist())
+CSPrime_pt_18_RDK = rm.Mat(CSPrime_pt_18_HT.tolist())
 
 
 # ----------------------------------------
-# Set up Robot
+# Set Up Robot
 # ----------------------------------------
 RDK = Robolink()
 RDK.setRunMode(RUNMODE_SIMULATE)
 UR5 = RDK.Item("UR5", ITEM_TYPE_ROBOT)
-
 tls = tools.Tools(RDK)
 
-# ----------------------------------------
-# Reset Robot
-# ----------------------------------------
 robot_program = RDK.Item("Reset_Simulation_R", ITEM_TYPE_PROGRAM)
 robot_program.RunCode()
 robot_program.WaitFinished()
 
 # ----------------------------------------
-# Start Code here
+# Task M
 # ----------------------------------------
 
-# pick up mazzer tool
 tls.mazzer_tool_attach_l_ati()
-
 time.sleep(1)
 
-###### Task B ######
+###### Task M ######
 
-UR5.MoveJ(IntermediatePoint, blocking=True)
+UR5.MoveJ(CSPrime_pt_19_RDK, blocking=True)
 
 # time.sleep(1)
 
