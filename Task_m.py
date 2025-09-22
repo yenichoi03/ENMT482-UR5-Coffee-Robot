@@ -14,7 +14,7 @@ import points
 
 
 
-THETA = (90 * pi) / 180
+THETA = np.deg2rad(90)
 # ----------------------------------------
 # Rotation Matrices
 # ----------------------------------------
@@ -65,48 +65,51 @@ def X_rotation(theta_x):
 # ----------------------------------------
 # Intermediate Point
 # ----------------------------------------
-loc_pt_19 = np.array([-9.60, 70.80, -38.70]).T  
-loc_pt_18 = np.array([-10.70, 70.70, -72.30]).T
+J_pt = [-136.50, -105.00, -135.88, 50.83, 49.03, -139.79]
+
+CD_P_SHUT = np.array([-9.60, 70.80, -38.70]).T  
+CD_P_OPEN = np.array([-10.70, 70.70, -72.30]).T
 t_offset = np.array([-589.90, -221.10, 212.90]).T   # Translation offset from CD_PRIME to UR base
+
+
 # ----------------------------------------
 # Homogeneous Transforms Calculations
 # ----------------------------------------
 
-# Cup dispenser prime in cup dispenser coordinates
-CD_T_CD_PRIME = np.array([[0, 0, 1, 0], 
-                          [0, 1, 0, 0], 
-                          [-1, 0, 0, 0], 
-                          [0, 0, 0, 1]])
-
-# Cup dispenser prime in cup dispenser coordinates
-CD_PRIME_T_CD = np.array([[0, 0, -1, 0], 
-                          [0, 1, 0, 0], 
-                          [1, 0, 0, 0], 
-                          [0, 0, 0, 1]])
-
 # Cup dispenser in UR coordinates
-UR_T_CS = np.array([[0, 0, -1, -590], 
-                    [0, 1, 0, -221], 
-                    [1, 0, 0, 212], 
-                    [0, 0, 0, 1]])
+UR_T_CD = np.array([[0, 0, -1, -589.90],
+                    [0, 1,  0, -221.10],
+                    [1, 0,  0,  212.90],
+                    [0, 0,  0,    1.   ]])
 
-CDPRIME_T_pt19 = points.HT(np.array([[0,0,-1],[0,1,0],[1,0,0]]).T, loc_pt_19)
-CDPRIME_T_pt18 = points.HT(np.array([[0,0,-1],[0,1,0],[1,0,0]]).T, loc_pt_18)
+# Cup dispenser prime in cup dispenser coordinates
+CD_T_CD_PRIME = np.array([[0, 0, 1, 0],
+                          [0, 1, 0, 0],
+                          [-1,0, 0, 0],
+                          [0, 0, 0, 1]])
+
+# Cup dispenser prime in cup dispenser coordinates
+CD_PRIME_T_CD = np.array([[0, 0, -1, 0],
+                          [0, 1,  0, 0],
+                          [1, 0,  0, 0],
+                          [0, 0,  0, 1]])
+
+# Mazzer tool in TCP coordinates
+TCP_T_MT = points.HT(Z_rotation(-50),np.zeros((3,1)))
+
+CD_PRIME_T_SHUT = points.HT(np.array([[0,0,1],[0,1,0],[-1,0,0]]).T, CD_P_SHUT) # Need to check the rotation matrices of this
+CD_PRIME_T_OPEN = points.HT(np.array([[0,0,1],[0,1,0],[-1,0,0]]).T, CD_P_OPEN)
 
 # Transform from CD_PRIME to UR frame
-UR_T_CSPrime = points.HT(CD_PRIME_T_CD[:3,:3], np.zeros((3,1)))
+UR_T_CD_PRIME = points.HT(CD_PRIME_T_CD[:3,:3], t_offset)
 
-# Add the offset in UR frame
-UR_offset = points.HT(np.eye(3), t_offset)
 
 # ----------------------------------------
 # HT Point Calculation 
 # ----------------------------------------
-CSPrime_pt_19_HT = UR_T_CS @ UR_T_CSPrime @ CDPRIME_T_pt19 @ UR_offset
-CSPrime_pt_18_HT = UR_T_CS @ UR_T_CSPrime @ CDPRIME_T_pt18 @ UR_offset
 
-CSPrime_pt_19_RDK = rm.Mat(CSPrime_pt_19_HT.tolist())
-CSPrime_pt_18_RDK = rm.Mat(CSPrime_pt_18_HT.tolist())
+UR_T_TCP_SHUT = rm.Mat((UR_T_CD @ CD_T_CD_PRIME @ CD_PRIME_T_SHUT @ np.linalg.inv(TCP_T_MT)).tolist())
+UR_T_TCP_OPEN = rm.Mat((UR_T_CD @ CD_T_CD_PRIME @ CD_PRIME_T_OPEN @ np.linalg.inv(TCP_T_MT)).tolist())
 
 
 # ----------------------------------------
@@ -128,18 +131,14 @@ robot_program.WaitFinished()
 tls.mazzer_tool_attach_l_ati()
 time.sleep(1)
 
-###### Task M ######
 
-UR5.MoveJ(CSPrime_pt_19_RDK, blocking=True)
+UR5.MoveJ(J_pt, blocking=True)
+time.sleep(1)
 
-# time.sleep(1)
+UR5.MoveJ(UR_T_TCP_SHUT, blocking=False)
+time.sleep(1)
 
-# UR5.MoveL(T_point_A, blocking=False)
-
-# time.sleep(1)
-
-# UR5.MoveL(T_point_B, blocking=False)
-
-# time.sleep(1)
+UR5.MoveL(UR_T_TCP_OPEN, blocking=False)
+time.sleep(1)
 
 # UR5.MoveL(T_point_B, blocking=False)
