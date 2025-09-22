@@ -86,7 +86,8 @@ UR5.MoveJ(TaskA3, blocking=True)
 UR5.MoveJ(TaskA4, blocking=True)
 UR5.MoveJ(TaskA5, blocking=True)
 UR5.MoveL(robot.getCoordinates(TaskA6), blocking=True)
-tls.rancilio_tool_attach_l_ati()
+# tls.rancilio_tool_attach_l_ati()
+
 ##### Task B #####
 # tls.mazzer_tool_attach_l_ati()
 # robot.attach_tool("mazzer_tip")
@@ -100,23 +101,43 @@ tls.rancilio_tool_attach_l_ati()
 # TaskB3.HTPoseLocal(translation=np.array([40,0,0]))
 # time.sleep(1)
 # UR5.MoveL(robot.getCoordinates(TaskB3), blocking=True)
+
 ##### Task C #####
+
 ##### Task D #####
+
 ##### Task E #####
+
 ##### Task F #####
+
 ##### Task G #####
+
 ##### Task H #####
+
 ##### Task I #####
+
 ##### Task J #####
+
 ##### Task K #####
+
 ##### Task L #####
+
 ##### Task M #####
+
 ##### Task N #####
+
 ##### Task O #####
+
 ##### Task P #####
+
 ##### Task Q #####
+
 ##### Task R #####
+
 ##### Task S #####
+
 ##### Task T #####
+
 ##### Task U #####
+
 ##### Task V #####

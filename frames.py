@@ -96,8 +96,9 @@ class Robot:
             TOOL_T_MAZZER_DOSE_BAR = HT(np.identity(3), np.array([-50, 0, 67.06]))
             self.robotPose = TCP_T_TOOL @ TOOL_T_MAZZER_DOSE_BAR
 
+        #rancilio tool adaptor
         elif (tool == "rancilio"):
-            TOOL_T_RANCILIO = HT(np.identity(3), np.array([28.7, 0, 146.3]))
+            TOOL_T_RANCILIO = HT(np.identity(3), np.array([-32, 0, 28.07]))
             self.robotPose = TCP_T_TOOL @ TOOL_T_RANCILIO
 
         elif (tool == "cup_tool_open"):
@@ -107,6 +108,7 @@ class Robot:
         elif (tool == "cup_tool_shut"):
             TOOL_T_CUP_CLOSE = HT(np.identity(3), np.array([-53.5, 0, 186.62]))
             self.robotPose = TCP_T_TOOL @ TOOL_T_CUP_CLOSE
+
         
         elif (tool == "none"):
             self.robotPose = HT(np.identity(3), np.zeros(3))
