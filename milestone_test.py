@@ -54,7 +54,7 @@ def X_rotation(theta_x):
 # Joint Point Defintion
 #----------------------------------------
 
-J_intermediatepoint = [-11.021151, -108.791889, -88.973377, -72.233102, 89.999439, -156.021151]
+J_intermediatepoint = [91.891013, -100.368856, 112.670462, -12.301607, -27.498987, -37.820000]
 J_intermediatepoint2 = [102.045953, -59.293004, 103.190639, -43.897636, -17.344047, -37.820000]
 
 
@@ -142,6 +142,7 @@ time.sleep(1)
 
 ###### Task B ######
 
+UR5.MoveJ(J_intermediatepoint, blocking=True)
 UR5.MoveJ(J_intermediatepoint2, blocking=True)
 
 time.sleep(1)
