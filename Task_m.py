@@ -59,6 +59,7 @@ def X_rotation(theta_x):
 # ----------------------------------------
 # Intermediate Point
 # ----------------------------------------
+J_pt = [-136.50, -105.00, -135.88, 50.83, 49.03, -139.79]
 J_pt_1 = [118.73, -79.69, 27.53, -37.84, -90.00, -206.18]
 J_pt_2 = [-1.40, -79.69, 27.53, -37.84, -90.00, -206.18]
 J_pt_hover = [8.52, -91.54, 120.28, -29.54, 98.53, 75.30]
@@ -141,9 +142,7 @@ tls.mazzer_tool_attach_l_ati()
 time.sleep(1)
 
 
-UR5.MoveJ(J_pt_1, blocking=True)
-time.sleep(1)
-UR5.MoveJ(J_pt_2, blocking=True)
+UR5.MoveJ(J_pt, blocking=True)
 time.sleep(1)
 
 UR5.MoveJ(UR_P_SHUT, blocking=False)
