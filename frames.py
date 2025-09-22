@@ -1,6 +1,7 @@
 import numpy as np
 from numpy import cos, sin, pi
-
+import robodk.robomath as rm
+import numpy.linalg as la
 
 #---------------------------------------------------
 # Helper Functions
@@ -70,11 +71,12 @@ class Robot:
     def __init__(self):
         self.robotPose = HT(np.identity(3), np.zeros)
         self.tool = "none"
+        self.coordinates = None
 
     def pose(self):
         """Returns the pose"""
         return self.robotPose 
-    
+
     def info(self):
         """Prints info about the robot"""
         print(f"Current Robot Tool: {self.tool}" )
@@ -111,14 +113,20 @@ class Robot:
         else:
             print("Invalid Tool, Check Spelling")
 
-class Frame:
-    """
-    This class is used for the different points of interest around the area
-    the pose will be of the form UR5_T_local
 
-    """
-    def __init__(self, localRotation, localTranslation):
-        self.localFrame = HT(localRotation, localTranslation)
+    def getCoordinates(self, pose):
+        
+        robot_coordinates = pose.globalPose() @ la.inv(self.robotPose)
+        return rm.Mat(robot_coordinates.tolist())
+
+# class Frame:
+#     """
+#     This class is used for the different points of interest around the area
+#     the pose will be of the form UR5_T_local
+
+#     """
+#     def __init__(self, localRotation, localTranslation):
+#         self.localFrame = HT(localRotation, localTranslation)
 
     
 
@@ -136,4 +144,9 @@ class Pose:
         This function is used to get the global pose of the desired point 
         """
         return self.globalpose
+
+    def HTPoseLocal(self, rotation=np.identity(3), translation=np.zeros(3)):
+
+        self.localpose = self.localpose @ HT(rotation, translation)
+        self.globalpose = self.localframe @ self.localpose
 
