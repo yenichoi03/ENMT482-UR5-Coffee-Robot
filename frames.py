@@ -111,3 +111,29 @@ class Robot:
         else:
             print("Invalid Tool, Check Spelling")
 
+class Frame:
+    """
+    This class is used for the different points of interest around the area
+    the pose will be of the form UR5_T_local
+
+    """
+    def __init__(self, localRotation, localTranslation):
+        self.localFrame = HT(localRotation, localTranslation)
+
+    
+
+class Pose:
+    """
+    This class is used to define a pose of a point which is defined in a local coordinate space 
+    """
+    def __init__(self, localframe, localpose):
+        self.localframe = localframe
+        self.localpose = localpose
+        self.globalpose = localframe @ localpose
+
+    def globalPose(self):
+        """
+        This function is used to get the global pose of the desired point 
+        """
+        return self.globalpose
+
