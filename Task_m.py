@@ -94,14 +94,14 @@ CD_PRIME_T_CD = np.array([[0, 0, -1, 0],
                           [0, 0,  0, 1]])
 
 # Mazzer tool in TCP coordinates
-TCP_T_MT = points.HT(Z_rotation(-50),np.zeros((3,1)))
+TCP_T_MT = points.HT(Z_rotation(-50), np.zeros((3,1)))
 
 
 # CD_PRIME_T_SHUT = points.HT(np.array([[0,0,1],[0,1,0],[-1,0,0]]).T, CD_P_SHUT) # Need to check the rotation matrices of this
 # CD_PRIME_T_OPEN = points.HT(np.array([[0,0,1],[0,1,0],[-1,0,0]]).T, CD_P_OPEN)
 
-CD_PRIME_T_CD_SHUT = points.HT(CD_PRIME_T_CD[:3,:3], CD_P_SHUT) # Need to check the rotation matrices of this
-CD_PRIME_T_CD_OPEN = points.HT(CD_PRIME_T_CD[:3,:3], CD_P_OPEN)
+CD_PRIME_T_CD_SHUT = CD_PRIME_T_CD @ points.HT(np.identity(3), CD_P_SHUT) # Need to check the rotation matrices of this
+CD_PRIME_T_CD_OPEN = CD_PRIME_T_CD @ points.HT(np.identity(3), CD_P_OPEN)
 
 # The point that the cup dispenser shuts in the mazzer tool frame 
 MT_T_CD_SHUT = points.HT(np.identity(3), (np.array([[0,0,102.82]])).T)
@@ -138,7 +138,7 @@ robot_program.WaitFinished()
 # Task M
 # ----------------------------------------
 
-tls.mazzer_tool_attach_l_ati()
+tls.mazzer_tool_attach_r_ati()
 time.sleep(1)
 
 
