@@ -44,6 +44,7 @@ TaskA5 = [140.444406, -78.144846, 127.430178, -49.758982, -249.615185, -219.8942
 TaskA6 = Pose(UR_T_MZRSCL, points.HT(np.array([[0,0,1],[0,-1,0],[1,0,0]]).T, np.array([-11.9, -18.6, 10])))
 TaskA6.HTPoseLocal(rotation=Y_rotation(1.2))
 TaskA7 = [156.865232, -86.750351, 143.143817, -56.620883, -231.396617, -220.254289]
+TaskA8 = [157.487562, -110.565918, 106.842314, 3.719365, -231.208466, -219.947756]
 TaskB1 = [91.891013, -100.368856, 112.670462, -12.301607, -27.498987, -37.820000]
 TaskB2 = [102.045953, -59.293004, 103.190639, -43.897636, -17.344047, -37.820000]
 TaskB3 = Pose(UR_T_MZRSCL, points.HT(np.array([[-1,0,0],[0,0,1],[0,1,0]]).T, np.array([[41.5,-59.53, -15]]).T))
@@ -91,7 +92,8 @@ UR5.MoveJ(TaskA4, blocking=True)
 UR5.MoveJ(TaskA5, blocking=True)
 UR5.MoveL(robot.getCoordinates(TaskA6), blocking=True)
 tls.student_tool_detach()
-
+UR5.MoveJ(TaskA7, blocking=True)
+UR5.MoveJ(TaskA8, blocking=True)
 ##### Task B #####
 tls.mazzer_tool_attach_l_ati()
 robot.attach_tool("mazzer_tip")
