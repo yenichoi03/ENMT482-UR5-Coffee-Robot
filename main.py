@@ -46,7 +46,9 @@ TaskB1 = [91.891013, -100.368856, 112.670462, -12.301607, -27.498987, -37.820000
 TaskB2 = [102.045953, -59.293004, 103.190639, -43.897636, -17.344047, -37.820000]
 TaskB3 = Pose(UR_T_MZRSCL, points.HT(np.array([[-1,0,0],[0,0,1],[0,1,0]]).T, np.array([[41.5,-59.53, -15]]).T))
 TaskB3.HTPoseLocal(rotation=X_rotation(30))
-
+TaskB4 = [88.250000, -102.260000, 127.470000, -91.160000, -39.870000, 93.720000]
+TaskB5 = [180.000000, -90.000000, 90.000000, -90.000000, -90.000000, -90.000000]
+TaskB6 = [-0.000000, -90.000000, -90.000000, -90.000000, 90.000000, -0.000000]
 #----------------------------------------
 # Defining the Robot Class
 #----------------------------------------
@@ -78,30 +80,34 @@ robot_program.WaitFinished()
 
 
 ##### Task A #####
-tls.rancilio_tool_attach_l_ati()
-robot.attach_tool("rancilio")
-UR5.MoveJ(TaskA1, blocking=True)
-UR5.MoveJ(TaskA2, blocking=True)
-UR5.MoveJ(TaskA3, blocking=True)
-UR5.MoveJ(TaskA4, blocking=True)
-UR5.MoveJ(TaskA5, blocking=True)
-UR5.MoveL(robot.getCoordinates(TaskA6), blocking=True)
+# tls.rancilio_tool_attach_l_ati()
+# robot.attach_tool("rancilio")
+# UR5.MoveJ(TaskA1, blocking=True)
+# UR5.MoveJ(TaskA2, blocking=True)
+# UR5.MoveJ(TaskA3, blocking=True)
+# UR5.MoveJ(TaskA4, blocking=True)
+# UR5.MoveJ(TaskA5, blocking=True)
+# UR5.MoveL(robot.getCoordinates(TaskA6), blocking=True)
 # tls.rancilio_tool_attach_l_ati()
 
 ##### Task B #####
-# tls.mazzer_tool_attach_l_ati()
-# robot.attach_tool("mazzer_tip")
-# time.sleep(1)
-# UR5.MoveJ(TaskB1, blocking=True)
-# time.sleep(1)
-# UR5.MoveJ(TaskB2, blocking=True)
-# time.sleep(1)
-# UR5.MoveL(robot.getCoordinates(TaskB3), blocking=True)
-# time.sleep(1)
-# TaskB3.HTPoseLocal(translation=np.array([40,0,0]))
-# time.sleep(1)
-# UR5.MoveL(robot.getCoordinates(TaskB3), blocking=True)
-
+tls.mazzer_tool_attach_r_ati()
+robot.attach_tool("mazzer_tip")
+time.sleep(1)
+UR5.MoveJ(TaskB1, blocking=True)
+time.sleep(1)
+UR5.MoveJ(TaskB2, blocking=True)
+time.sleep(1)
+UR5.MoveL(robot.getCoordinates(TaskB3), blocking=True)
+time.sleep(1)
+TaskB3.HTPoseLocal(translation=np.array([25,0,0]))
+time.sleep(1)
+UR5.MoveL(robot.getCoordinates(TaskB3), blocking=True)
+TaskB3.HTPoseLocal(translation=np.array([15,-8,8]))
+UR5.MoveL(robot.getCoordinates(TaskB3), blocking=True)
+UR5.MoveJ(TaskB4, blocking=True)
+UR5.MoveJ(TaskB5, blocking=True)
+UR5.MoveJ(TaskB6, blocking=True)
 ##### Task C #####
 
 ##### Task D #####
