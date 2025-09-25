@@ -52,6 +52,10 @@ TaskB3.HTPoseLocal(rotation=X_rotation(30))
 TaskB4 = [88.250000, -102.260000, 127.470000, -91.160000, -39.870000, 93.720000]
 TaskB5 = [180.000000, -90.000000, 90.000000, -90.000000, -90.000000, -90.000000]
 TaskB6 = [-0.000000, -90.000000, -90.000000, -90.000000, 90.000000, -0.000000]
+
+
+
+TaskD = Pose(UR_T_MZR, points.HT(np.identity(3), np.array([84.7, -131.3, -85])))
 #----------------------------------------
 # Defining the Robot Class
 #----------------------------------------
@@ -95,27 +99,29 @@ robot_program.WaitFinished()
 # UR5.MoveJ(TaskA7, blocking=True)
 # UR5.MoveJ(TaskA8, blocking=True)
 ##### Task B #####
-tls.mazzer_tool_attach_l_ati()
-robot.attach_tool("mazzer_tip")
-time.sleep(1)
-UR5.MoveJ(TaskB1, blocking=True)
-time.sleep(1)
-UR5.MoveJ(TaskB2, blocking=True)
-time.sleep(1)
-UR5.MoveL(robot.getCoordinates(TaskB3), blocking=True)
-time.sleep(1)
-TaskB3.HTPoseLocal(translation=np.array([25,0,0]))
-time.sleep(1)
-UR5.MoveL(robot.getCoordinates(TaskB3), blocking=True)
-TaskB3.HTPoseLocal(translation=np.array([15,-8,8]))
-UR5.MoveL(robot.getCoordinates(TaskB3), blocking=True)
-UR5.MoveJ(TaskB4, blocking=True)
-UR5.MoveJ(TaskB5, blocking=True)
-UR5.MoveJ(TaskB6, blocking=True)
+# tls.mazzer_tool_attach_l_ati()
+# robot.attach_tool("mazzer_tip")
+# time.sleep(1)
+# UR5.MoveJ(TaskB1, blocking=True)
+# time.sleep(1)
+# UR5.MoveJ(TaskB2, blocking=True)
+# time.sleep(1)
+# UR5.MoveL(robot.getCoordinates(TaskB3), blocking=True)
+# time.sleep(1)
+# TaskB3.HTPoseLocal(translation=np.array([25,0,0]))
+# time.sleep(1)
+# UR5.MoveL(robot.getCoordinates(TaskB3), blocking=True)
+# TaskB3.HTPoseLocal(translation=np.array([15,-8,8]))
+# UR5.MoveL(robot.getCoordinates(TaskB3), blocking=True)
+# UR5.MoveJ(TaskB4, blocking=True)
+# UR5.MoveJ(TaskB5, blocking=True)
+# UR5.MoveJ(TaskB6, blocking=True)
 ##### Task C #####
 
 ##### Task D #####
-
+tls.mazzer_tool_attach_l_ati()
+robot.attach_tool("mazzer_dose_bar")
+UR5.MoveL(robot.getCoordinates(TaskD), blocking = True)
 ##### Task E #####
 
 ##### Task F #####
