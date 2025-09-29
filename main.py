@@ -13,8 +13,10 @@ import tools
 import points
 from frames import Robot, Pose, Z_rotation, Y_rotation, X_rotation
 
-# Defining all the intermediate points
+from modbus_scale_client import modbus_scale_client
 
+
+IP_MAZZER_3 = "192.168.22.3"
 
 
 # Defining all the Local Frames
@@ -24,6 +26,7 @@ UR_T_MZR = np.array([[ -0.862,  0.205, -0.456,  502.1],
                     [ -0.507, -0.348,  0.776, -420.4],
                     [ 0,  0.900,  0.404,  317.4],
                     [ 0,  0,  0,  1]])
+
 
 # Mazzer Scale Transform in UR Coordinates
 UR_T_MZRSCL = np.array([[   0.492,    0.871,    0.,     440.9  ],
@@ -55,7 +58,16 @@ TaskB6 = [-0.000000, -90.000000, -90.000000, -90.000000, 90.000000, -0.000000]
 
 
 
-TaskD = Pose(UR_T_MZR, points.HT(np.array([[0,-1,0],[-1,0,0],[0,0,-1]]), np.zeros(3)))
+TaskD1 = [101.444992, -70.379942, 158.430375, -266.579645, -70.862726, -310.514475]
+TaskD2 = [114.136301, -50.841598, 107.451488, -235.299191, -83.437184, -310.117521]
+
+
+
+
+
+
+
+
 #----------------------------------------
 # Defining the Robot Class
 #----------------------------------------
@@ -72,6 +84,7 @@ RDK.setRunMode(RUNMODE_SIMULATE)
 UR5 = RDK.Item("UR5", ITEM_TYPE_ROBOT)
 
 tls = tools.Tools(RDK)
+client = modbus_scale_client.ModbusScaleClient(host = IP_MAZZER_3)
 
 #----------------------------------------
 # Reset Robot
@@ -81,10 +94,42 @@ robot_program = RDK.Item("Reset_Simulation_R", ITEM_TYPE_PROGRAM)
 robot_program.RunCode()
 robot_program.WaitFinished()
 
+
 #----------------------------------------
 # Start Code here
 #----------------------------------------
 
+def pullDoseBar():
+
+    scale_weight = 0
+    i = 0
+    while (i < 2):
+        TaskD3 = Pose(UR_T_MZR, points.HT(np.array([[1,0,0],[0,-1,0],[0,0,-1]]), np.array([84.7,-131.3,-85])))
+        TaskD3.HTPoseLocal(X_rotation(24.5),np.array([-4,-20,2]))
+        #starting lever point
+        UR5.MoveL(robot.getCoordinates(TaskD3), blocking = True)
+        time.sleep(0.5)
+        #lever point 1
+        TaskD3.HTPoseLocal(translation=np.array([0,0,-25]))
+        UR5.MoveL(robot.getCoordinates(TaskD3), blocking = True)
+        time.sleep(0.5)
+        #lever point 2
+        TaskD3.HTPoseLocal(translation=np.array([0,0,-25]))
+        UR5.MoveL(robot.getCoordinates(TaskD3), blocking = True)
+        time.sleep(0.5)
+        #lever point 3 
+        TaskD3.HTPoseLocal(translation=np.array([0,0,-25]))
+        UR5.MoveL(robot.getCoordinates(TaskD3), blocking = True)
+        time.sleep(0.5)
+        #lever point 4
+        TaskD3.HTPoseLocal(translation=np.array([0,0,-25]))
+        UR5.MoveL(robot.getCoordinates(TaskD3), blocking = True)
+
+        #go back to beginning
+        TaskD3.HTPoseLocal(translation=np.array([30,0,0]))
+        UR5.MoveL(robot.getCoordinates(TaskD3), blocking = True)
+        UR5.MoveJ(TaskD2)
+        i+=1
 
 ##### Task A #####
 # tls.rancilio_tool_attach_l_ati()
@@ -122,8 +167,12 @@ robot_program.WaitFinished()
 
 ##### Task D #####
 tls.mazzer_tool_attach_l_ati()
-robot.attach_tool("mazzer_tip")
-UR5.MoveL(robot.getCoordinates(TaskD), blocking = True)
+robot.attach_tool("mazzer_dose_bar")
+UR5.MoveJ(TaskD1)
+UR5.MoveJ(TaskD2)
+
+pullDoseBar()
+
 ##### Task E #####
 
 ##### Task F #####
