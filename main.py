@@ -20,10 +20,10 @@ from frames import Robot, Pose, Z_rotation, Y_rotation, X_rotation
 # Defining all the Local Frames
 
 # Mazzer Transform in UR Coordinates
-UR_T_MZR = np.array([[ 8.620e-01,  2.070e-01, -4.630e-01,  5.021e+02],
-                    [ 5.070e-01, -3.530e-01,  7.860e-01, -4.204e+02],
-                    [ 0.000e+00,  9.120e-01,  4.090e-01,  3.174e+02],
-                    [ 0.000e+00,  0.000e+00,  0.000e+00,  1.000e+00]])
+UR_T_MZR = np.array([[ -0.862,  0.205, -0.456,  502.1],
+                    [ -0.507, -0.348,  0.776, -420.4],
+                    [ 0,  0.900,  0.404,  317.4],
+                    [ 0,  0,  0,  1]])
 
 # Mazzer Scale Transform in UR Coordinates
 UR_T_MZRSCL = np.array([[   0.492,    0.871,    0.,     440.9  ],
@@ -55,7 +55,7 @@ TaskB6 = [-0.000000, -90.000000, -90.000000, -90.000000, 90.000000, -0.000000]
 
 
 
-TaskD = Pose(UR_T_MZR, points.HT(np.identity(3), np.array([84.7, -131.3, -85])))
+TaskD = Pose(UR_T_MZR, points.HT(np.array([[0,-1,0],[-1,0,0],[0,0,-1]]), np.zeros(3)))
 #----------------------------------------
 # Defining the Robot Class
 #----------------------------------------
@@ -99,30 +99,30 @@ robot_program.WaitFinished()
 # UR5.MoveJ(TaskA7, blocking=True)
 # UR5.MoveJ(TaskA8, blocking=True)
 ##### Task B #####
-tls.mazzer_tool_attach_l_ati()
-robot.attach_tool("mazzer_tip")
-time.sleep(1)
-UR5.MoveJ(TaskB1, blocking=True)
-time.sleep(1)
-UR5.MoveJ(TaskB2, blocking=True)
-time.sleep(1)
-UR5.MoveL(robot.getCoordinates(TaskB3), blocking=True)
-time.sleep(1)
-TaskB3.HTPoseLocal(translation=np.array([28,2,-2]))
-time.sleep(1)
-UR5.MoveL(robot.getCoordinates(TaskB3), blocking=True)
-time.sleep(1)
-TaskB3.HTPoseLocal(translation=np.array([10,-13,13]))
-time.sleep(1)
-UR5.MoveL(robot.getCoordinates(TaskB3), blocking=True)
-UR5.MoveJ(TaskB4, blocking=True)
-UR5.MoveJ(TaskB5, blocking=True)
-UR5.MoveJ(TaskB6, blocking=True)
+# tls.mazzer_tool_attach_l_ati()
+# robot.attach_tool("mazzer_tip")
+# time.sleep(1)
+# UR5.MoveJ(TaskB1, blocking=True)
+# time.sleep(1)
+# UR5.MoveJ(TaskB2, blocking=True)
+# time.sleep(1)
+# UR5.MoveL(robot.getCoordinates(TaskB3), blocking=True)
+# time.sleep(1)
+# TaskB3.HTPoseLocal(translation=np.array([28,2,-2]))
+# time.sleep(1)
+# UR5.MoveL(robot.getCoordinates(TaskB3), blocking=True)
+# time.sleep(1)
+# TaskB3.HTPoseLocal(translation=np.array([10,-13,13]))
+# time.sleep(1)
+# UR5.MoveL(robot.getCoordinates(TaskB3), blocking=True)
+# UR5.MoveJ(TaskB4, blocking=True)
+# UR5.MoveJ(TaskB5, blocking=True)
+# UR5.MoveJ(TaskB6, blocking=True)
 ##### Task C #####
 
 ##### Task D #####
 tls.mazzer_tool_attach_l_ati()
-robot.attach_tool("mazzer_dose_bar")
+robot.attach_tool("mazzer_tip")
 UR5.MoveL(robot.getCoordinates(TaskD), blocking = True)
 ##### Task E #####
 
