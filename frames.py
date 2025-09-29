@@ -69,7 +69,7 @@ class Robot:
     This class defines the reference frame for the robot which can be updated depending on the tool
     """
     def __init__(self):
-        self.robotPose = HT(np.identity(3), np.zeros)
+        self.robotPose = HT(np.identity(3), np.zeros(3))
         self.tool = "none"
         self.coordinates = None
 
