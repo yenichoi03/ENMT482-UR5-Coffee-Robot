@@ -32,7 +32,11 @@ theta_O = math.atan2(8.68, 0.5)
 translation_O = np.array([[-385.80, -330.20 ,41.70]]).T
 RS_R_LVR = np.array([[0,0,1],[-1,0,0],[0,-1,0]]).T
 
-UR_T_RS = pt.HT(fr.Z_rotation(theta_O), translation_O)
+# UR_T_RS = pt.HT(fr.Z_rotation(theta_O), translation_O)
+UR_T_RS = np.array([[-0.49670069, 0.8679219, 0., -385.8],
+                    [-0.8679219, -0.49670069, 0., -330.2],
+                    [0., 0.,                   1., 41.7, ],
+                    [0.,  0.,                   0., 1., ]])
 
 # Rancilio scale lock left locked position in rancilio scale coordinates
 RS_T_LVR_CLOSE = pt.HT(RS_R_LVR, np.array([[41.5,21.53, -15]]).T)
@@ -76,7 +80,7 @@ tls.mazzer_tool_attach_r_ati()
 UR5.MoveJ(J_pt2_O, blocking=True)
 UR5.MoveJ(J_pt3_O, blocking=True)
 UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_O)), blocking=True)
-UR5.MoveL(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_O2)), blocking=True)
+# UR5.MoveL(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_O2)), blocking=True)
 
 
 
