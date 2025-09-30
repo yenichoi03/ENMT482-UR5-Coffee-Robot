@@ -148,11 +148,11 @@ UR5.MoveJ(J_intermediatepoint2, blocking=True)
 
 time.sleep(1)
 
-UR5.MoveL(T_point_A, blocking=False)
+# UR5.MoveL(T_point_A, blocking=False)
 
-time.sleep(1)
+# time.sleep(1)
 
-UR5.MoveL(T_point_B, blocking=False)
+# UR5.MoveL(T_point_B, blocking=False)
 
 # time.sleep(1)
 
