@@ -17,6 +17,7 @@ from modbus_scale_client import modbus_scale_client
 
 
 IP_MAZZER_3 = "192.168.22.3"
+COFFEE_GROUND_WEIGHT = 19.5 #g
 
 
 # Defining all the Local Frames
@@ -56,7 +57,7 @@ TaskB4 = [88.250000, -102.260000, 127.470000, -91.160000, -39.870000, 93.720000]
 TaskB5 = [180.000000, -90.000000, 90.000000, -90.000000, -90.000000, -90.000000]
 TaskB6 = [-0.000000, -90.000000, -90.000000, -90.000000, 90.000000, -0.000000]
 
-
+TaskC1 = [-42.849194, -95.698290, -113.471427, -60.584526, 90.142564, -42.589968]
 
 TaskD1 = [101.444992, -70.379942, 158.430375, -266.579645, -70.862726, -310.514475]
 TaskD2 = [114.136301, -50.841598, 107.451488, -235.299191, -83.437184, -310.117521]
@@ -77,15 +78,14 @@ robot = Robot()
 #----------------------------------------
 # Set up Robot
 #----------------------------------------
-  
+    
 
 RDK = Robolink()
 RDK.setRunMode(RUNMODE_SIMULATE)
 UR5 = RDK.Item("UR5", ITEM_TYPE_ROBOT)
 
 tls = tools.Tools(RDK)
-client = modbus_scale_client.ModbusScaleClient(host = IP_MAZZER_3)
-
+    
 #----------------------------------------
 # Reset Robot
 #----------------------------------------
@@ -101,77 +101,124 @@ robot_program.WaitFinished()
 
 def pullDoseBar():
 
+
+    client = modbus_scale_client.ModbusScaleClient(host = IP_MAZZER_3)
+    if client.server_exists() == False:
+        RDK.ShowMessage("No scale detected, output will be simulated.")
+
     scale_weight = 0
-    i = 0
-    while (i < 2):
+    while (1):
         TaskD3 = Pose(UR_T_MZR, points.HT(np.array([[1,0,0],[0,-1,0],[0,0,-1]]), np.array([84.7,-131.3,-85])))
         TaskD3.HTPoseLocal(X_rotation(24.5),np.array([-4,-20,2]))
-        #starting lever point
+        #Lever Point 1
         UR5.MoveL(robot.getCoordinates(TaskD3), blocking = True)
-        time.sleep(0.5)
-        #lever point 1
-        TaskD3.HTPoseLocal(translation=np.array([0,0,-25]))
-        UR5.MoveL(robot.getCoordinates(TaskD3), blocking = True)
+
+        scale_weight += client.read()
+        print(f"Current Weight: {scale_weight}")
+        if (scale_weight > COFFEE_GROUND_WEIGHT):
+            print(f"Accepted Weight Reached")
+            break
         time.sleep(0.5)
         #lever point 2
         TaskD3.HTPoseLocal(translation=np.array([0,0,-25]))
         UR5.MoveL(robot.getCoordinates(TaskD3), blocking = True)
+        
+        #check weight
+        scale_weight += client.read()
+        print(f"Current Weight: {scale_weight}")
+        if (scale_weight > COFFEE_GROUND_WEIGHT):
+            print(f"Accepted Weight Reached")
+            break
+
         time.sleep(0.5)
-        #lever point 3 
-        TaskD3.HTPoseLocal(translation=np.array([0,0,-25]))
-        UR5.MoveL(robot.getCoordinates(TaskD3), blocking = True)
-        time.sleep(0.5)
-        #lever point 4
+        #lever point 3
         TaskD3.HTPoseLocal(translation=np.array([0,0,-25]))
         UR5.MoveL(robot.getCoordinates(TaskD3), blocking = True)
 
+        #check weight
+        scale_weight += client.read()
+        print(f"Current Weight: {scale_weight}")
+        if (scale_weight > COFFEE_GROUND_WEIGHT):
+            print(f"Accepted Weight Reached")
+            break
+
+        time.sleep(0.5)
+        #lever point 4 
+        TaskD3.HTPoseLocal(translation=np.array([0,0,-25]))
+        UR5.MoveL(robot.getCoordinates(TaskD3), blocking = True)
+
+        #check weight
+        scale_weight += client.read()
+        print(f"Current Weight: {scale_weight}")
+        if (scale_weight > COFFEE_GROUND_WEIGHT):
+            print(f"Accepted Weight Reached")
+            break
+
+        time.sleep(0.5)
+        #lever point 5
+        TaskD3.HTPoseLocal(translation=np.array([0,0,-25]))
+        UR5.MoveL(robot.getCoordinates(TaskD3), blocking = True)
+
+        #check weight
+        scale_weight += client.read()
+        print(f"Current Weight: {scale_weight}")
+        if (scale_weight > COFFEE_GROUND_WEIGHT):
+            print(f"Accepted Weight Reached")
+            break
+
         #go back to beginning
+        print("Moving back to start position")
         TaskD3.HTPoseLocal(translation=np.array([30,0,0]))
         UR5.MoveL(robot.getCoordinates(TaskD3), blocking = True)
         UR5.MoveJ(TaskD2)
-        i+=1
+
+    TaskD3.HTPoseLocal(translation=np.array([30,0,0]))
+    UR5.MoveL(robot.getCoordinates(TaskD3), blocking = True)
+    UR5.MoveJ(TaskD1)
 
 ##### Task A #####
-# tls.rancilio_tool_attach_l_ati()
-# robot.attach_tool("rancilio")
-# UR5.MoveJ(TaskA1, blocking=True)
-# UR5.MoveJ(TaskA2, blocking=True)
-# UR5.MoveJ(TaskA3, blocking=True)
-# UR5.MoveJ(TaskA4, blocking=True)
-# UR5.MoveJ(TaskA5, blocking=True)
-# UR5.MoveL(robot.getCoordinates(TaskA6), blocking=True)
-# tls.student_tool_detach()
-# UR5.MoveJ(TaskA7, blocking=True)
-# UR5.MoveJ(TaskA8, blocking=True)
-##### Task B #####
-# tls.mazzer_tool_attach_l_ati()
-# robot.attach_tool("mazzer_tip")
-# time.sleep(1)
-# UR5.MoveJ(TaskB1, blocking=True)
-# time.sleep(1)
-# UR5.MoveJ(TaskB2, blocking=True)
-# time.sleep(1)
-# UR5.MoveL(robot.getCoordinates(TaskB3), blocking=True)
-# time.sleep(1)
-# TaskB3.HTPoseLocal(translation=np.array([28,2,-2]))
-# time.sleep(1)
-# UR5.MoveL(robot.getCoordinates(TaskB3), blocking=True)
-# time.sleep(1)
-# TaskB3.HTPoseLocal(translation=np.array([10,-13,13]))
-# time.sleep(1)
-# UR5.MoveL(robot.getCoordinates(TaskB3), blocking=True)
-# UR5.MoveJ(TaskB4, blocking=True)
-# UR5.MoveJ(TaskB5, blocking=True)
-# UR5.MoveJ(TaskB6, blocking=True)
+tls.rancilio_tool_attach_l_ati()
+robot.attach_tool("rancilio")
+UR5.MoveJ(TaskA1, blocking=True)
+UR5.MoveJ(TaskA2, blocking=True)
+UR5.MoveJ(TaskA3, blocking=True)
+UR5.MoveJ(TaskA4, blocking=True)
+UR5.MoveJ(TaskA5, blocking=True)
+UR5.MoveL(robot.getCoordinates(TaskA6), blocking=True)
+tls.student_tool_detach()
+UR5.MoveJ(TaskA7, blocking=True)
+UR5.MoveJ(TaskA8, blocking=True)
+#### Task B #####
+tls.mazzer_tool_attach_l_ati()
+robot.attach_tool("mazzer_tip")
+time.sleep(1)
+UR5.MoveJ(TaskB1, blocking=True)
+time.sleep(1)
+UR5.MoveJ(TaskB2, blocking=True)
+time.sleep(1)
+UR5.MoveL(robot.getCoordinates(TaskB3), blocking=True)
+time.sleep(1)
+TaskB3.HTPoseLocal(translation=np.array([28,2,-2]))
+time.sleep(1)
+UR5.MoveL(robot.getCoordinates(TaskB3), blocking=True)
+time.sleep(1)
+TaskB3.HTPoseLocal(translation=np.array([10,-13,13]))
+time.sleep(1)
+UR5.MoveL(robot.getCoordinates(TaskB3), blocking=True)
+UR5.MoveJ(TaskB4, blocking=True)
+UR5.MoveJ(TaskB5, blocking=True)
+UR5.MoveJ(TaskB6, blocking=True)
 ##### Task C #####
 
-##### Task D #####
-tls.mazzer_tool_attach_l_ati()
-robot.attach_tool("mazzer_dose_bar")
-UR5.MoveJ(TaskD1)
-UR5.MoveJ(TaskD2)
 
-pullDoseBar()
+
+##### Task D #####
+# tls.mazzer_tool_attach_l_ati()
+# robot.attach_tool("mazzer_dose_bar")
+# UR5.MoveJ(TaskD1)
+# UR5.MoveJ(TaskD2)
+
+# pullDoseBar()
 
 ##### Task E #####
 

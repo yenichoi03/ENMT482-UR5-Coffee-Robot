@@ -146,7 +146,7 @@ def resize3to4(point):
 
 # Rotation_mazzer_world  = coordinateFrameMatrix3point(points[3], points[4], points[5])
 
-Rotation_mazzerscale_world = coordinateFrameMatrix2point(points[6], points[7], points[27], points[28] , rotation_axis = 0)
+# Rotation_mazzerscale_world = coordinateFrameMatrix2point(points[6], points[7], points[27], points[28] , rotation_axis = 0)
 
 # T_mazzer_world = HomogeneousTransform(Rotation_mazzer_world, points[3])
 
