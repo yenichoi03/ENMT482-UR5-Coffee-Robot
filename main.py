@@ -120,7 +120,7 @@ def pullDoseBar():
         #Lever Point 1
         UR5.MoveL(robot.getCoordinates(TaskD3), blocking = True)
 
-        scale_weight += client.read()
+        scale_weight = client.read()
         print(f"Current Weight: {scale_weight}")
         if (scale_weight > COFFEE_GROUND_WEIGHT):
             print(f"Accepted Weight Reached")
@@ -131,7 +131,7 @@ def pullDoseBar():
         UR5.MoveL(robot.getCoordinates(TaskD3), blocking = True)
         
         #check weight
-        scale_weight += client.read()
+        scale_weight = client.read()
         print(f"Current Weight: {scale_weight}")
         if (scale_weight > COFFEE_GROUND_WEIGHT):
             print(f"Accepted Weight Reached")
@@ -143,7 +143,7 @@ def pullDoseBar():
         UR5.MoveL(robot.getCoordinates(TaskD3), blocking = True)
 
         #check weight
-        scale_weight += client.read()
+        scale_weight = client.read()
         print(f"Current Weight: {scale_weight}")
         if (scale_weight > COFFEE_GROUND_WEIGHT):
             print(f"Accepted Weight Reached")
@@ -155,7 +155,7 @@ def pullDoseBar():
         UR5.MoveL(robot.getCoordinates(TaskD3), blocking = True)
 
         #check weight
-        scale_weight += client.read()
+        scale_weight = client.read()
         print(f"Current Weight: {scale_weight}")
         if (scale_weight > COFFEE_GROUND_WEIGHT):
             print(f"Accepted Weight Reached")
@@ -167,7 +167,7 @@ def pullDoseBar():
         UR5.MoveL(robot.getCoordinates(TaskD3), blocking = True)
 
         #check weight
-        scale_weight += client.read()
+        scale_weight = client.read()
         print(f"Current Weight: {scale_weight}")
         if (scale_weight > COFFEE_GROUND_WEIGHT):
             print(f"Accepted Weight Reached")
@@ -184,40 +184,40 @@ def pullDoseBar():
     UR5.MoveJ(TaskD1)
 
 ##### Task A #####
-# tls.rancilio_tool_attach_l_ati()
-# robot.attach_tool("rancilio")
-# UR5.MoveJ(TaskA1, blocking=True)
-# UR5.MoveJ(TaskA2, blocking=True)
-# UR5.MoveJ(TaskA3, blocking=True)
-# UR5.MoveJ(TaskA4, blocking=True)
-# UR5.MoveJ(TaskA5, blocking=True)
-# UR5.MoveL(robot.getCoordinates(TaskA6), blocking=True)
-# tls.student_tool_detach()
-# UR5.MoveJ(TaskA7, blocking=True)
-# UR5.MoveJ(TaskA8, blocking=True)
+tls.rancilio_tool_attach_l_ati()
+robot.attach_tool("rancilio")
+UR5.MoveJ(TaskA1, blocking=True)
+UR5.MoveJ(TaskA2, blocking=True)
+UR5.MoveJ(TaskA3, blocking=True)
+UR5.MoveJ(TaskA4, blocking=True)
+UR5.MoveJ(TaskA5, blocking=True)
+UR5.MoveL(robot.getCoordinates(TaskA6), blocking=True)
+tls.student_tool_detach()
+UR5.MoveJ(TaskA7, blocking=True)
+UR5.MoveJ(TaskA8, blocking=True)
 # #### Task B #####
-# tls.mazzer_tool_attach_l_ati()
-# robot.attach_tool("mazzer_tip")
-# time.sleep(1)
-# UR5.MoveJ(TaskB1, blocking=True)
-# time.sleep(1)
-# UR5.MoveJ(TaskB2, blocking=True)
-# time.sleep(1)
-# UR5.MoveL(robot.getCoordinates(TaskB3), blocking=True)
-# time.sleep(1)
-# TaskB3.HTPoseLocal(translation=np.array([28,2,-2]))
-# time.sleep(1)
-# UR5.MoveL(robot.getCoordinates(TaskB3), blocking=True)
-# time.sleep(1)
-# TaskB3.HTPoseLocal(translation=np.array([10,-13,13]))
-# time.sleep(1)
-# UR5.MoveL(robot.getCoordinates(TaskB3), blocking=True)
-# UR5.MoveJ(TaskB4, blocking=True)
-# UR5.MoveJ(TaskB5, blocking=True)
-# UR5.MoveJ(TaskB6, blocking=True)
+tls.mazzer_tool_attach_l_ati()
+robot.attach_tool("mazzer_tip")
+time.sleep(1)
+UR5.MoveJ(TaskB1, blocking=True)
+time.sleep(1)
+UR5.MoveJ(TaskB2, blocking=True)
+time.sleep(1)
+UR5.MoveL(robot.getCoordinates(TaskB3), blocking=True)
+time.sleep(1)
+TaskB3.HTPoseLocal(translation=np.array([28,2,-2]))
+time.sleep(1)
+UR5.MoveL(robot.getCoordinates(TaskB3), blocking=True)
+time.sleep(1)
+TaskB3.HTPoseLocal(translation=np.array([10,-13,13]))
+time.sleep(1)
+UR5.MoveL(robot.getCoordinates(TaskB3), blocking=True)
+UR5.MoveJ(TaskB4, blocking=True)
+UR5.MoveJ(TaskB5, blocking=True)
+UR5.MoveJ(TaskB6, blocking=True)
 ##### Task C #####
 
-tls.mazzer_tool_attach_l_ati()
+# tls.mazzer_tool_attach_l_ati()
 robot.attach_tool("mazzer_tip")
 UR5.MoveJ(TaskC1, blocking=True)
 #PUSH ON BUTTON
@@ -238,11 +238,11 @@ TaskC3.HTPoseLocal(translation=np.array([-2,-3,-10]))
 UR5.MoveL(robot.getCoordinates(TaskC3), blocking=True)
 ##### Task D #####
 # tls.mazzer_tool_attach_l_ati()
-# robot.attach_tool("mazzer_dose_bar")
-# UR5.MoveJ(TaskD1)
-# UR5.MoveJ(TaskD2)
+robot.attach_tool("mazzer_dose_bar")
+UR5.MoveJ(TaskD1)
+UR5.MoveJ(TaskD2)
 
-# pullDoseBar()
+pullDoseBar()
 
 ##### Task E #####
 
