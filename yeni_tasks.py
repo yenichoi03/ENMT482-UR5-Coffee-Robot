@@ -73,7 +73,6 @@ robot_program.WaitFinished()
 """Task O""" 
 # Use the mazzer tool to unlock the rancilio scale 
 tls.mazzer_tool_attach_r_ati()
-# UR5.MoveJ(J_pt, blocking=True)
 UR5.MoveJ(J_pt2_O, blocking=True)
 UR5.MoveJ(J_pt3_O, blocking=True)
 UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_O)), blocking=True)
