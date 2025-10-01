@@ -2,6 +2,7 @@ import numpy as np
 from numpy import cos, sin, pi
 import robodk.robomath as rm
 import numpy.linalg as la
+import math
 
 #---------------------------------------------------
 # Helper Functions
@@ -32,8 +33,8 @@ def Z_rotation(theta_z):
     """Takes an angle in degrees to product a rotation matrix about z"""
 
     theta_rads = theta_z * pi / 180 
-    rotation = np.array([[cos(theta_rads), -sin(theta_rads), 0],
-                        [sin(theta_rads),  cos(theta_rads), 0],
+    rotation = np.array([[cos(theta_z), -sin(theta_z), 0],
+                        [sin(theta_z),  cos(theta_z), 0],
                         [0,             0,                  1],
                         ])
     return rotation
@@ -59,7 +60,9 @@ def X_rotation(theta_x):
                         ])
     return rotation
 
-
+def arctangent_deg(sine, cosine):
+    """Returns the arctangent in degrees"""
+    return math.degrees(math.atan2(sine, cosine))
 #---------------------------------------------------
 # Classes
 #---------------------------------------------------
