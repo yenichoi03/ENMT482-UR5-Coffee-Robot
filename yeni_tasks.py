@@ -28,9 +28,11 @@ robot_program.WaitFinished()
 
 
 def taskO(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):
-    """Task O""" 
+    """Use the mazzer tool to unlock the rancilio scale""" 
 
-    J_pt = [-101.820000, -102.260000, -115.190000, -141.480000, 23.810000, -87.040000]
+    J_pt = [-46.230000, -106.470000, -12.610000, -4.200000, 60.360000, -25.590000]
+    J_pt_2 = [-111.200000, -106.470000, -12.610000, -4.200000, 60.360000, -25.590000]
+    J_pt_3 = [-105.060000, -106.470000, -114.880000, -53.570000, 60.360000, -25.590000]
 
     RS_R_LVR = np.array([[0,0,1],[-1,0,0],[0,-1,0]]).T
 
@@ -43,40 +45,69 @@ def taskO(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):
     RS_T_LVR_PUSH = pt.HT(RS_R_LVR, np.array([[-5,21.53,-15]]).T)
     RS_T_LVR_OPEN = pt.HT(RS_R_LVR, np.array([[-5,21.53,-20]]).T)
 
-    LVR_T_LVR_ANGLE = pt.HT(fr.Y_rotation(-30), (np.zeros(3)).T)
+    LVR_T_LVR_ANGLE = pt.HT(fr.Y_rotation(-60), (np.zeros(3)).T)
 
     # Left lever in the mazzer tool coordinates
     MT_T_LVR = pt.HT(np.identity(3), (np.array([[0,0,102.82]])).T)
 
     # Homogeneous Transforms
-    UR_T_TCP_O = rm.Mat((UR_T_RS @ RS_T_LVR_HOVER @ LVR_T_LVR_ANGLE @ la.inv(MT_T_LVR) @ la.inv(TCP_T_MT)).tolist())
-    UR_T_TCP_O2 = rm.Mat((UR_T_RS @ RS_T_LVR_PUSH @ LVR_T_LVR_ANGLE @ la.inv(MT_T_LVR) @ la.inv(TCP_T_MT)).tolist())
-    UR_T_TCP_O3 = rm.Mat((UR_T_RS @ RS_T_LVR_OPEN @ LVR_T_LVR_ANGLE @ la.inv(MT_T_LVR) @ la.inv(TCP_T_MT)).tolist())
-
-    # Use the mazzer tool to unlock the rancilio scale 
+    UR_T_TCP_HOVER = rm.Mat((UR_T_RS @ RS_T_LVR_HOVER @ LVR_T_LVR_ANGLE @ la.inv(MT_T_LVR) @ la.inv(TCP_T_MT)).tolist())
+    UR_T_TCP_PUSH = rm.Mat((UR_T_RS @ RS_T_LVR_PUSH @ LVR_T_LVR_ANGLE @ la.inv(MT_T_LVR) @ la.inv(TCP_T_MT)).tolist())
+    UR_T_TCP_OPEN = rm.Mat((UR_T_RS @ RS_T_LVR_OPEN @ LVR_T_LVR_ANGLE @ la.inv(MT_T_LVR) @ la.inv(TCP_T_MT)).tolist())
+ 
     tls.mazzer_tool_attach_r_ati()
     UR5.MoveJ(J_pt, blocking=True)
-    UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_O)), blocking=True)
-    UR5.MoveL(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_O2)), blocking=True)
-    UR5.MoveL(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_O3)), blocking=True)
+    UR5.MoveJ(J_pt_2, blocking=True)
+    UR5.MoveJ(J_pt_3, blocking=True)
+    UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOVER)), blocking=True)
+    UR5.MoveL(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_PUSH)), blocking=True)
+    UR5.MoveL(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_OPEN)), blocking=True)
 
 
 
 
-"""Task P""" 
-# Use the Mazzer tool to operate the Rancilio hot water switch until the scale reports
-# 32±0.1g of water has been dispensed in the cup.
+
+def taskP(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):
+    """Use the Mazzer tool to operate the Rancilio hot water switch until the scale reports 32±0.1g of water has been dispensed in the cup."""
+
+    
+    tls.mazzer_tool_attach_r_ati()
+    UR5.MoveJ(RDK.Item("Home_R", ITEM_TYPE_TARGET), True)
 
 
-# tls.mazzer_tool_attach_r_ati()
-# UR5.MoveJ(J_point_P, blocking=True)
-# UR5.MoveJ(J_point2_P, blocking=True)
-# UR5.MoveJ(J_point3_P, blocking=True)
-# UR5.MoveJ(RDK.Item("Home_R", ITEM_TYPE_TARGET), True)
+def taskQ(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):  
+    """Use the Mazzer tool to lock the Rancilio Scale."""
+    J_pt = [-68.640000, -102.260000, -149.880000, -141.470000, 23.810000, -87.040000]
+    J_pt_2 = [-101.820000, -102.260000, -115.190000, -141.480000, 23.810000, -87.040000]
 
+    RS_R_LVR = np.array([[0,0,1],[-1,0,0],[0,-1,0]]).T
 
-"""Task Q""" 
-# Use the Mazzer tool to lock the Rancilio Scale.
+    UR_T_RS = pt.HT(np.array([[c, -s, 0], [s,  c, 0], [0,  0, 1]]), np.array([[dx, dy, dz]]).T)
+
+    TCP_T_MT = pt.HT(fr.Z_rotation(120),np.zeros((3,1)))
+
+    # Rancilio scale lock left locked position in rancilio scale coordinates
+    RS_T_LVR_HOVER = pt.HT(RS_R_LVR, np.array([[-5,21.53,-15]]).T)
+    RS_T_LVR_PUSH = pt.HT(RS_R_LVR, np.array([[46,21.53, -15]]).T)
+    RS_T_LVR_CLOSE = pt.HT(RS_R_LVR, np.array([[46,21.53,-20]]).T)
+
+    LVR_T_LVR_ANGLE = pt.HT(fr.Y_rotation(-60), (np.zeros(3)).T)
+
+    # Left lever in the mazzer tool coordinates
+    MT_T_LVR = pt.HT(np.identity(3), (np.array([[0,0,102.82]])).T)
+
+    # Homogeneous Transforms
+    UR_T_TCP_HOVER = rm.Mat((UR_T_RS @ RS_T_LVR_HOVER @ LVR_T_LVR_ANGLE @ la.inv(MT_T_LVR) @ la.inv(TCP_T_MT)).tolist())
+    UR_T_TCP_PUSH = rm.Mat((UR_T_RS @ RS_T_LVR_PUSH @ LVR_T_LVR_ANGLE @ la.inv(MT_T_LVR) @ la.inv(TCP_T_MT)).tolist())
+    UR_T_TCP_CLOSE = rm.Mat((UR_T_RS @ RS_T_LVR_CLOSE @ LVR_T_LVR_ANGLE @ la.inv(MT_T_LVR) @ la.inv(TCP_T_MT)).tolist())
+
+    tls.mazzer_tool_attach_r_ati()
+    UR5.MoveJ(J_pt, blocking=True)
+    UR5.MoveJ(J_pt_2, blocking=True)
+    UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOVER)), blocking=True)
+    UR5.MoveL(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_PUSH)), blocking=True)
+    UR5.MoveL(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_CLOSE)), blocking=True)
+
 
 """Task R""" 
 # Use the cup tool to carefully pick up the cup of coffee and place it in the customer zone.
@@ -96,4 +127,5 @@ def taskO(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):
 # Return the Rancilio tool to the tool stand 
 
 if __name__ == "__main__":
-    taskO()
+    # taskO()
+    taskQ()

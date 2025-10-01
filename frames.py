@@ -60,9 +60,6 @@ def X_rotation(theta_x):
                         ])
     return rotation
 
-def arctangent_deg(sine, cosine):
-    """Returns the arctangent in degrees"""
-    return math.degrees(math.atan2(sine, cosine))
 #---------------------------------------------------
 # Classes
 #---------------------------------------------------
