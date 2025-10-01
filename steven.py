@@ -154,10 +154,16 @@ def mazzer_start_stop():
     mazzer_p_mazzer_on_button = get_point(26)
     mazzer_T_mazzer_on_button =  transform([0, 0, 0], [FUDGE_FACTOR_1, 0, FUDGE_FACTOR_1, 1]) @ transform([-180, 40, 0], mazzer_p_mazzer_on_button)
     ur_T_tcp_mazzer_on_button = ur_T_mazzer @ mazzer_T_mazzer_on_button @ np.linalg.inv(tcp_T_mazzer_tool)
+    
+    mazzer_T_mazzer_on_button_hover = transform(np.zeros(3), [15, 0, 0, 1]) @ mazzer_T_mazzer_on_button
+    ur_T_tcp_mazzer_on_button_hover = ur_T_mazzer @ mazzer_T_mazzer_on_button_hover @ np.linalg.inv(tcp_T_mazzer_tool)
 
     mazzer_p_mazzer_off_button = get_point(25)
     mazzer_T_mazzer_off_button = transform([0, 0, 0], [FUDGE_FACTOR_1, 10, FUDGE_FACTOR_1, 1]) @ transform([-180, 55, 0], mazzer_p_mazzer_off_button)
     ur_T_tcp_mazzer_off_button = ur_T_mazzer @ mazzer_T_mazzer_off_button @ np.linalg.inv(tcp_T_mazzer_tool)
+    
+    mazzer_T_mazzer_off_button_hover = transform(np.zeros(3), [15, 0, 0, 1]) @ mazzer_T_mazzer_off_button
+    ur_T_tcp_mazzer_off_button_hover = ur_T_mazzer @ mazzer_T_mazzer_off_button_hover @ np.linalg.inv(tcp_T_mazzer_tool)
 
     # robot.tls.mazzer_tool_attach_r_ati()
 
@@ -170,13 +176,22 @@ def mazzer_start_stop():
     robot.MoveJ(J_buttons_inter)
 
     robot.MoveJ(J_buttons)
+    
+    robot.MoveL(ur_T_tcp_mazzer_on_button_hover)
 
     # robot.MoveL(ur_T_mazzer @ transform([-180, 0, 0], [0, 0, 0, 1]))
     robot.MoveL(ur_T_tcp_mazzer_on_button)
+    
+    robot.MoveL(ur_T_tcp_mazzer_on_button_hover)
 
     robot.MoveJ(J_buttons)
+    robot.MoveL(ur_T_tcp_mazzer_off_button_hover)
 
     robot.MoveL(ur_T_tcp_mazzer_off_button)
+    
+    robot.MoveL(ur_T_tcp_mazzer_off_button_hover)
+    
+    sleep(SLEEP_TIME)
 
     robot.MoveJ(J_buttons)
 
