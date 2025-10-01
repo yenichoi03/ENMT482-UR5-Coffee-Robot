@@ -250,7 +250,7 @@ time.sleep(0.5)
 TaskC2.HTPoseLocal(translation=np.array([0,0,-14]))
 UR5.MoveL(robot.getCoordinates(TaskC2), blocking=True)
 #WAIT
-time.sleep(3)
+time.sleep(15)
 #PUSH OFF BUTTON
 UR5.MoveL(robot.getCoordinates(TaskC3), blocking=True)
 TaskC3.HTPoseLocal(translation=np.array([2,3,10]))
@@ -309,6 +309,9 @@ UR5.MoveL(robot.getCoordinates(TaskF4), blocking=True)
 time.sleep(0.5)
 UR5.MoveL(robot.getCoordinates(TaskF5), blocking=True)
 tls.student_tool_attach()
+time.sleep(2)
+TaskF5.HTPoseLocal(translation=np.array([15, 0, 0]))
+UR5.MoveL(robot.getCoordinates(TaskF5), blocking=True)
 
 ##### Task G #####
 
