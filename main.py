@@ -198,107 +198,105 @@ def pullDoseBar():
 
 ##### Task A #####
 
-# tls.rancilio_tool_attach_l_ati()
-# robot.attach_tool("rancilio")
-# UR5.MoveJ(TaskA1, blocking=True)
-# UR5.MoveJ(TaskA2, blocking=True)
-# UR5.MoveJ(TaskA3, blocking=True)
-# UR5.MoveJ(TaskA4, blocking=True)
-# UR5.MoveJ(TaskA5, blocking=True)
-# UR5.MoveL(robot.getCoordinates(TaskA6), blocking=True)
-# tls.student_tool_detach()
-# time.sleep(1)
-# TaskA6.HTPoseLocal(translation=np.array([0,0,-100]))
-# UR5.MoveL(robot.getCoordinates(TaskA6), blocking=True)
-# # UR5.MoveJ(TaskA7, blocking=True)
-# UR5.MoveJ(TaskA8, blocking=True)
+tls.rancilio_tool_attach_l_ati()
+robot.attach_tool("rancilio")
+UR5.MoveJ(TaskA1, blocking=True)
+UR5.MoveJ(TaskA2, blocking=True)
+UR5.MoveJ(TaskA3, blocking=True)
+UR5.MoveJ(TaskA4, blocking=True)
+UR5.MoveJ(TaskA5, blocking=True)
+UR5.MoveL(robot.getCoordinates(TaskA6), blocking=True)
+tls.student_tool_detach()
+time.sleep(1)
+TaskA6.HTPoseLocal(translation=np.array([0,0,-100]))
+UR5.MoveL(robot.getCoordinates(TaskA6), blocking=True)
+# UR5.MoveJ(TaskA7, blocking=True)
+UR5.MoveJ(TaskA8, blocking=True)
 
 # # #### Task B #####
 
-# tls.mazzer_tool_attach_l_ati()
-# robot.attach_tool("mazzer_tip")
-# time.sleep(1)
-# UR5.MoveJ(TaskB1, blocking=True)
-# time.sleep(1)
-# UR5.MoveJ(TaskB2, blocking=True)
-# # time.sleep(1)s
-# UR5.MoveL(robot.getCoordinates(TaskB3), blocking=True)
-# time.sleep(1)
-# TaskB3.HTPoseLocal(translation=np.array([28,2,-2]))
-# time.sleep(1)
-# UR5.MoveL(robot.getCoordinates(TaskB3), blocking=True)
-# time.sleep(1)
-# TaskB3.HTPoseLocal(translation=np.array([10,-13,13]))
-# time.sleep(1)
-# UR5.MoveL(robot.getCoordinates(TaskB3), blocking=True)
-# UR5.MoveJ(TaskB4, blocking=True)
-# UR5.MoveJ(TaskB5, blocking=True)
-# UR5.MoveJ(TaskB6, blocking=True)
+tls.mazzer_tool_attach_l_ati()
+robot.attach_tool("mazzer_tip")
+time.sleep(1)
+UR5.MoveJ(TaskB1, blocking=True)
+time.sleep(1)
+UR5.MoveJ(TaskB2, blocking=True)
+# time.sleep(1)s
+UR5.MoveL(robot.getCoordinates(TaskB3), blocking=True)
+time.sleep(1)
+TaskB3.HTPoseLocal(translation=np.array([28,2,-2]))
+time.sleep(1)
+UR5.MoveL(robot.getCoordinates(TaskB3), blocking=True)
+time.sleep(1)
+TaskB3.HTPoseLocal(translation=np.array([10,-13,13]))
+time.sleep(1)
+UR5.MoveL(robot.getCoordinates(TaskB3), blocking=True)
+UR5.MoveJ(TaskB4, blocking=True)
+UR5.MoveJ(TaskB5, blocking=True)
+UR5.MoveJ(TaskB6, blocking=True)
 
 # # ##### Task C #####
 
 # KEEP COMMENTED OUT UNLESS SPOTCHECK
 # tls.mazzer_tool_attach_l_ati()
 
-# robot.attach_tool("mazzer_tip")
-# UR5.MoveJ(TaskC1, blocking=True)
-# #PUSH ON BUTTON
-# UR5.MoveL(robot.getCoordinates(TaskC2), blocking=True)
-# TaskC2.HTPoseLocal(translation=np.array([0,0,10]))
-# UR5.MoveL(robot.getCoordinates(TaskC2), blocking=True)
-# time.sleep(0.5)
-# TaskC2.HTPoseLocal(translation=np.array([0,0,-14]))
-# UR5.MoveL(robot.getCoordinates(TaskC2), blocking=True)
-# #WAIT
-# time.sleep(3)
-# #PUSH OFF BUTTON
-# UR5.MoveL(robot.getCoordinates(TaskC3), blocking=True)
-# TaskC3.HTPoseLocal(translation=np.array([2,3,10]))
-# UR5.MoveL(robot.getCoordinates(TaskC3), blocking=True)
-# time.sleep(0.5)
-# TaskC3.HTPoseLocal(translation=np.array([-2,-3,-14]))
-# UR5.MoveL(robot.getCoordinates(TaskC3), blocking=True)
-# time.sleep(0.5)
-# TaskC3.HTPoseLocal(translation=np.array([-20]))
-# UR5.MoveL(robot.getCoordinates(TaskC3), blocking=True)
-# UR5.MoveJ(TaskC4)
-# UR5.MoveJ(TaskC5)
-# UR5.MoveJ(TaskC6)
+robot.attach_tool("mazzer_tip")
+UR5.MoveJ(TaskC1, blocking=True)
+#PUSH ON BUTTON
+UR5.MoveL(robot.getCoordinates(TaskC2), blocking=True)
+TaskC2.HTPoseLocal(translation=np.array([0,0,10]))
+UR5.MoveL(robot.getCoordinates(TaskC2), blocking=True)
+time.sleep(0.5)
+TaskC2.HTPoseLocal(translation=np.array([0,0,-14]))
+UR5.MoveL(robot.getCoordinates(TaskC2), blocking=True)
+#WAIT
+time.sleep(3)
+#PUSH OFF BUTTON
+UR5.MoveL(robot.getCoordinates(TaskC3), blocking=True)
+TaskC3.HTPoseLocal(translation=np.array([2,3,10]))
+UR5.MoveL(robot.getCoordinates(TaskC3), blocking=True)
+time.sleep(0.5)
+TaskC3.HTPoseLocal(translation=np.array([-2,-3,-14]))
+UR5.MoveL(robot.getCoordinates(TaskC3), blocking=True)
+time.sleep(0.5)
+TaskC3.HTPoseLocal(translation=np.array([-20]))
+UR5.MoveL(robot.getCoordinates(TaskC3), blocking=True)
+UR5.MoveJ(TaskC4)
+UR5.MoveJ(TaskC5)
+UR5.MoveJ(TaskC6)
 
 ##### Task D #####
 
 # KEEP COMMENTED OUT UNLESS SPOTCHECK
 # tls.mazzer_tool_attach_l_ati()
 
-# robot.attach_tool("mazzer_dose_bar")
-# UR5.MoveJ(TaskD1)
-# UR5.MoveJ(TaskD2)
+robot.attach_tool("mazzer_dose_bar")
+UR5.MoveJ(TaskD1)
+UR5.MoveJ(TaskD2)
 
-# pullDoseBar()
+pullDoseBar()
 
 ##### Task E #####
 
 
-# robot.attach_tool("mazzer_tip")
-# UR5.MoveJ(TaskE1, blocking=True)
-# UR5.MoveL(robot.getCoordinates(TaskE2), blocking=True)
-# time.sleep(0.5)
-# TaskE2.HTPoseLocal(translation=np.array([-33, 0, 0,]))
-# UR5.MoveL(robot.getCoordinates(TaskE2), blocking=True)
-# time.sleep(0.5)
-# TaskE2.HTPoseLocal(translation=np.array([-10, -9, 9,]))
-# UR5.MoveL(robot.getCoordinates(TaskE2), blocking=True)
-# time.sleep(0.5)
-# UR5.MoveJ(TaskE3)
-# UR5.MoveJ(TaskE4)
+robot.attach_tool("mazzer_tip")
+UR5.MoveJ(TaskE1, blocking=True)
+UR5.MoveL(robot.getCoordinates(TaskE2), blocking=True)
+time.sleep(0.5)
+TaskE2.HTPoseLocal(translation=np.array([-33, 0, 0,]))
+UR5.MoveL(robot.getCoordinates(TaskE2), blocking=True)
+time.sleep(0.5)
+TaskE2.HTPoseLocal(translation=np.array([-10, -9, 9,]))
+UR5.MoveL(robot.getCoordinates(TaskE2), blocking=True)
+time.sleep(0.5)
+UR5.MoveJ(TaskE3)
+UR5.MoveJ(TaskE4)
 
 
 
 ##### Task F #####
 
-# tls.mazzer_tool_detach_l_ati()
-tls.rancilio_tool_attach_l_ati()
-
+tls.mazzer_tool_detach_l_ati()
 
 robot.attach_tool("rancilio")
 UR5.MoveJ(TaskF1)
