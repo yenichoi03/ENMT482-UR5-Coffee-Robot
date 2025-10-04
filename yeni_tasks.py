@@ -184,10 +184,10 @@ def taskV():
 
 
 if __name__ == "__main__":
-    # taskO()
+    taskO()
     # taskP()
     # taskQ()
     # taskR()
-    taskT()
+    # taskT()
     # taskV()
     # UR5.MoveJ(RDK.Item("Home_R", ITEM_TYPE_TARGET), True)
