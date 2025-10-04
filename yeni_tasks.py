@@ -67,12 +67,32 @@ def taskO(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):
 
 
 
-def taskP(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):
+def taskP(dx=-412, dy=-478.8, dz=348, s=-0.868, c=-0.497):
     """Use the Mazzer tool to operate the Rancilio hot water switch until the scale reports 32±0.1g of water has been dispensed in the cup."""
+    
+    J_pt = [-115.950000, -68.640000, -141.480000, -147.080000, -85.930000, 57.480000]
+    UR_T_RAN = pt.HT(np.array([[c, -s, 0], [s,  c, 0], [0,  0, 1]]), np.array([[dx, dy, dz]]).T)
+    TCP_T_MT = pt.HT(fr.Z_rotation(10),np.zeros((3,1)))
+    MT_T_SWTCH = pt.HT(np.identity(3), (np.array([[0,0,102.82]])).T)
 
+    RAN_R_SWTCH = np.array([[0,0,-1],[0,1,0],[1,0,0]]).T
+    RAN_T_SWTCH_HOVER = pt.HT(RAN_R_SWTCH, np.array([[48.40, 37.80, -60]]).T)
+    RAN_T_SWTCH_OPEN = pt.HT(RAN_R_SWTCH, np.array([[43, 37.80, -55]]).T)
+    RAN_T_SWTCH_CLOSE = pt.HT(RAN_R_SWTCH, np.array([[43, 37.80, -65]]).T)
+    
+    # Homogeneous Transforms
+    UR_T_TCP_HOVER = rm.Mat((UR_T_RAN @ RAN_T_SWTCH_HOVER @ la.inv(MT_T_SWTCH) @ la.inv(TCP_T_MT)).tolist())
+    UR_T_TCP_PUSH = rm.Mat((UR_T_RAN @ RAN_T_SWTCH_OPEN @ la.inv(MT_T_SWTCH) @ la.inv(TCP_T_MT)).tolist())
+    UR_T_TCP_CLOSE = rm.Mat((UR_T_RAN @ RAN_T_SWTCH_CLOSE @ la.inv(MT_T_SWTCH) @ la.inv(TCP_T_MT)).tolist())
     
     tls.mazzer_tool_attach_r_ati()
-    UR5.MoveJ(RDK.Item("Home_R", ITEM_TYPE_TARGET), True)
+    UR5.MoveJ(J_pt, blocking=True)
+    UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOVER)), blocking=True)
+    UR5.MoveL(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_PUSH)), blocking=True)
+    UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOVER)), blocking=True)
+    time.sleep(1)
+    UR5.MoveL(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_CLOSE)), blocking=True)
+    
 
 
 def taskQ(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):  
@@ -109,8 +129,8 @@ def taskQ(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):
     UR5.MoveL(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_CLOSE)), blocking=True)
 
 
-"""Task R""" 
-# Use the cup tool to carefully pick up the cup of coffee and place it in the customer zone.
+def taskV(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):
+    """Use the cup tool to carefully pick up the cup of coffee and place it in the customer zone.""" 
 
 """Task S""" 
 # Remove the Rancilio tool from the group head
@@ -123,9 +143,15 @@ def taskQ(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):
 # Position the Rancilio tool over the Rancilio Tool Cleaner fixture bristle brush, and
 # actuate for 5s.
 
-"""Task V""" 
-# Return the Rancilio tool to the tool stand 
+def taskV():
+    """Return the Rancilio tool to the tool stand."""
+    tls.rancilio_tool_attach_r_ati()
+    tls.rancilio_tool_detach_r_ati()
+
 
 if __name__ == "__main__":
     # taskO()
-    taskQ()
+    taskP()
+    # taskQ()
+    # taskV()
+    # UR5.MoveJ(RDK.Item("Home_R", ITEM_TYPE_TARGET), True)
