@@ -186,7 +186,7 @@ def pullDoseBar():
 
         time.sleep(0.5)
         #lever point 5
-        TaskD3.HTPoseLocal(translation=np.array([0,0,-25]))
+        TaskD3.HTPoseLocal(translation=np.array([0,0,-30]))
         UR5.MoveL(robot.getCoordinates(TaskD3), blocking = True)
 
         #check weight
@@ -293,6 +293,7 @@ def taskD():
 ##### Task E #####
 
 def taskE():
+    
     robot.attach_tool("mazzer_tip")
     UR5.MoveJ(TaskE1, blocking=True)
     UR5.MoveL(robot.getCoordinates(TaskE2), blocking=True)
@@ -306,7 +307,7 @@ def taskE():
     UR5.MoveJ(TaskE3)
     UR5.MoveJ(TaskE4)
 
-
+taskE()
 
 ##### Task F #####
 
