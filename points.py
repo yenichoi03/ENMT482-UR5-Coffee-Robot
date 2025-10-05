@@ -6,6 +6,12 @@ import numpy.linalg as la
 This file is used to get the points from the points excel sheet
 """
 
+points = pd.read_excel('points.xlsx', sheet_name='robot_3', index_col=None)
+
+def get_point(key):
+    p = points[points["Key"] == key]
+    return np.array([p["X"].values[0], p["Y"].values[0], p["Z"].values[0], 1])
+
 def get_points():
     file = pd.read_excel("points.xlsx", sheet_name = "robot_3")
     points_array = file.to_numpy()
