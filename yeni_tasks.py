@@ -10,11 +10,8 @@ import tools
 import points as pt
 import frames as fr
 
-
-# Mazzer tool in TCP coordinates
-# TCP_T_MT = pt.HT(fr.Z_rotation(-50),np.zeros((3,1)))
-RANCILIO_DEPTH = 29.3 # mm 
-TC_ACTUATE_DEPTH = 3 # mm
+RANCILIO_DEPTH = 29.3   # mm 
+TC_ACTUATE_DEPTH = 3    # mm
 
 
 # Setup Robot  
@@ -53,7 +50,8 @@ def taskO(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):
     UR_T_TCP_HOVER = rm.Mat((UR_T_RS @ RS_T_LVR_HOVER @ LVR_T_LVR_ANGLE @ la.inv(MT_T_LVR) @ la.inv(TCP_T_MT)).tolist())
     UR_T_TCP_PUSH = rm.Mat((UR_T_RS @ RS_T_LVR_PUSH @ LVR_T_LVR_ANGLE @ la.inv(MT_T_LVR) @ la.inv(TCP_T_MT)).tolist())
     UR_T_TCP_OPEN = rm.Mat((UR_T_RS @ RS_T_LVR_OPEN @ LVR_T_LVR_ANGLE @ la.inv(MT_T_LVR) @ la.inv(TCP_T_MT)).tolist())
- 
+    
+    # Perform task O
     tls.mazzer_tool_attach_r_ati()
     UR5.MoveJ(J_pt, blocking=True)
     UR5.MoveJ(J_pt_2, blocking=True)
@@ -67,7 +65,8 @@ def taskO(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):
 def taskP(dx=-412, dy=-478.8, dz=348, s=0.868, c=0.497):
     """Use the Mazzer tool to operate the Rancilio hot water switch until the scale reports 32±0.1g of water has been dispensed in the cup."""
     
-    J_pt = [-115.950000, -68.640000, -141.480000, -147.080000, -85.930000, 57.480000]
+    J_pt = [-110.340000, -68.640000, -138.680000, -51.650000, 60.810000, -24.160000]
+    J_pt_2 = [-115.950000, -68.640000, -141.480000, -147.080000, -85.930000, 57.480000]
     UR_T_RAN = pt.HT(np.array([[c, -s, 0], [s,  c, 0], [0,  0, 1]]), np.array([[dx, dy, dz]]).T)
     TCP_T_MT = pt.HT(fr.Z_rotation(10),np.zeros((3,1)))
     MT_T_SWTCH = pt.HT(np.identity(3), (np.array([[0,0,102.82]])).T)
@@ -81,9 +80,10 @@ def taskP(dx=-412, dy=-478.8, dz=348, s=0.868, c=0.497):
     UR_T_TCP_HOVER = rm.Mat((UR_T_RAN @ RAN_T_SWTCH_HOVER @ la.inv(MT_T_SWTCH) @ la.inv(TCP_T_MT)).tolist())
     UR_T_TCP_PUSH = rm.Mat((UR_T_RAN @ RAN_T_SWTCH_OPEN @ la.inv(MT_T_SWTCH) @ la.inv(TCP_T_MT)).tolist())
     UR_T_TCP_CLOSE = rm.Mat((UR_T_RAN @ RAN_T_SWTCH_CLOSE @ la.inv(MT_T_SWTCH) @ la.inv(TCP_T_MT)).tolist())
-    
-    tls.mazzer_tool_attach_r_ati()
+
+    # Perform task P
     UR5.MoveJ(J_pt, blocking=True)
+    UR5.MoveJ(J_pt_2, blocking=True)
     UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOVER)), blocking=True)
     UR5.MoveL(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_PUSH)), blocking=True)
     UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOVER)), blocking=True)
@@ -94,9 +94,9 @@ def taskP(dx=-412, dy=-478.8, dz=348, s=0.868, c=0.497):
 
 def taskQ(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):  
     """Use the Mazzer tool to lock the Rancilio Scale."""
-    J_pt = [-68.640000, -102.260000, -149.880000, -141.470000, 23.810000, -87.040000]
+    J_pt = [-132.486626, -66.587022, -126.586602, -165.504480, -98.933468, 236.452979]
     J_pt_2 = [-91.05, -102.260000, -115.190000, -141.480000, 23.810000, -87.040000]
-
+    J_pt_3 = [-85.450000, -54.630000, -105.060000, -116.370000, 90.000000, -176.500000]
     UR_T_RS = pt.HT(np.array([[c, -s, 0], [s,  c, 0], [0,  0, 1]]), np.array([[dx, dy, dz]]).T)
     TCP_T_MT = pt.HT(fr.Z_rotation(120),np.zeros((3,1)))
     MT_T_LVR = pt.HT(np.identity(3), (np.array([[0,0,102.82]])).T)
@@ -114,12 +114,14 @@ def taskQ(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):
     UR_T_TCP_PUSH = rm.Mat((UR_T_RS @ RS_T_LVR_PUSH @ LVR_T_LVR_ANGLE @ la.inv(MT_T_LVR) @ la.inv(TCP_T_MT)).tolist())
     UR_T_TCP_CLOSE = rm.Mat((UR_T_RS @ RS_T_LVR_CLOSE @ LVR_T_LVR_ANGLE @ la.inv(MT_T_LVR) @ la.inv(TCP_T_MT)).tolist())
 
-    tls.mazzer_tool_attach_r_ati()
+    # Perform task Q
     UR5.MoveJ(J_pt, blocking=True)
     UR5.MoveJ(J_pt_2, blocking=True)
     UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOVER)), blocking=True)
     UR5.MoveL(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_PUSH)), blocking=True)
     UR5.MoveL(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_CLOSE)), blocking=True)
+    UR5.MoveJ(J_pt_3, blocking=True)
+    tls.mazzer_tool_detach_r_ati()
 
 
 
@@ -127,7 +129,8 @@ def taskR(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):
     """Use the cup tool to carefully pick up the cup of coffee and place it in the customer zone.""" 
 
     J_pt = [-116.260000, -65.840000, -152.680000, -135.880000, -71.440000, 135.880000]
-    J_pt_2 = [-197.510000, -65.840000, -152.680000, -143.060000, -113.070000, 75.320000]
+    J_pt_2 = [-231.866081, -47.111165, -135.233562, -176.801555, -141.727777, 75.777786]
+    J_pt_3 = [-116.260000, -47.110000, -135.230000, -176.800000, -141.720000, 75.770000]
 
     UR_T_RS = pt.HT(np.array([[c, -s, 0], [s,  c, 0], [0,  0, 1]]), np.array([[dx, dy, dz]]).T)
     TCP_T_CT = pt.HT(fr.Z_rotation(-50),np.zeros((3,1)))
@@ -152,7 +155,7 @@ def taskR(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):
     UR_T_TCP_ZONE = rm.Mat((UR_T_ZONE @ la.inv(CT_OPEN_T_CUP) @ la.inv(TCP_T_CT)).tolist())
     UR_T_TCP_PLACE = rm.Mat((UR_T_PLACE @ la.inv(CT_OPEN_T_CUP) @ la.inv(TCP_T_CT)).tolist())
     
-
+    # Perform task R
     tls.cup_tool_attach_r_ati()
     UR5.MoveJ(J_pt, blocking=True)
     UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOVER_OPEN)), blocking=True)
@@ -161,9 +164,13 @@ def taskR(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):
     UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_PICK)), blocking=True)
     UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOVER_OPEN)), blocking=True)
 
-    # Move to the customer zone
+    # Move to the customer zone and put the cup tool away
     UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_ZONE)), blocking=True)
     UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_PLACE)), blocking=True)
+    UR5.MoveJ(J_pt_2, blocking=True)
+    tls.cup_tool_shut_ur5()
+    UR5.MoveJ(J_pt_3, blocking=True)
+    tls.cup_tool_detach_r_ati()
     
 
 def taskS():
@@ -185,7 +192,8 @@ def taskT(dx=-150.80, dy=-542.10, dz=179):
     # Homogeneous Transforms
     UR_T_TCP_HOVER = rm.Mat((UR_T_TC @ TC_T_HOVER @ la.inv(RT_T_BRUSH) @ la.inv(TCP_T_RT)).tolist())
     UR_T_TCP_HOLD = rm.Mat((UR_T_TC @ TC_T_PRESS @ la.inv(RT_T_BRUSH) @ la.inv(TCP_T_RT)).tolist())
- 
+    
+    # Perform task T
     tls.rancilio_tool_attach_r_ati()
     UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOVER)), blocking=True)
     UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOLD)), blocking=True)
@@ -208,7 +216,7 @@ def taskU(dx=-150.80, dy=-542.10, dz=179):
     UR_T_TCP_HOVER = rm.Mat((UR_T_TC @ TC_T_HOVER @ la.inv(RT_T_BRUSH) @ la.inv(TCP_T_RT)).tolist())
     UR_T_TCP_HOLD = rm.Mat((UR_T_TC @ TC_T_PRESS @ la.inv(RT_T_BRUSH) @ la.inv(TCP_T_RT)).tolist())
  
-    tls.rancilio_tool_attach_r_ati()
+    # Perform task U
     UR5.MoveJ(J_pt, blocking=True)
     UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOVER)), blocking=True)
     UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOLD)), blocking=True)
@@ -218,16 +226,22 @@ def taskU(dx=-150.80, dy=-542.10, dz=179):
 
 def taskV():
     """Return the Rancilio tool to the tool stand."""
-    tls.rancilio_tool_attach_r_ati()
+
+    # Perform task V
     tls.rancilio_tool_detach_r_ati()
+    UR5.MoveJ(RDK.Item("Home_R", ITEM_TYPE_TARGET), True)
 
 
 if __name__ == "__main__":
-    # taskO()
-    # taskP()
-    # taskQ()
-    # taskR()
-    # taskT()
+    
+    # All working tasks
+    taskO()
+    taskP()
+    taskQ()
+
+    # Non working tasks (TCP rotations are wrong)
+    taskR()
+    taskT()
     taskU()
-    # taskV()
-    # UR5.MoveJ(RDK.Item("Home_R", ITEM_TYPE_TARGET), True)
+    taskV()
+    
