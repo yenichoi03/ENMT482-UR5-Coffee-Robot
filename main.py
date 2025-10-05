@@ -110,6 +110,9 @@ TaskF4.HTPoseLocal(translation=np.array([0,0,-30]))
 
 TaskF5 = Pose(UR_T_MZRSCL, points.HT(np.array([[0,0,1],[0,-1,0],[1,0,0]]).T, np.array([-11.9, -18.6, 10.5])))
 
+
+
+
 #----------------------------------------
 # Defining the Robot Class
 #----------------------------------------
@@ -225,7 +228,7 @@ def taskA():
     # UR5.MoveJ(TaskA7, blocking=True)
     UR5.MoveJ(TaskA8, blocking=True)
 
-taskA()
+# taskA()
 
 # # #### Task B #####
 def taskB():
@@ -316,8 +319,11 @@ def taskE():
 ##### Task F #####
 
 def taskF():
-    tls.mazzer_tool_detach_l_ati()
+    # tls.mazzer_tool_detach_l_ati()
 
+    # COMMENT OUT USUALLY
+    tls.rancilio_tool_attach_l_ati()
+    
     robot.attach_tool("rancilio")
     UR5.MoveJ(TaskF1)
     time.sleep(0.5)
@@ -330,12 +336,27 @@ def taskF():
     UR5.MoveL(robot.getCoordinates(TaskF5), blocking=True)
     tls.student_tool_attach()
     time.sleep(2)
-    TaskF5.HTPoseLocal(translation=np.array([15, 0, 0]))
+    TaskF5.HTPoseLocal(translation=np.array([28, 0, 0]))
     UR5.MoveL(robot.getCoordinates(TaskF5), blocking=True)
 
-# taskF()
+taskF()
 
 ##### Task G #####
+
+TaskG1 = [167.530174, -95.930293, 143.123694, -46.288852, -220.264382, -218.934098]
+TaskG2 = [164.333494, -112.695054, 117.443553, -3.921523, -223.609051, -218.992366]
+TaskG3 = [164.480000, -90.620000, 100.600000, -9.440000, -236.730000, -219.100000]
+TaskG4 = [164.480000, -90.620000, 100.600000, -9.440000, 35.020000, -219.100000]
+
+def taskG():
+
+    UR5.MoveJ(TaskG1)
+    UR5.MoveJ(TaskG2)
+    UR5.MoveJ(TaskG3)
+    UR5.MoveJ(TaskG4)
+
+    
+taskG()
 
 ##### Task H #####
 
