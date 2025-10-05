@@ -119,7 +119,10 @@ class Robot:
     def getCoordinates(self, pose):
         
         robot_coordinates = pose.globalPose() @ la.inv(self.robotPose)
-        return rm.Mat(robot_coordinates.tolist())
+
+        BAD_HT = rm.Mat(robot_coordinates.tolist())
+        GOOD_HT = UR_2_Pose(Pose_2_UR(BAD_HT))
+        return GOOD_HT
 
 # class Frame:
 #     """
