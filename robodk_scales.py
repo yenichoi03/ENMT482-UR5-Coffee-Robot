@@ -122,5 +122,6 @@ if client.server_exists() == False:
 
 ## Scale output (grams).
 value = client.read()
+print(value)
 
 RDK.ShowMessage("Value = %f" % value)

@@ -12,6 +12,13 @@ import robodk.robomath as rm
 import tools
 
 THETA = (90 * pi) / 180
+
+RDK = Robolink()
+RDK.setRunMode(RUNMODE_SIMULATE)
+UR5 = RDK.Item("UR5", ITEM_TYPE_ROBOT)
+
+tls = tools.Tools(RDK)
+
 #----------------------------------------
 # Rotation Matrices 
 #----------------------------------------
@@ -80,16 +87,6 @@ UR_T_CS = np.array([[0 ,    0,      -1,       -590],
 # HT Point Conversion 
 #----------------------------------------
 
-
-
-#----------------------------------------
-# Set up Robot
-#----------------------------------------
-RDK = Robolink()
-RDK.setRunMode(RUNMODE_SIMULATE)
-UR5 = RDK.Item("UR5", ITEM_TYPE_ROBOT)
-
-tls = tools.Tools(RDK)
 
 #----------------------------------------
 # Reset Robot

@@ -1,0 +1,5 @@
+__pycache__/
+~$*.xls*
+.vscode/
+.DS_Store
+/__pycache__/tools.cpython-312.pyc
