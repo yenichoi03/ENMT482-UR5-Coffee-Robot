@@ -12,7 +12,10 @@ import frames as fr
 
 
 # Mazzer tool in TCP coordinates
-TCP_T_MT = pt.HT(fr.Z_rotation(-50),np.zeros((3,1)))
+# TCP_T_MT = pt.HT(fr.Z_rotation(-50),np.zeros((3,1)))
+RANCILIO_DEPTH = 29.3 # mm 
+TC_ACTUATE_DEPTH = 3 # mm
+
 
 # Setup Robot  
 RDK = Robolink()
@@ -128,21 +131,26 @@ def taskR(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):
 
     UR_T_RS = pt.HT(np.array([[c, -s, 0], [s,  c, 0], [0,  0, 1]]), np.array([[dx, dy, dz]]).T)
     TCP_T_CT = pt.HT(fr.Z_rotation(-50),np.zeros((3,1)))
-    # CT_CLOSE_T_CUP = pt.HT(np.identity(3),np.array([[-53.50, 0, 186.62]]).T)
     CT_OPEN_T_CUP = pt.HT(np.identity(3),np.array([[-104.50, 0, 186.62]]).T)
   
     RS_R_CUP = np.array([[0,0,1],[0,-1,0],[1,0,0]])
+    
     RS_T_CUP_HOVER = pt.HT(RS_R_CUP, np.array([[0,-19, 30]]).T)
     RS_T_CUP_HOLD = pt.HT(RS_R_CUP, np.array([[157.52, -19, 24.24]]).T)
     RS_T_CUP_PICK = pt.HT(RS_R_CUP, np.array([[157.52, -19, 30]]).T)
-    RS_T_CUP_PLACE = pt.HT(RS_R_CUP, np.array([[46,21.53,-20]]).T)
+    
+    # Customer zone in UR coordinates 
+    UR_R_ZONE = np.array([[0,0,-1],[0,1,0],[1,0,0]])
+    UR_T_ZONE = pt.HT(UR_R_ZONE, np.array([[-420, 150, 195]]).T)
+    UR_T_PLACE = pt.HT(UR_R_ZONE, np.array([[-420, 150, 186.62]]).T)
 
     # Homogeneous Transforms
-    # UR_T_TCP_HOVER_CLOSE = rm.Mat((UR_T_RS @ RS_T_CUP_HOVER @ la.inv(CT_CLOSE_T_CUP) @ la.inv(TCP_T_CT)).tolist())
     UR_T_TCP_HOVER_OPEN = rm.Mat((UR_T_RS @ RS_T_CUP_HOVER @ la.inv(CT_OPEN_T_CUP) @ la.inv(TCP_T_CT)).tolist())
     UR_T_TCP_HOLD = rm.Mat((UR_T_RS @ RS_T_CUP_HOLD @ la.inv(CT_OPEN_T_CUP) @ la.inv(TCP_T_CT)).tolist())
     UR_T_TCP_PICK = rm.Mat((UR_T_RS @ RS_T_CUP_PICK @ la.inv(CT_OPEN_T_CUP) @ la.inv(TCP_T_CT)).tolist())
-    UR_T_TCP_PLACE = rm.Mat((UR_T_RS @ RS_T_CUP_PLACE @ la.inv(CT_OPEN_T_CUP) @ la.inv(TCP_T_CT)).tolist())
+
+    UR_T_TCP_ZONE = rm.Mat((UR_T_ZONE @ la.inv(CT_OPEN_T_CUP) @ la.inv(TCP_T_CT)).tolist())
+    UR_T_TCP_PLACE = rm.Mat((UR_T_PLACE @ la.inv(CT_OPEN_T_CUP) @ la.inv(TCP_T_CT)).tolist())
     
 
     tls.cup_tool_attach_r_ati()
@@ -154,10 +162,9 @@ def taskR(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):
     UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOVER_OPEN)), blocking=True)
 
     # Move to the customer zone
-    UR5.MoveJ(J_pt_2, blocking=True)
-    # UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_PLACE)), blocking=True)
+    UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_ZONE)), blocking=True)
+    UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_PLACE)), blocking=True)
     
-    # tls.cup_tool_shut_ur5()
 
 def taskS():
     """Remove the Rancilio tool from the group head"""
@@ -168,15 +175,16 @@ def taskS():
 def taskT(dx=-150.80, dy=-542.10, dz=179):
     """Position the Rancilio tool over the Rancilio Tool Cleaner fixture silicone brush, and actuate for 5s.""" 
     UR_T_TC = pt.HT(np.identity(3), np.array([[dx, dy, dz]]).T)
-    TCP_T_RT = pt.HT(fr.Z_rotation(50), np.zeros((3,1)))
+    TCP_T_RT = pt.HT(fr.Z_rotation(-50), np.zeros((3,1)))
     RT_T_BRUSH = pt.HT(np.identity(3), (np.array([[28.70,0,146.30]])).T)
 
-    RT_T_HOVER = pt.HT(np.identity(3), np.array([[-45,-51.20, 15.20]]).T)
-    RT_T_PRESS = pt.HT(np.identity(3), np.array([[-45,-51.20, 5.20]]).T)
+    TC_R_BRUSH = np.array([[0,1,0],[0,0,-1],[-1,0,0]])
+    TC_T_HOVER = pt.HT(TC_R_BRUSH, np.array([[-45,-51.20, 15.20]]).T)
+    TC_T_PRESS = pt.HT(TC_R_BRUSH, np.array([[-45,-51.20, 8.2 - RANCILIO_DEPTH - TC_ACTUATE_DEPTH]]).T)
 
     # Homogeneous Transforms
-    UR_T_TCP_HOVER = rm.Mat((UR_T_TC @ RT_T_HOVER @ la.inv(RT_T_BRUSH) @ la.inv(TCP_T_RT)).tolist())
-    UR_T_TCP_HOLD = rm.Mat((UR_T_TC @ RT_T_PRESS @ la.inv(RT_T_BRUSH) @ la.inv(TCP_T_RT)).tolist())
+    UR_T_TCP_HOVER = rm.Mat((UR_T_TC @ TC_T_HOVER @ la.inv(RT_T_BRUSH) @ la.inv(TCP_T_RT)).tolist())
+    UR_T_TCP_HOLD = rm.Mat((UR_T_TC @ TC_T_PRESS @ la.inv(RT_T_BRUSH) @ la.inv(TCP_T_RT)).tolist())
  
     tls.rancilio_tool_attach_r_ati()
     UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOVER)), blocking=True)
@@ -184,9 +192,29 @@ def taskT(dx=-150.80, dy=-542.10, dz=179):
     time.sleep(5)
     UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOVER)), blocking=True)
 
-"""Task U""" 
-# Position the Rancilio tool over the Rancilio Tool Cleaner fixture bristle brush, and
-# actuate for 5s.
+
+def taskU(dx=-150.80, dy=-542.10, dz=179):
+    """Position the Rancilio tool over the Rancilio Tool Cleaner fixture bristle brush, and actuate for 5s.""" 
+    J_pt = [-89.160000, -65.840000, -138.680000, -149.820000, -88.850000, -104.790000]
+    UR_T_TC = pt.HT(np.identity(3), np.array([[dx, dy, dz]]).T)
+    TCP_T_RT = pt.HT(fr.Z_rotation(-50), np.zeros((3,1)))
+    RT_T_BRUSH = pt.HT(np.identity(3), (np.array([[28.70,0,146.30]])).T)
+
+    TC_R_BRUSH = np.array([[0,1,0],[0,0,-1],[-1,0,0]])
+    TC_T_HOVER = pt.HT(TC_R_BRUSH, np.array([[45,-51.20, 15.20]]).T)
+    TC_T_PRESS = pt.HT(TC_R_BRUSH, np.array([[45,-51.20, 8.2 - RANCILIO_DEPTH - TC_ACTUATE_DEPTH]]).T)
+
+    # Homogeneous Transforms
+    UR_T_TCP_HOVER = rm.Mat((UR_T_TC @ TC_T_HOVER @ la.inv(RT_T_BRUSH) @ la.inv(TCP_T_RT)).tolist())
+    UR_T_TCP_HOLD = rm.Mat((UR_T_TC @ TC_T_PRESS @ la.inv(RT_T_BRUSH) @ la.inv(TCP_T_RT)).tolist())
+ 
+    tls.rancilio_tool_attach_r_ati()
+    UR5.MoveJ(J_pt, blocking=True)
+    UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOVER)), blocking=True)
+    UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOLD)), blocking=True)
+    time.sleep(5)
+    UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOVER)), blocking=True)
+
 
 def taskV():
     """Return the Rancilio tool to the tool stand."""
@@ -198,7 +226,8 @@ if __name__ == "__main__":
     # taskO()
     # taskP()
     # taskQ()
-    taskR()
+    # taskR()
     # taskT()
+    taskU()
     # taskV()
     # UR5.MoveJ(RDK.Item("Home_R", ITEM_TYPE_TARGET), True)
