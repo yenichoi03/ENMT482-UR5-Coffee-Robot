@@ -71,8 +71,8 @@ def taskP(dx=-412, dy=-478.8, dz=348, s=0.868, c=0.497):
 
     RAN_R_SWTCH = np.array([[0,0,-1],[0,1,0],[1,0,0]])
     RAN_T_SWTCH_HOVER = pt.HT(RAN_R_SWTCH, np.array([[48.40, 37.80, -60]]).T)
-    RAN_T_SWTCH_OPEN = pt.HT(RAN_R_SWTCH, np.array([[43, 37.80, -55]]).T)
-    RAN_T_SWTCH_CLOSE = pt.HT(RAN_R_SWTCH, np.array([[43, 37.80, -65]]).T)
+    RAN_T_SWTCH_OPEN = pt.HT(RAN_R_SWTCH, np.array([[42, 37.80, -52]]).T)
+    RAN_T_SWTCH_CLOSE = pt.HT(RAN_R_SWTCH, np.array([[42, 37.80, -68]]).T)
     
     # Homogeneous Transforms
     UR_T_TCP_HOVER = rm.Mat((UR_T_RAN @ RAN_T_SWTCH_HOVER @ la.inv(MT_T_SWTCH) @ la.inv(TCP_T_MT)).tolist())
@@ -84,7 +84,7 @@ def taskP(dx=-412, dy=-478.8, dz=348, s=0.868, c=0.497):
     UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOVER)), blocking=True)
     UR5.MoveL(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_PUSH)), blocking=True)
     UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOVER)), blocking=True)
-    time.sleep(1)
+    time.sleep(3)
     UR5.MoveL(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_CLOSE)), blocking=True)
     
 
@@ -92,7 +92,7 @@ def taskP(dx=-412, dy=-478.8, dz=348, s=0.868, c=0.497):
 def taskQ(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):  
     """Use the Mazzer tool to lock the Rancilio Scale."""
     J_pt = [-68.640000, -102.260000, -149.880000, -141.470000, 23.810000, -87.040000]
-    J_pt_2 = [-101.820000, -102.260000, -115.190000, -141.480000, 23.810000, -87.040000]
+    J_pt_2 = [-91.05, -102.260000, -115.190000, -141.480000, 23.810000, -87.040000]
 
     UR_T_RS = pt.HT(np.array([[c, -s, 0], [s,  c, 0], [0,  0, 1]]), np.array([[dx, dy, dz]]).T)
     TCP_T_MT = pt.HT(fr.Z_rotation(120),np.zeros((3,1)))
@@ -100,9 +100,9 @@ def taskQ(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):
 
     # Rancilio scale lock left locked position in rancilio scale coordinates
     RS_R_LVR = np.array([[0,0,1],[-1,0,0],[0,-1,0]]).T
-    RS_T_LVR_HOVER = pt.HT(RS_R_LVR, np.array([[-5,21.53,-15]]).T)
-    RS_T_LVR_PUSH = pt.HT(RS_R_LVR, np.array([[46,21.53, -15]]).T)
-    RS_T_LVR_CLOSE = pt.HT(RS_R_LVR, np.array([[46,21.53,-20]]).T)
+    RS_T_LVR_HOVER = pt.HT(RS_R_LVR, np.array([[-5,24,-15]]).T)
+    RS_T_LVR_PUSH = pt.HT(RS_R_LVR, np.array([[46,24, -15]]).T)
+    RS_T_LVR_CLOSE = pt.HT(RS_R_LVR, np.array([[46,24,-20]]).T)
 
     LVR_T_LVR_ANGLE = pt.HT(fr.Y_rotation(-60), (np.zeros(3)).T)
     
@@ -123,28 +123,39 @@ def taskQ(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):
 def taskR(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):
     """Use the cup tool to carefully pick up the cup of coffee and place it in the customer zone.""" 
 
+    J_pt = [-116.260000, -65.840000, -152.680000, -135.880000, -71.440000, 135.880000]
+    J_pt_2 = [-197.510000, -65.840000, -152.680000, -143.060000, -113.070000, 75.320000]
+
     UR_T_RS = pt.HT(np.array([[c, -s, 0], [s,  c, 0], [0,  0, 1]]), np.array([[dx, dy, dz]]).T)
     TCP_T_CT = pt.HT(fr.Z_rotation(-50),np.zeros((3,1)))
-    CT_CLOSE_T_CUP = pt.HT(np.identity(3),np.array([[-53.50, 0, 186.62]]).T)
+    # CT_CLOSE_T_CUP = pt.HT(np.identity(3),np.array([[-53.50, 0, 186.62]]).T)
     CT_OPEN_T_CUP = pt.HT(np.identity(3),np.array([[-104.50, 0, 186.62]]).T)
-
-    RS_R_PAN = np.array([[0,0,1],[0,-1,0],[1,0,0]])
-    RS_T_CUP_HOVER = pt.HT(RS_R_PAN, np.array([[0,-19, 30]]).T)
-    RS_T_CUP_HOLD = pt.HT(RS_R_PAN, np.array([[157.52, -19, 24.24]]).T)
-    RS_T_CUP_PICK = pt.HT(RS_R_PAN, np.array([[157.52, -19, 30]]).T)
-    # RS_T_CUP_PLACE = pt.HT(RS_R_PAN, np.array([[46,21.53,-20]]).T)
+  
+    RS_R_CUP = np.array([[0,0,1],[0,-1,0],[1,0,0]])
+    RS_T_CUP_HOVER = pt.HT(RS_R_CUP, np.array([[0,-19, 30]]).T)
+    RS_T_CUP_HOLD = pt.HT(RS_R_CUP, np.array([[157.52, -19, 24.24]]).T)
+    RS_T_CUP_PICK = pt.HT(RS_R_CUP, np.array([[157.52, -19, 30]]).T)
+    RS_T_CUP_PLACE = pt.HT(RS_R_CUP, np.array([[46,21.53,-20]]).T)
 
     # Homogeneous Transforms
-    UR_T_TCP_HOVER = rm.Mat((UR_T_RS @ RS_T_CUP_HOVER @ la.inv(CT_CLOSE_T_CUP) @ la.inv(TCP_T_CT)).tolist())
+    # UR_T_TCP_HOVER_CLOSE = rm.Mat((UR_T_RS @ RS_T_CUP_HOVER @ la.inv(CT_CLOSE_T_CUP) @ la.inv(TCP_T_CT)).tolist())
+    UR_T_TCP_HOVER_OPEN = rm.Mat((UR_T_RS @ RS_T_CUP_HOVER @ la.inv(CT_OPEN_T_CUP) @ la.inv(TCP_T_CT)).tolist())
     UR_T_TCP_HOLD = rm.Mat((UR_T_RS @ RS_T_CUP_HOLD @ la.inv(CT_OPEN_T_CUP) @ la.inv(TCP_T_CT)).tolist())
     UR_T_TCP_PICK = rm.Mat((UR_T_RS @ RS_T_CUP_PICK @ la.inv(CT_OPEN_T_CUP) @ la.inv(TCP_T_CT)).tolist())
+    UR_T_TCP_PLACE = rm.Mat((UR_T_RS @ RS_T_CUP_PLACE @ la.inv(CT_OPEN_T_CUP) @ la.inv(TCP_T_CT)).tolist())
+    
 
     tls.cup_tool_attach_r_ati()
-    UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOVER)), blocking=True)
+    UR5.MoveJ(J_pt, blocking=True)
+    UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOVER_OPEN)), blocking=True)
     tls.cup_tool_open_ur5()
     UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOLD)), blocking=True)
     UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_PICK)), blocking=True)
-    UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOVER)), blocking=True)
+    UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOVER_OPEN)), blocking=True)
+
+    # Move to the customer zone
+    UR5.MoveJ(J_pt_2, blocking=True)
+    # UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_PLACE)), blocking=True)
     
     # tls.cup_tool_shut_ur5()
 
@@ -184,10 +195,10 @@ def taskV():
 
 
 if __name__ == "__main__":
-    taskO()
+    # taskO()
     # taskP()
     # taskQ()
-    # taskR()
+    taskR()
     # taskT()
     # taskV()
     # UR5.MoveJ(RDK.Item("Home_R", ITEM_TYPE_TARGET), True)
