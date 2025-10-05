@@ -63,8 +63,8 @@ print(UR_T_PUQ)
 TaskA1 = [94.210000, -133.070000, 105.060000, -62.570000, -270.350000, -225.530000]
 TaskA2 = [108.104230, -128.007069, 99.968622, 27.626995, -256.446115, -215.098803]
 TaskA3 = [157.966039, -114.414043, 120.644714, -6.800904, -232.105347, -215.543000]
-TaskA4 = [151.393328, -86.975284, 136.727423, -50.271936, -238.666671, -219.999610]
-TaskA5 = [140.444406, -78.144846, 127.430178, -49.758982, -249.615185, -219.894288]
+TaskA4 = [151.544196, -87.655387, 139.792957, -52.690160, -237.244315, -219.687154]
+TaskA5 = [140.831692, -76.036556, 127.027072, -51.412515, -248.428485, -219.296634]
 
 TaskA6 = Pose(UR_T_MZRSCL, points.HT(np.array([[0,0,1],[0,-1,0],[1,0,0]]).T, np.array([-11.9, -18.6, 10.5])))
 TaskA6.HTPoseLocal(rotation=Y_rotation(1.2))
@@ -94,6 +94,7 @@ TaskD1 = [101.444992, -70.379942, 158.430375, -266.579645, -70.862726, -310.5144
 TaskD2 = [114.136301, -50.841598, 107.451488, -235.299191, -83.437184, -310.117521]
 
 TaskE1 = [91.891013, -100.368856, 112.670462, -12.301607, -27.498987, -37.820000]
+TaskE1a = [88.414389, -71.995392, 116.088075, -47.164454, -31.124382, -35.069312]
 TaskE2 = Pose(UR_T_MZRSCL, points.HT(np.array([[-1,0,0],[0,0,1],[0,1,0]]).T, np.array([[41.5,-59.53, -15]]).T))
 TaskE2.HTPoseLocal(rotation=X_rotation(30))
 TaskE2.HTPoseLocal(translation=np.array([35,0,0]))
@@ -224,6 +225,8 @@ def taskA():
     # UR5.MoveJ(TaskA7, blocking=True)
     UR5.MoveJ(TaskA8, blocking=True)
 
+taskA()
+
 # # #### Task B #####
 def taskB():
     tls.mazzer_tool_attach_l_ati()
@@ -296,6 +299,7 @@ def taskE():
     
     robot.attach_tool("mazzer_tip")
     UR5.MoveJ(TaskE1, blocking=True)
+    UR5.MoveJ(TaskE1a, blocking=True)
     UR5.MoveL(robot.getCoordinates(TaskE2), blocking=True)
     time.sleep(0.5)
     TaskE2.HTPoseLocal(translation=np.array([-33, 0, 0,]))
@@ -307,7 +311,7 @@ def taskE():
     UR5.MoveJ(TaskE3)
     UR5.MoveJ(TaskE4)
 
-taskE()
+# taskE()
 
 ##### Task F #####
 
@@ -328,6 +332,8 @@ def taskF():
     time.sleep(2)
     TaskF5.HTPoseLocal(translation=np.array([15, 0, 0]))
     UR5.MoveL(robot.getCoordinates(TaskF5), blocking=True)
+
+# taskF()
 
 ##### Task G #####
 
@@ -379,7 +385,7 @@ def insertRancilloIntoPUQ():
     
     robot.MoveJ(J_PUQ)
     
-insertRancilloIntoPUQ()
+# insertRancilloIntoPUQ()
 
 ##### Task L #####
 
