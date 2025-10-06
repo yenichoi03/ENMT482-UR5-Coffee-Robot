@@ -127,7 +127,17 @@ TaskH1.HTPoseLocal(rotation=Y_rotation(4))
 TaskH1.HTPoseLocal(translation=np.array([4,0,-6.5]))
 TaskH1.HTPoseLocal(translation=np.array([0,0,-30]))
 
-TaskJ2 = TaskG4
+TaskH2 = [2.133484, -74.917273, -92.554855, -188.442647, 272.072664, -219.659144]
+
+TaskJ1 = [158.615976, -79.991641, 79.578291, -89.306287, -89.430864, -61.455180]
+
+
+TaskJ2 = [2.280000, -91.960000, -133.900000, -136.210000, 273.150000, -217.3500006]
+
+TaskJ3 = Pose(UR_T_WDT, points.HT(np.array([[0,0,1],[0,1,0],[-1,0,0]]).T, np.array([108,0,-42.3])))
+TaskJ3.HTPoseLocal(rotation=Y_rotation(4))
+TaskJ3.HTPoseLocal(translation=np.array([4,0,-6.5]))
+TaskJ3.HTPoseLocal(translation=np.array([0,0,-30]))
 
 
 #----------------------------------------
@@ -377,23 +387,26 @@ def taskG():
     time.sleep(1)
     UR5.MoveL(robot.getCoordinates(TaskG4)) 
     
-taskG()
+# taskG()
 
 ##### Task H #####
 
 def taskH():
 
+    robot.attach_tool("rancilio")
     tls.wdt_shut()
     tls.student_tool_detach()
     time.sleep(1)
-    UR5.MoveL(robot.getCoordinates(TaskH1)) 
+    UR5.MoveL(robot.getCoordinates(TaskH1))
+    UR5.MoveJ(TaskH2)
 
 taskH()
 
 ##### Task I #####
 
 def turnWDT():
-    robot.attach_tool("mazzer_tip", do_action=True)
+    tls.mazzer_tool_attach_l_ati()
+    robot.attach_tool("mazzer_tip")
     WDT_P_WDT_ROTOR = points.get_point(46)
     
     rotations = np.linspace(0, 360, num=30)
@@ -410,10 +423,25 @@ def turnWDT():
             robot.MoveL(robot.getCoordinates(Pose(UR_T_WDT, T)))
             
 
-# turnWDT()
+turnWDT()
 
 
 ##### Task J #####
+
+def taskJ():
+
+    UR5.MoveJ(TaskJ1)
+    tls.mazzer_tool_detach_r_ati()
+    UR5.MoveJ(TaskJ2)
+    UR5.MoveL(TaskJ3)
+    TaskJ3.HTPoseLocal(translation=np.array([0,0,30]))
+    UR5.MoveL(TaskJ3)
+    time.sleep(1)
+    tls.student_tool_attach()
+    time.sleep(1)
+    tls.wdt_open()
+
+taskJ()
 
 ##### Task K #####
 def insertRancilloIntoPUQ():
