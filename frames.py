@@ -33,8 +33,8 @@ def Z_rotation(theta_z):
     """Takes an angle in degrees to product a rotation matrix about z"""
 
     theta_rads = theta_z * pi / 180 
-    rotation = np.array([[cos(theta_z), -sin(theta_z), 0],
-                        [sin(theta_z),  cos(theta_z), 0],
+    rotation = np.array([[cos(theta_rads), -sin(theta_rads), 0],
+                        [sin(theta_rads),  cos(theta_rads), 0],
                         [0,             0,                  1],
                         ])
     return rotation

@@ -10,7 +10,7 @@ import tools
 import points as pt
 import frames as fr
 
-RANCILIO_DEPTH = 29.3   # mm 
+RANCILIO_DEPTH = 21   # mm 
 TC_ACTUATE_DEPTH = 3    # mm
 
 
@@ -129,8 +129,8 @@ def taskR(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):
     """Use the cup tool to carefully pick up the cup of coffee and place it in the customer zone.""" 
 
     J_pt = [-116.260000, -65.840000, -152.680000, -135.880000, -71.440000, 135.880000]
-    J_pt_2 = [-231.866081, -47.111165, -135.233562, -176.801555, -141.727777, 75.777786]
-    J_pt_3 = [-116.260000, -47.110000, -135.230000, -176.800000, -141.720000, 75.770000]
+    J_pt_2 = [-231.999190, -65.457370, -159.470958, -134.573997, -141.358469, 140.487789]
+    J_pt_3 = [-116.260000, -47.110000, -135.230000, -176.800000, -141.720000, 143.28]
 
     UR_T_RS = pt.HT(np.array([[c, -s, 0], [s,  c, 0], [0,  0, 1]]), np.array([[dx, dy, dz]]).T)
     TCP_T_CT = pt.HT(fr.Z_rotation(-50),np.zeros((3,1)))
@@ -144,8 +144,8 @@ def taskR(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):
     
     # Customer zone in UR coordinates 
     UR_R_ZONE = np.array([[0,0,-1],[0,1,0],[1,0,0]])
-    UR_T_ZONE = pt.HT(UR_R_ZONE, np.array([[-420, 150, 195]]).T)
-    UR_T_PLACE = pt.HT(UR_R_ZONE, np.array([[-420, 150, 186.62]]).T)
+    UR_T_ZONE = pt.HT(UR_R_ZONE, np.array([[-420, 150, 15]]).T)
+    UR_T_PLACE = pt.HT(UR_R_ZONE, np.array([[-420, 150, 1]]).T)
 
     # Homogeneous Transforms
     UR_T_TCP_HOVER_OPEN = rm.Mat((UR_T_RS @ RS_T_CUP_HOVER @ la.inv(CT_OPEN_T_CUP) @ la.inv(TCP_T_CT)).tolist())
@@ -181,6 +181,7 @@ def taskS():
  
 def taskT(dx=-150.80, dy=-542.10, dz=179):
     """Position the Rancilio tool over the Rancilio Tool Cleaner fixture silicone brush, and actuate for 5s.""" 
+    J_pt = [-124.641357, -86.814640, -150.719514, 58.225214, 124.612023, -219.690128]
     UR_T_TC = pt.HT(np.identity(3), np.array([[dx, dy, dz]]).T)
     TCP_T_RT = pt.HT(fr.Z_rotation(-50), np.zeros((3,1)))
     RT_T_BRUSH = pt.HT(np.identity(3), (np.array([[28.70,0,146.30]])).T)
@@ -195,6 +196,7 @@ def taskT(dx=-150.80, dy=-542.10, dz=179):
     
     # Perform task T
     tls.rancilio_tool_attach_r_ati()
+    UR5.MoveJ(J_pt, blocking=True)
     UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOVER)), blocking=True)
     UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOLD)), blocking=True)
     time.sleep(5)
@@ -203,7 +205,7 @@ def taskT(dx=-150.80, dy=-542.10, dz=179):
 
 def taskU(dx=-150.80, dy=-542.10, dz=179):
     """Position the Rancilio tool over the Rancilio Tool Cleaner fixture bristle brush, and actuate for 5s.""" 
-    J_pt = [-89.160000, -65.840000, -138.680000, -149.820000, -88.850000, -104.790000]
+    J_pt = [-98.071097, -94.463748, -140.430370, 54.884207, 97.587863, -219.780057]
     UR_T_TC = pt.HT(np.identity(3), np.array([[dx, dy, dz]]).T)
     TCP_T_RT = pt.HT(fr.Z_rotation(-50), np.zeros((3,1)))
     RT_T_BRUSH = pt.HT(np.identity(3), (np.array([[28.70,0,146.30]])).T)
@@ -222,6 +224,7 @@ def taskU(dx=-150.80, dy=-542.10, dz=179):
     UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOLD)), blocking=True)
     time.sleep(5)
     UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOVER)), blocking=True)
+    UR5.MoveJ(J_pt, blocking=True)
 
 
 def taskV():
