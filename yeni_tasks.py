@@ -44,7 +44,7 @@ def taskO(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):
     RS_T_LVR_PUSH = pt.HT(RS_R_LVR, np.array([[-5,21.53,-15]]).T)
     RS_T_LVR_OPEN = pt.HT(RS_R_LVR, np.array([[-5,21.53,-20]]).T)
 
-    LVR_T_LVR_ANGLE = pt.HT(fr.Y_rotation(-60), (np.zeros(3)).T)
+    LVR_T_LVR_ANGLE = pt.HT(fr.Y_rotation(-90), (np.zeros(3)).T)
 
     # Homogeneous Transforms
     UR_T_TCP_HOVER = rm.Mat((UR_T_RS @ RS_T_LVR_HOVER @ LVR_T_LVR_ANGLE @ la.inv(MT_T_LVR) @ la.inv(TCP_T_MT)).tolist())
@@ -239,12 +239,12 @@ if __name__ == "__main__":
     
     # All working tasks
     taskO()
-    taskP()
-    taskQ()
+    # taskP()
+    # taskQ()
 
     # Non working tasks (TCP rotations are wrong)
-    taskR()
-    taskT()
-    taskU()
-    taskV()
+    # taskR()
+    # taskT()
+    # taskU()
+    # taskV()
     
