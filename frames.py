@@ -4,6 +4,8 @@ import robodk.robomath as rm
 import numpy.linalg as la
 from robodk.robolink import *
 import tools
+# Importing the UR5 pose conversion functions
+
 
 
 #---------------------------------------------------
@@ -168,7 +170,7 @@ class Robot:
         robot_coordinates = pose.globalPose() @ la.inv(self.robotPose)
 
         BAD_HT = rm.Mat(robot_coordinates.tolist())
-        GOOD_HT = UR_2_Pose(Pose_2_UR(BAD_HT))
+        GOOD_HT = rm.UR_2_Pose(rm.Pose_2_UR(BAD_HT))
         return GOOD_HT
 
 # class Frame:
