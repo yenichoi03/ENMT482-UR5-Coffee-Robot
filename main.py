@@ -13,7 +13,7 @@ import points
 from frames import Robot, Pose, Z_rotation, Y_rotation, X_rotation
 from find_frames import transform
 
-# from modbus_scale_client import modbus_scale_client
+from modbus_scale_client import modbus_scale_client
 
 RANC_BASE_ANGLE = 1.7
 
@@ -279,6 +279,9 @@ def taskB():
     UR5.MoveJ(TaskB5, blocking=True)
     UR5.MoveJ(TaskB6, blocking=True)
 
+# taskB()
+
+
 # # ##### Task C #####
 
 
@@ -296,7 +299,7 @@ def taskC():
     TaskC2.HTPoseLocal(translation=np.array([0,0,-14]))
     UR5.MoveL(robot.getCoordinates(TaskC2), blocking=True)
     #WAIT
-    time.sleep(15)
+    time.sleep(5)
     #PUSH OFF BUTTON
     UR5.MoveL(robot.getCoordinates(TaskC3), blocking=True)
     TaskC3.HTPoseLocal(translation=np.array([2,3,10]))
@@ -311,6 +314,8 @@ def taskC():
     UR5.MoveJ(TaskC5)
     UR5.MoveJ(TaskC6)
 
+# taskC()
+
 ##### Task D #####
 
 def taskD():
@@ -322,6 +327,8 @@ def taskD():
     UR5.MoveJ(TaskD2)
 
     pullDoseBar()
+
+# taskD()
 
 ##### Task E #####
 
@@ -346,10 +353,10 @@ def taskE():
 ##### Task F #####
 
 def taskF():
-    # tls.mazzer_tool_detach_r_ati()
+    tls.mazzer_tool_detach_r_ati()
 
-    # COMMENT OUT USUALLY
-    tls.rancilio_tool_attach_r_ati()
+    # # COMMENT OUT USUALLY
+    # tls.rancilio_tool_attach_r_ati()
     
     robot.attach_tool("rancilio")
 
@@ -400,7 +407,7 @@ def taskH():
     UR5.MoveL(robot.getCoordinates(TaskH1))
     UR5.MoveJ(TaskH2)
 
-taskH()
+# taskH()
 
 ##### Task I #####
 
@@ -423,7 +430,7 @@ def turnWDT():
             robot.MoveL(robot.getCoordinates(Pose(UR_T_WDT, T)))
             
 
-turnWDT()
+# turnWDT()
 
 
 ##### Task J #####
@@ -441,7 +448,7 @@ def taskJ():
     time.sleep(1)
     tls.wdt_open()
 
-taskJ()
+# taskJ()
 
 ##### Task K #####
 def insertRancilloIntoPUQ():
@@ -517,3 +524,15 @@ def insertRancilloIntoGroupHead():
 ##### Task U #####
 
 ##### Task V #####
+
+
+# taskA()
+# taskB()
+# taskC()
+# taskD()
+# taskE()
+taskF()
+taskG()
+taskH()
+turnWDT()
+taskJ()
