@@ -101,9 +101,10 @@ TaskE2.HTPoseLocal(translation=np.array([35,0,0]))
 TaskE3 = [97.926005, -71.661993, 115.527057, -102.854941, -35.249664, 102.911954]
 TaskE4 = [97.920000, -121.870000, 144.280000, -138.680000, -88.250000, 102.910000]
 
-TaskF1 = [147.140000, -120.330000, 142.780000, -112.160000, -89.900000, -194.710000]
-TaskF2 = [151.393328, -86.975284, 136.727423, -50.271936, -238.666671, -219.999610]
-TaskF3 = [140.444406, -78.144846, 127.430178, -49.758982, -249.615185, -219.894288]
+TaskF1 = [-22.220000, -70.900000, -79.220000, -120.080000, 270.000000, -35.000000]
+TaskF2 = [-22.220000, -70.900000, -79.220000, -208.720000, 270.000000, -215.000000]
+TaskF3 = [14.837051, -86.222106, -133.623137, -145.764889, 343.185073, -213.340966]
+
 
 TaskF4 = Pose(UR_T_MZRSCL, points.HT(np.array([[0,0,1],[0,-1,0],[1,0,0]]).T, np.array([-11.9, -18.6, 10.5])))
 TaskF4.HTPoseLocal(translation=np.array([0,0,-30]))
@@ -319,17 +320,18 @@ def taskE():
 ##### Task F #####
 
 def taskF():
-    # tls.mazzer_tool_detach_l_ati()
+    # tls.mazzer_tool_detach_r_ati()
 
     # COMMENT OUT USUALLY
-    tls.rancilio_tool_attach_l_ati()
+    tls.rancilio_tool_attach_r_ati()
     
     robot.attach_tool("rancilio")
+
     UR5.MoveJ(TaskF1)
     time.sleep(0.5)
     UR5.MoveJ(TaskF2)
     time.sleep(0.5)
-    # UR5.MoveJ(TaskF3)
+    UR5.MoveJ(TaskF3)
     time.sleep(0.5)
     UR5.MoveL(robot.getCoordinates(TaskF4), blocking=True)
     time.sleep(0.5)
@@ -343,18 +345,22 @@ taskF()
 
 ##### Task G #####
 
-TaskG1 = [167.530174, -95.930293, 143.123694, -46.288852, -220.264382, -218.934098]
-TaskG2 = [164.333494, -112.695054, 117.443553, -3.921523, -223.609051, -218.992366]
-TaskG3 = [164.480000, -90.620000, 100.600000, -9.440000, -236.730000, -219.100000]
-TaskG4 = [164.480000, -90.620000, 100.600000, -9.440000, 35.020000, -219.100000]
+TaskG1 = [-52.720720, -118.643727, -106.376973, -123.781628, 198.814465, -203.931712]
+TaskG2 = [-24.785441, -84.916946, -146.141337, -121.919099, 222.953332, -215]
+TaskG3 = [0.692592, -80.665390, -149.320453, -125.236047, 270.717513, -215]
+TaskG4 = Pose(UR_T_WDT, points.HT(np.array([[0,0,1],[0,1,0],[-1,0,0]]).T, np.array([108,0,-42.3])))
 
 def taskG():
 
+    tls.wdt_open()
     UR5.MoveJ(TaskG1)
     UR5.MoveJ(TaskG2)
     UR5.MoveJ(TaskG3)
-    UR5.MoveJ(TaskG4)
+    # time.sleep(0.5)
+    # UR5.MoveL(robot.getCoordinates(TaskG4))
 
+    # UR5.MoveJ(TaskG4)
+    return
     
 taskG()
 
