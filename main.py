@@ -52,6 +52,8 @@ UR_T_RANC = np.array([[ 4.99880957e-01, -8.66094122e-01,  8.33350603e-08, -4.120
                         [ 0.,              0.,              0.,              1.        ]])
 
 
+UR_P_CDIS = points.get_point(1)
+UR_T_CDIS = transform([0, -90, 0], UR_P_CDIS)
 
 print(UR_T_PUQ)
 
@@ -452,7 +454,8 @@ def taskJ():
 
 ##### Task K #####
 def insertRancilloIntoPUQ():
-    # robot.tls.rancilio_tool_attach_l_ati()
+    robot.tls.rancilio_tool_attach_r_ati()
+    robot.MoveTo("Home_R")
     robot.set_tool("rancilio_base")
     robot.set_frame(UR_T_PUQ)
     
@@ -498,14 +501,78 @@ def insertRancilloIntoGroupHead():
         RANC_T_GROUPHEAD_ROTATED = transform([0, -90 + RANC_BASE_ANGLE, angle], RANC_P_GROUPHEAD, rstr="xyz")
         robot.MoveLFrame(RANC_T_GROUPHEAD_ROTATED)
         
+    robot.tls.student_tool_detach()
+        
     robot.MoveLFrame(RANC_T_GROUPHEAD_HOVER_FINAL)
         
     robot.MoveJ(J_RANC)
 
 # insertRancilloIntoGroupHead()
 
-
 ##### Task M #####
+def dispenseCup():
+    SLEEP_TIME = 1
+    robot.set_tool("mazzer_tip")
+    robot.set_frame(UR_T_CDIS)
+    
+
+    cup_disp_p_disp_open = points.get_point(18)
+    cup_disp_p_disp_shut = points.get_point(19)
+
+
+    OPEN_FUDGE_FACTOR = -5
+    r_cup_disp = [0, 0, -180]
+    cup_disp_T_disp_open = transform(np.zeros(3), [0, 0, OPEN_FUDGE_FACTOR, 1]) @ transform(r_cup_disp, cup_disp_p_disp_open)
+    cup_disp_T_disp_shut =  transform(r_cup_disp, cup_disp_p_disp_shut)
+    cup_disp_T_disp_shut_hover = transform(np.zeros(3), [15, 0, 0, 1]) @ cup_disp_T_disp_shut
+    
+    
+    # J_rancillo = [-115.000000, -65.000000, -90.000000, -90.000000, 90.000000, 0.000000]
+    
+    # J_rancillo = [-131.880000, -75.520000, -136.280000, -28.530000, 71.410000, 90.360000]
+    
+    robot.MoveTo("Home_R")
+    
+    robot.tls.mazzer_tool_attach_r_ati()
+    sleep(SLEEP_TIME)
+    
+    
+    J_cup_disp_inter = [10.000000, -110.000000, 133.000000, -19.990000, 99.000000, -89.990000]
+    
+    robot.MoveJ(J_cup_disp_inter)
+    sleep(SLEEP_TIME)
+    
+    J_cup_disp = [10.000000, -100.000000, 120.000000, -19.990000, 99.000000, -89.990000]
+    robot.MoveJ(J_cup_disp)
+    sleep(SLEEP_TIME)
+    
+    robot.MoveLFrame(cup_disp_T_disp_shut_hover)
+    sleep(SLEEP_TIME)
+    
+    robot.MoveLFrame(cup_disp_T_disp_shut)
+    sleep(SLEEP_TIME)
+    
+    robot.MoveLFrame(cup_disp_T_disp_open)
+    sleep(SLEEP_TIME)
+
+    robot.MoveLFrame(cup_disp_T_disp_shut)
+    sleep(SLEEP_TIME)
+
+    robot.MoveLFrame(cup_disp_T_disp_shut_hover)
+    sleep(SLEEP_TIME)
+    
+    robot.MoveJ(J_cup_disp)
+    
+    sleep(SLEEP_TIME)
+    robot.MoveJ(J_cup_disp_inter)
+    
+    robot.tls.mazzer_tool_detach_r_ati()
+    
+    robot.MoveTo("Home_R")
+    
+# dispenseCup()
+    
+
 
 ##### Task N #####
 
