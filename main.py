@@ -172,7 +172,7 @@ def pullDoseBar():
         if (scale_weight > COFFEE_GROUND_WEIGHT):
             print(f"Accepted Weight Reached")
             break
-        time.sleep(0.5)
+        time.sleep(0.2)
         #lever point 2
         TaskD3.HTPoseLocal(translation=np.array([0,0,-25]))
         UR5.MoveL(robot.getCoordinates2(TaskD3), blocking = True)
@@ -184,7 +184,7 @@ def pullDoseBar():
             print(f"Accepted Weight Reached")
             break
 
-        time.sleep(0.5)
+        time.sleep(0.2)
         #lever point 3
         TaskD3.HTPoseLocal(translation=np.array([0,0,-25]))
         UR5.MoveL(robot.getCoordinates2(TaskD3), blocking = True)
@@ -196,7 +196,7 @@ def pullDoseBar():
             print(f"Accepted Weight Reached")
             break
 
-        time.sleep(0.5)
+        time.sleep(0.2)
         #lever point 4 
         TaskD3.HTPoseLocal(translation=np.array([0,0,-25]))
         UR5.MoveL(robot.getCoordinates2(TaskD3), blocking = True)
@@ -208,7 +208,7 @@ def pullDoseBar():
             print(f"Accepted Weight Reached")
             break
 
-        time.sleep(0.5)
+        time.sleep(0.2)
         #lever point 5
         TaskD3.HTPoseLocal(translation=np.array([0,0,-30]))
         UR5.MoveL(robot.getCoordinates2(TaskD3), blocking = True)
@@ -244,7 +244,7 @@ def taskA():
     TaskA6.HTPoseLocal(translation=np.array([-10,0,0]))
     UR5.MoveL(robot.getCoordinates2(TaskA6), blocking=True)
     tls.student_tool_detach()
-    time.sleep(1)
+    time.sleep(0.5)
     TaskA6.HTPoseLocal(translation=np.array([0,0,-100]))
     UR5.MoveL(robot.getCoordinates2(TaskA6), blocking=True)
     # UR5.MoveJ(TaskA7, blocking=True)
@@ -256,19 +256,18 @@ def taskA():
 def taskB():
     tls.mazzer_tool_attach_l_ati()
     robot.attach_tool("mazzer_tip")
-    time.sleep(1)
+    time.sleep(0.5)
     UR5.MoveJ(TaskB1, blocking=True)
-    time.sleep(1)
+    time.sleep(0.5)
     UR5.MoveJ(TaskB2, blocking=True)
-    # time.sleep(1)s
     UR5.MoveL(robot.getCoordinates2(TaskB3), blocking=True)
-    time.sleep(1)
+    time.sleep(0.5)
     TaskB3.HTPoseLocal(translation=np.array([28,2,-2]))
-    time.sleep(1)
+    time.sleep(0.5)
     UR5.MoveL(robot.getCoordinates2(TaskB3), blocking=True)
-    time.sleep(1)
+    time.sleep(0.5)
     TaskB3.HTPoseLocal(translation=np.array([10,-13,13]))
-    time.sleep(1)
+    time.sleep(0.5)
     UR5.MoveL(robot.getCoordinates2(TaskB3), blocking=True)
     UR5.MoveJ(TaskB4, blocking=True)
     UR5.MoveJ(TaskB5, blocking=True)
@@ -333,7 +332,6 @@ def taskE():
     UR5.MoveJ(TaskE1, blocking=True)
     UR5.MoveJ(TaskE1a, blocking=True)
     UR5.MoveL(robot.getCoordinates2(TaskE2), blocking=True)
-    time.sleep(0.5)
     TaskE2.HTPoseLocal(translation=np.array([-33, 0, 0,]))
     UR5.MoveL(robot.getCoordinates2(TaskE2), blocking=True)
     time.sleep(0.5)
@@ -359,15 +357,13 @@ def taskF():
     TaskF2 = [149.774620, -85.566114, 137.023133, -51.266059, 119.913678, -220.092291]
     TaskF5 = []
     UR5.MoveJ(TaskF1)
-    time.sleep(0.5)
     UR5.MoveJ(TaskF2)
-    time.sleep(0.5)
     UR5.MoveL(robot.getCoordinates2(TaskF3), blocking=True)
     time.sleep(0.5)
     UR5.MoveL(robot.getCoordinates2(TaskF4), blocking=True)
     time.sleep(0.5)
     tls.student_tool_attach()
-    time.sleep(2)
+    time.sleep(1)
     TaskF4.HTPoseLocal(translation=np.array([28, 0, 0]))
     UR5.MoveL(robot.getCoordinates2(TaskF4), blocking=True)
 
