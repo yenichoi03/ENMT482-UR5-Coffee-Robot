@@ -99,10 +99,9 @@ class Robot:
         else:
             raise TypeError("mat must be of type rm.Mat, list, or np.ndarray")
         self.UR5.MoveL(roboDk_mat, wait)
-        
-    def MoveLFrame(self, mat, wait=True):
-        self.MoveL(self.getCoordinates(Pose(self.frame, mat)), wait)
-        
+
+    def MoveLFrame(self, mat, tool_transform=np.identity(4), wait=True):
+        self.MoveL(self.getCoordinates(Pose(self.frame, mat), tool_transform=tool_transform), wait)
         
     def MoveTo(self, target_name, wait=True):
         target = self.RDK.Item(target_name, ITEM_TYPE_TARGET)
@@ -165,9 +164,11 @@ class Robot:
 
 
 
-    def getCoordinates(self, pose):
+    def getCoordinates(self, pose, tool_transform=np.identity(4)):
         
-        robot_coordinates = pose.globalPose() @ la.inv(self.robotPose)
+        print(tool_transform)
+        
+        robot_coordinates = pose.globalPose() @ la.inv(tool_transform) @ la.inv(self.robotPose)
 
         return rm.Mat(robot_coordinates.tolist())
 
