@@ -434,9 +434,10 @@ def taskJ():
     robot.attach_tool("rancilio")
     UR5.MoveJ(TaskJ1)
 
-    tls.rancilio_tool_attach_r_ati()
-    # tls.mazzer_tool_detach_r_ati()
+    #COMMENT OUT USUALLY
+    # tls.rancilio_tool_attach_r_ati()
 
+    tls.mazzer_tool_detach_r_ati()
 
     UR5.MoveJ(TaskJ2)
     UR5.MoveL(robot.getCoordinates2(TaskJ3))
@@ -457,7 +458,7 @@ def insertRancilloIntoPUQ():
     robot.set_tool("rancilio_base")
     robot.set_frame(UR_T_PUQ)
     
-    J_PUQ = [-26.408258, -86.174665, -149.019980, -123.736948, -160.936566, -218.904732]
+    J_PUQ = [-26.408258, -86.174665, -149.019980, -123.736948, 199.07, -218.904732]
 
     PUQ_P_PUQ_CLAMP = points.get_point(34)
     PUQ_T_PUQ_CLAMP = transform([-0, -90 + RANC_BASE_ANGLE, 0], PUQ_P_PUQ_CLAMP, rstr="xyz")
@@ -532,9 +533,9 @@ def insertRancilloIntoGroupHead():
 # taskC()
 # taskD()
 # taskE()
-# taskF()
-# taskG()
-# taskH()
-# turnWDT()
+taskF()
+taskG()
+taskH()
+turnWDT()
 taskJ()
 insertRancilloIntoPUQ()
