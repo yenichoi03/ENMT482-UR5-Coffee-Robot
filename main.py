@@ -348,10 +348,10 @@ def taskE():
 ##### Task F #####
 
 def taskF():
-    # tls.mazzer_tool_detach_l_ati()
+    tls.mazzer_tool_detach_l_ati()
 
     # COMMENT OUT USUALLY
-    tls.rancilio_tool_attach_l_ati()
+    # tls.rancilio_tool_attach_l_ati()
     
     robot.attach_tool("rancilio")
 
@@ -622,20 +622,20 @@ def pickupCup():
 
 # robot.run_program("Reset_Simulation_R")
 
-# taskA()
-# taskB()
-# taskC()
-# taskD()
-# taskE()
-# taskF()
-# taskG()
-# taskH()
-# turnWDT()
-# taskJ()
+taskA()
+taskB()
+taskC()
+taskD()
+taskE()
+taskF()
+taskG()
+taskH()
+turnWDT()
+taskJ()
 # robot.tls.rancilio_tool_attach_r_ati()
-# insertRancilloIntoPUQ()
-# insertRancilloIntoGroupHead()
-# dispenseCup()
+insertRancilloIntoPUQ()
+insertRancilloIntoGroupHead()
+dispenseCup()
 pickupCup()
 
 
