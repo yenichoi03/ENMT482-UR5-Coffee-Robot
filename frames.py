@@ -165,9 +165,6 @@ class Robot:
 
 
     def getCoordinates(self, pose, tool_transform=np.identity(4)):
-        
-        print(tool_transform)
-        
         robot_coordinates = pose.globalPose() @ la.inv(tool_transform) @ la.inv(self.robotPose)
 
         return rm.Mat(robot_coordinates.tolist())
