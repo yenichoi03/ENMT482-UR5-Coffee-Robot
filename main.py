@@ -8,6 +8,7 @@ import pandas as pd
 from time import sleep
 from robodk.robolink import *
 
+
 import tools
 import points
 from frames import Robot, Pose, Z_rotation, Y_rotation, X_rotation
@@ -101,25 +102,18 @@ TaskE2.HTPoseLocal(translation=np.array([35,0,0]))
 TaskE3 = [97.926005, -71.661993, 115.527057, -102.854941, -35.249664, 102.911954]
 TaskE4 = [97.920000, -121.870000, 144.280000, -138.680000, -88.250000, 102.910000]
 
-TaskF1 = [-22.220000, -70.900000, -79.220000, -120.080000, 270.000000, -35.000000]
-TaskF2 = [-22.220000, -70.900000, -79.220000, -208.720000, 270.000000, -215.000000]
-TaskF2a = [14.830000, -65.840000, -147.080000, -145.760000, 343.180000, -222.720000]
-TaskF3 = [14.837051, -86.222106, -133.623137, -145.764889, 343.185073, -213.340966]
-TaskF3a = [9.685428, -84.725885, -147.843277, -121.898715, 329.048694, -222.639211]
 
+TaskF3 = Pose(UR_T_MZRSCL, points.HT(np.array([[0,0,1],[0,-1,0],[1,0,0]]).T, np.array([-11.9, -18.6, 10.5])))
+TaskF3.HTPoseLocal(translation=np.array([0,0,-30]))
 
 TaskF4 = Pose(UR_T_MZRSCL, points.HT(np.array([[0,0,1],[0,-1,0],[1,0,0]]).T, np.array([-11.9, -18.6, 10.5])))
-TaskF4.HTPoseLocal(translation=np.array([0,0,-30]))
-TaskF4.HTPoseLocal(rotation=X_rotation(5))
-
-TaskF5 = Pose(UR_T_MZRSCL, points.HT(np.array([[0,0,1],[0,-1,0],[1,0,0]]).T, np.array([-11.9, -18.6, 10.5])))
 
 
-TaskG1 = [2.280468, -91.968315, -133.908766, -136.216586, 325.877640, -217.350610]
-TaskG2 = [2.280000, -91.960000, -133.900000, -136.210000, 273.150000, -217.3500006]
-TaskG4 = Pose(UR_T_WDT, points.HT(np.array([[0,0,1],[0,1,0],[-1,0,0]]).T, np.array([108,0,-42.3])))
-TaskG4.HTPoseLocal(rotation=Y_rotation(4))
-TaskG4.HTPoseLocal(translation=np.array([4,0,-6.5]))
+TaskG1 = [140.880000, -77.330000, 126.430000, -49.070000, 71.440000, -219.750000]
+TaskG2 = [142.734961, -83.484909, 133.072035, -54.924018, 53.259946, -216.549003]
+TaskG3 = Pose(UR_T_WDT, points.HT(np.array([[0,0,1],[0,1,0],[-1,0,0]]).T, np.array([108,0,-42.3])))
+TaskG3.HTPoseLocal(rotation=Y_rotation(4))
+TaskG3.HTPoseLocal(translation=np.array([4,0,-6.5]))
 
 
 TaskH1 = Pose(UR_T_WDT, points.HT(np.array([[0,0,1],[0,1,0],[-1,0,0]]).T, np.array([108,0,-42.3])))
@@ -137,7 +131,7 @@ TaskJ2 = [2.280000, -91.960000, -133.900000, -136.210000, 273.150000, -217.35000
 TaskJ3 = Pose(UR_T_WDT, points.HT(np.array([[0,0,1],[0,1,0],[-1,0,0]]).T, np.array([108,0,-42.3])))
 TaskJ3.HTPoseLocal(rotation=Y_rotation(4))
 TaskJ3.HTPoseLocal(translation=np.array([4,0,-6.5]))
-TaskJ3.HTPoseLocal(translation=np.array([0,0,-30]))
+TaskJ3.HTPoseLocal(translation=np.array([0,0,-40]))
 
 
 #----------------------------------------
@@ -353,32 +347,30 @@ def taskE():
 ##### Task F #####
 
 def taskF():
-    tls.mazzer_tool_detach_r_ati()
+    # tls.mazzer_tool_detach_l_ati()
 
-    # # COMMENT OUT USUALLY
-    # tls.rancilio_tool_attach_r_ati()
+    # COMMENT OUT USUALLY
+    tls.rancilio_tool_attach_l_ati()
     
     robot.attach_tool("rancilio")
 
+    TaskF1 = [149.946987, -98.579907, 128.048888, -29.199352, 119.936276, -219.935088]
+    TaskF2 = [149.774620, -85.566114, 137.023133, -51.266059, 119.913678, -220.092291]
+    TaskF5 = []
     UR5.MoveJ(TaskF1)
     time.sleep(0.5)
     UR5.MoveJ(TaskF2)
-    UR5.MoveJ(TaskF2a)
     time.sleep(0.5)
-    UR5.MoveJ(TaskF3)
-    UR5.MoveJ(TaskF3a)
+    UR5.MoveL(robot.getCoordinates2(TaskF3), blocking=True)
     time.sleep(0.5)
-
-    UR5.MoveL(robot.getCoordinates(TaskF4), blocking=True)
+    UR5.MoveL(robot.getCoordinates2(TaskF4), blocking=True)
     time.sleep(0.5)
-    UR5.MoveL(robot.getCoordinates(TaskF5), blocking=True)
     tls.student_tool_attach()
     time.sleep(2)
-    TaskF5.HTPoseLocal(translation=np.array([28, 0, 0]))
-    UR5.MoveL(robot.getCoordinates(TaskF5), blocking=True)
-    TaskF5.HTPoseLocal(rotation=X_rotation(7))
-    TaskF5.HTPoseLocal(translation=np.array([0, 0, -60]))
-    UR5.MoveL(robot.getCoordinates(TaskF5), blocking=True)
+    TaskF4.HTPoseLocal(translation=np.array([28, 0, 0]))
+    UR5.MoveL(robot.getCoordinates2(TaskF4), blocking=True)
+
+
 
 # taskF()
 
@@ -392,7 +384,7 @@ def taskG():
     UR5.MoveJ(TaskG1)
     UR5.MoveJ(TaskG2)
     time.sleep(1)
-    UR5.MoveL(robot.getCoordinates(TaskG4)) 
+    UR5.MoveL(robot.getCoordinates(TaskG3)) 
     
 # taskG()
 
@@ -404,8 +396,10 @@ def taskH():
     tls.wdt_shut()
     tls.student_tool_detach()
     time.sleep(1)
-    UR5.MoveL(robot.getCoordinates(TaskH1))
-    UR5.MoveJ(TaskH2)
+    UR5.MoveL(robot.getCoordinates2(TaskH1))
+    TaskH1.HTPoseLocal(translation=np.array([200,0,0]))
+    time.sleep(0.5)
+    UR5.MoveL(robot.getCoordinates2(TaskH1))
 
 # taskH()
 
@@ -437,16 +431,23 @@ def turnWDT():
 
 def taskJ():
 
+    robot.attach_tool("rancilio")
     UR5.MoveJ(TaskJ1)
-    tls.mazzer_tool_detach_r_ati()
+
+    tls.rancilio_tool_attach_r_ati()
+    # tls.mazzer_tool_detach_r_ati()
+
+
     UR5.MoveJ(TaskJ2)
-    UR5.MoveL(TaskJ3)
-    TaskJ3.HTPoseLocal(translation=np.array([0,0,30]))
-    UR5.MoveL(TaskJ3)
+    UR5.MoveL(robot.getCoordinates2(TaskJ3))
+    TaskJ3.HTPoseLocal(translation=np.array([0,0,40]))
     time.sleep(1)
+    UR5.MoveL(robot.getCoordinates2(TaskJ3))
     tls.student_tool_attach()
     time.sleep(1)
     tls.wdt_open()
+    TaskJ3.HTPoseLocal(translation=np.array([45,0,0]))
+    UR5.MoveL(robot.getCoordinates2(TaskJ3))
 
 # taskJ()
 
@@ -531,8 +532,9 @@ def insertRancilloIntoGroupHead():
 # taskC()
 # taskD()
 # taskE()
-taskF()
-taskG()
-taskH()
-turnWDT()
+# taskF()
+# taskG()
+# taskH()
+# turnWDT()
 taskJ()
+insertRancilloIntoPUQ()
