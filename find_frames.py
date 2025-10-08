@@ -5,7 +5,13 @@ from scipy.optimize import minimize
 from points import get_point
 
 def transform(r, t, rstr="xyz"):
-    tx, ty, tz, _ = t
+    if len(t) == 3:
+        tx, ty, tz = t
+    elif len(t) == 4:
+        tx, ty, tz, _ = t
+    else:
+        raise ValueError("t must be length 3 or 4")
+    
     R = Rotation.from_euler(rstr, r, degrees=True).as_matrix()
     # sometimes R has shape (3,3,1), sometimes (3,3)
     if len(np.shape(R)) == 3:
