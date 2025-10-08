@@ -61,17 +61,20 @@ print(UR_T_PUQ)
 # Points of Interest
 #----------------------------------------
 
-TaskA1 = [94.210000, -133.070000, 105.060000, -62.570000, -270.350000, -225.530000]
-TaskA2 = [108.104230, -128.007069, 99.968622, 27.626995, -256.446115, -215.098803]
-TaskA3 = [157.966039, -114.414043, 120.644714, -6.800904, -232.105347, -215.543000]
-TaskA4 = [151.544196, -87.655387, 139.792957, -52.690160, -237.244315, -219.687154]
-TaskA5 = [140.831692, -76.036556, 127.027072, -51.412515, -248.428485, -219.296634]
+TaskA1 = [152.680000, -101.020000, 73.590000, -62.580000, 90.000000, -230.790000]
+TaskA2 = [152.680000, -101.020000, 73.590000, 27.420000, 90.000000, -220.000000]
+TaskA3 = [141.810000, -103.450000, 109.800000, -6.450000, 79.840000, -219.930000]
+TaskA4 = [144.394079, -72.875336, 116.403388, -43.581263, 82.721026, -220.101657]
+TaskA5 = [144.970546, -91.289835, 136.484606, -45.245806, 113.103074, -220.090828]
 
 TaskA6 = Pose(UR_T_MZRSCL, points.HT(np.array([[0,0,1],[0,-1,0],[1,0,0]]).T, np.array([-11.9, -18.6, 10.5])))
 TaskA6.HTPoseLocal(rotation=Y_rotation(1.2))
+TaskA6.HTPoseLocal(translation=np.array([10,0,0]))
 
 TaskA7 = [156.865232, -86.750351, 143.143817, -56.620883, -231.396617, -220.254289]
-TaskA8 = [157.487562, -110.565918, 106.842314, 3.719365, -231.208466, -219.947756]
+TaskA8 = [157.490000, -110.570000, 106.840000, 3.720000, 128.790000, -219.950000]
+
+
 TaskB1 = [91.891013, -100.368856, 112.670462, -12.301607, -27.498987, -37.820000]
 TaskB2 = [102.045953, -59.293004, 103.190639, -43.897636, -17.344047, -37.820000]
 TaskB3 = Pose(UR_T_MZRSCL, points.HT(np.array([[-1,0,0],[0,0,1],[0,1,0]]).T, np.array([[41.5,-59.53, -15]]).T))
@@ -84,12 +87,12 @@ TaskC1 = [-42.849194, -95.698290, -113.471427, -60.584526, 90.142564, -42.589968
 TaskC2 = Pose(UR_T_MZR, points.HT(np.array([[0,1,0],[1,0,0],[0,0,-1]]) , np.array([92, -190.3, -140.4])))
 TaskC2.HTPoseLocal(X_rotation(40))
 
-TaskC3 = Pose(UR_T_MZR, points.HT(np.array([[0,1,0],[1,0,0],[0,0,-1]]) , np.array([96, -184.6, -155.5])))
+TaskC3 = Pose(UR_T_MZR, points.HT(np.array([[0,1,0],[1,0,0],[0,0,-1]]) , np.array([100, -181.6, -157.5])))
 TaskC3.HTPoseLocal(translation=np.array([2,2,7]))
 TaskC3.HTPoseLocal(X_rotation(45))
 TaskC4 = [-52.800000, -68.640000, -149.880000, 29.420000, 91.050000, -36.100000]
-TaskC5 = [-52.800000, -32.220000, -149.880000, -9.810000, 91.050000, -36.100000]
-TaskC6 = [101.440000, -149.880000, 144.280000, -266.570000, -88.250000, -310.510000]
+TaskC5 = [-12.610000, -32.220000, -149.880000, -9.810000, 91.050000, -36.100000]
+TaskC6 = [-12.610000, -133.070000, 116.260000, -9.810000, 91.050000, -36.100000]
 
 TaskD1 = [101.444992, -70.379942, 158.430375, -266.579645, -70.862726, -310.514475]
 TaskD2 = [114.136301, -50.841598, 107.451488, -235.299191, -83.437184, -310.117521]
@@ -100,7 +103,7 @@ TaskE2 = Pose(UR_T_MZRSCL, points.HT(np.array([[-1,0,0],[0,0,1],[0,1,0]]).T, np.
 TaskE2.HTPoseLocal(rotation=X_rotation(30))
 TaskE2.HTPoseLocal(translation=np.array([35,0,0]))
 TaskE3 = [97.926005, -71.661993, 115.527057, -102.854941, -35.249664, 102.911954]
-TaskE4 = [97.920000, -121.870000, 144.280000, -138.680000, -88.250000, 102.910000]
+TaskE4 = [93.726724, -109.503783, 131.043542, -137.671425, -86.399892, 99.143979]
 
 
 TaskF3 = Pose(UR_T_MZRSCL, points.HT(np.array([[0,0,1],[0,-1,0],[1,0,0]]).T, np.array([-11.9, -18.6, 10.5])))
@@ -166,7 +169,7 @@ def pullDoseBar():
         TaskD3 = Pose(UR_T_MZR, points.HT(np.array([[1,0,0],[0,-1,0],[0,0,-1]]), np.array([84.7,-131.3,-85])))
         TaskD3.HTPoseLocal(X_rotation(24.5),np.array([-4,-20,2]))
         #Lever Point 1
-        UR5.MoveL(robot.getCoordinates(TaskD3), blocking = True)
+        UR5.MoveL(robot.getCoordinates2(TaskD3), blocking = True)
 
         scale_weight = client.read()
         print(f"Current Weight: {scale_weight}")
@@ -176,7 +179,7 @@ def pullDoseBar():
         time.sleep(0.5)
         #lever point 2
         TaskD3.HTPoseLocal(translation=np.array([0,0,-25]))
-        UR5.MoveL(robot.getCoordinates(TaskD3), blocking = True)
+        UR5.MoveL(robot.getCoordinates2(TaskD3), blocking = True)
         
         #check weight
         scale_weight = client.read()
@@ -188,7 +191,7 @@ def pullDoseBar():
         time.sleep(0.5)
         #lever point 3
         TaskD3.HTPoseLocal(translation=np.array([0,0,-25]))
-        UR5.MoveL(robot.getCoordinates(TaskD3), blocking = True)
+        UR5.MoveL(robot.getCoordinates2(TaskD3), blocking = True)
 
         #check weight
         scale_weight = client.read()
@@ -200,7 +203,7 @@ def pullDoseBar():
         time.sleep(0.5)
         #lever point 4 
         TaskD3.HTPoseLocal(translation=np.array([0,0,-25]))
-        UR5.MoveL(robot.getCoordinates(TaskD3), blocking = True)
+        UR5.MoveL(robot.getCoordinates2(TaskD3), blocking = True)
 
         #check weight
         scale_weight = client.read()
@@ -212,7 +215,7 @@ def pullDoseBar():
         time.sleep(0.5)
         #lever point 5
         TaskD3.HTPoseLocal(translation=np.array([0,0,-30]))
-        UR5.MoveL(robot.getCoordinates(TaskD3), blocking = True)
+        UR5.MoveL(robot.getCoordinates2(TaskD3), blocking = True)
 
         #check weight
         scale_weight = client.read()
@@ -224,11 +227,11 @@ def pullDoseBar():
         #go back to beginning
         print("Moving back to start position")
         TaskD3.HTPoseLocal(translation=np.array([30,0,0]))
-        UR5.MoveL(robot.getCoordinates(TaskD3), blocking = True)
+        UR5.MoveL(robot.getCoordinates2(TaskD3), blocking = True)
         UR5.MoveJ(TaskD2)
 
     TaskD3.HTPoseLocal(translation=np.array([30,0,0]))
-    UR5.MoveL(robot.getCoordinates(TaskD3), blocking = True)
+    UR5.MoveL(robot.getCoordinates2(TaskD3), blocking = True)
     UR5.MoveJ(TaskD1)
 
 ##### Task A #####
@@ -241,11 +244,13 @@ def taskA():
     UR5.MoveJ(TaskA3, blocking=True)
     UR5.MoveJ(TaskA4, blocking=True)
     UR5.MoveJ(TaskA5, blocking=True)
-    UR5.MoveL(robot.getCoordinates(TaskA6), blocking=True)
+    UR5.MoveL(robot.getCoordinates2(TaskA6), blocking=True)
+    TaskA6.HTPoseLocal(translation=np.array([-10,0,0]))
+    UR5.MoveL(robot.getCoordinates2(TaskA6), blocking=True)
     tls.student_tool_detach()
     time.sleep(1)
     TaskA6.HTPoseLocal(translation=np.array([0,0,-100]))
-    UR5.MoveL(robot.getCoordinates(TaskA6), blocking=True)
+    UR5.MoveL(robot.getCoordinates2(TaskA6), blocking=True)
     # UR5.MoveJ(TaskA7, blocking=True)
     UR5.MoveJ(TaskA8, blocking=True)
 
@@ -260,15 +265,15 @@ def taskB():
     time.sleep(1)
     UR5.MoveJ(TaskB2, blocking=True)
     # time.sleep(1)s
-    UR5.MoveL(robot.getCoordinates(TaskB3), blocking=True)
+    UR5.MoveL(robot.getCoordinates2(TaskB3), blocking=True)
     time.sleep(1)
     TaskB3.HTPoseLocal(translation=np.array([28,2,-2]))
     time.sleep(1)
-    UR5.MoveL(robot.getCoordinates(TaskB3), blocking=True)
+    UR5.MoveL(robot.getCoordinates2(TaskB3), blocking=True)
     time.sleep(1)
     TaskB3.HTPoseLocal(translation=np.array([10,-13,13]))
     time.sleep(1)
-    UR5.MoveL(robot.getCoordinates(TaskB3), blocking=True)
+    UR5.MoveL(robot.getCoordinates2(TaskB3), blocking=True)
     UR5.MoveJ(TaskB4, blocking=True)
     UR5.MoveJ(TaskB5, blocking=True)
     UR5.MoveJ(TaskB6, blocking=True)
@@ -282,28 +287,28 @@ def taskB():
 def taskC():
     # KEEP COMMENTED OUT UNLESS SPOTCHECK
     # tls.mazzer_tool_attach_l_ati()
-
+    
     robot.attach_tool("mazzer_tip")
     UR5.MoveJ(TaskC1, blocking=True)
     #PUSH ON BUTTON
-    UR5.MoveL(robot.getCoordinates(TaskC2), blocking=True)
+    UR5.MoveL(robot.getCoordinates2(TaskC2), blocking=True)
     TaskC2.HTPoseLocal(translation=np.array([0,0,10]))
-    UR5.MoveL(robot.getCoordinates(TaskC2), blocking=True)
+    UR5.MoveL(robot.getCoordinates2(TaskC2), blocking=True)
     time.sleep(0.5)
     TaskC2.HTPoseLocal(translation=np.array([0,0,-14]))
-    UR5.MoveL(robot.getCoordinates(TaskC2), blocking=True)
+    UR5.MoveL(robot.getCoordinates2(TaskC2), blocking=True)
     #WAIT
     time.sleep(5)
     #PUSH OFF BUTTON
-    UR5.MoveL(robot.getCoordinates(TaskC3), blocking=True)
+    UR5.MoveL(robot.getCoordinates2(TaskC3), blocking=True)
     TaskC3.HTPoseLocal(translation=np.array([2,3,10]))
-    UR5.MoveL(robot.getCoordinates(TaskC3), blocking=True)
+    UR5.MoveL(robot.getCoordinates2(TaskC3), blocking=True)
     time.sleep(0.5)
     TaskC3.HTPoseLocal(translation=np.array([-2,-3,-14]))
-    UR5.MoveL(robot.getCoordinates(TaskC3), blocking=True)
+    UR5.MoveL(robot.getCoordinates2(TaskC3), blocking=True)
     time.sleep(0.5)
     TaskC3.HTPoseLocal(translation=np.array([-20]))
-    UR5.MoveL(robot.getCoordinates(TaskC3), blocking=True)
+    UR5.MoveL(robot.getCoordinates2(TaskC3), blocking=True)
     UR5.MoveJ(TaskC4)
     UR5.MoveJ(TaskC5)
     UR5.MoveJ(TaskC6)
@@ -331,13 +336,13 @@ def taskE():
     robot.attach_tool("mazzer_tip")
     UR5.MoveJ(TaskE1, blocking=True)
     UR5.MoveJ(TaskE1a, blocking=True)
-    UR5.MoveL(robot.getCoordinates(TaskE2), blocking=True)
+    UR5.MoveL(robot.getCoordinates2(TaskE2), blocking=True)
     time.sleep(0.5)
     TaskE2.HTPoseLocal(translation=np.array([-33, 0, 0,]))
-    UR5.MoveL(robot.getCoordinates(TaskE2), blocking=True)
+    UR5.MoveL(robot.getCoordinates2(TaskE2), blocking=True)
     time.sleep(0.5)
     TaskE2.HTPoseLocal(translation=np.array([-10, -9, 9,]))
-    UR5.MoveL(robot.getCoordinates(TaskE2), blocking=True)
+    UR5.MoveL(robot.getCoordinates2(TaskE2), blocking=True)
     time.sleep(0.5)
     UR5.MoveJ(TaskE3)
     UR5.MoveJ(TaskE4)
@@ -532,10 +537,10 @@ def insertRancilloIntoGroupHead():
 # taskB()
 # taskC()
 # taskD()
-# taskE()
+taskE()
 taskF()
 taskG()
 taskH()
 turnWDT()
-taskJ()
-insertRancilloIntoPUQ()
+# taskJ()
+# insertRancilloIntoPUQ()
