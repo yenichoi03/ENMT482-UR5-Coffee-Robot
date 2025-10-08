@@ -3,6 +3,7 @@ from numpy import cos, sin, pi
 import robodk.robomath as rm
 import numpy.linalg as la
 from robodk.robolink import *
+from robodk import *
 import tools
 # Importing the UR5 pose conversion functions
 
@@ -168,6 +169,12 @@ class Robot:
         robot_coordinates = pose.globalPose() @ la.inv(tool_transform) @ la.inv(self.robotPose)
 
         return rm.Mat(robot_coordinates.tolist())
+    
+    def getCoordinates2(self, pose):
+
+        robot_coordinates = pose.globalPose() @ la.inv(self.robotPose)
+
+        return UR_2_Pose(Pose_2_UR(robot_coordinates))
 
 # class Frame:
 #     """
