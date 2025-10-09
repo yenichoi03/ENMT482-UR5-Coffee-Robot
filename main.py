@@ -70,81 +70,6 @@ UR_T_CDIS = transform([0, -90, 0], UR_P_CDIS)
 # Points of Interest
 #----------------------------------------
 
-TaskA1 = [152.680000, -101.020000, 73.590000, -62.580000, 90.000000, -230.790000]
-TaskA2 = [152.680000, -101.020000, 73.590000, 27.420000, 90.000000, -220.000000]
-TaskA3 = [141.810000, -103.450000, 109.800000, -6.450000, 79.840000, -219.930000]
-TaskA4 = [144.394079, -72.875336, 116.403388, -43.581263, 82.721026, -220.101657]
-TaskA5 = [144.970546, -91.289835, 136.484606, -45.245806, 113.103074, -220.090828]
-
-TaskA6 = Pose(UR_T_MZRSCL, points.HT(np.array([[0,0,1],[0,-1,0],[1,0,0]]).T, np.array([-11.9, -18.6, 10.5])))
-TaskA6.HTPoseLocal(rotation=Y_rotation(1.2))
-TaskA6.HTPoseLocal(translation=np.array([10,0,0]))
-
-TaskA7 = [156.865232, -86.750351, 143.143817, -56.620883, -231.396617, -220.254289]
-TaskA8 = [157.490000, -110.570000, 106.840000, 3.720000, 128.790000, -219.950000]
-
-
-TaskB1 = [91.891013, -100.368856, 112.670462, -12.301607, -27.498987, -37.820000]
-TaskB2 = [102.045953, -59.293004, 103.190639, -43.897636, -17.344047, -37.820000]
-TaskB3 = Pose(UR_T_MZRSCL, points.HT(np.array([[-1,0,0],[0,0,1],[0,1,0]]).T, np.array([[41.5,-59.53, -15]]).T))
-TaskB3.HTPoseLocal(rotation=X_rotation(30))
-TaskB4 = [88.250000, -102.260000, 127.470000, -91.160000, -39.870000, 93.720000]
-TaskB5 = [180.000000, -90.000000, 90.000000, -90.000000, -90.000000, -90.000000]
-TaskB6 = [-0.000000, -90.000000, -90.000000, -90.000000, 90.000000, -0.000000]
-
-TaskC1 = [-42.849194, -95.698290, -113.471427, -60.584526, 90.142564, -42.589968]
-TaskC2 = Pose(UR_T_MZR, points.HT(np.array([[0,1,0],[1,0,0],[0,0,-1]]) , np.array([92, -190.3, -140.4])))
-TaskC2.HTPoseLocal(X_rotation(40))
-
-TaskC3 = Pose(UR_T_MZR, points.HT(np.array([[0,1,0],[1,0,0],[0,0,-1]]) , np.array([100, -181.6, -157.5])))
-TaskC3.HTPoseLocal(translation=np.array([2,2,7]))
-TaskC3.HTPoseLocal(X_rotation(45))
-TaskC4 = [-52.800000, -68.640000, -149.880000, 29.420000, 91.050000, -36.100000]
-TaskC5 = [-12.610000, -32.220000, -149.880000, -9.810000, 91.050000, -36.100000]
-TaskC6 = [-12.610000, -133.070000, 116.260000, -9.810000, 91.050000, -36.100000]
-
-TaskD1 = [101.444992, -70.379942, 158.430375, -266.579645, -70.862726, -310.514475]
-TaskD2 = [114.136301, -50.841598, 107.451488, -235.299191, -83.437184, -310.117521]
-
-TaskE1 = [91.891013, -100.368856, 112.670462, -12.301607, -27.498987, -37.820000]
-TaskE1a = [88.414389, -71.995392, 116.088075, -47.164454, -31.124382, -35.069312]
-TaskE2 = Pose(UR_T_MZRSCL, points.HT(np.array([[-1,0,0],[0,0,1],[0,1,0]]).T, np.array([[41.5,-59.53, -15]]).T))
-TaskE2.HTPoseLocal(rotation=X_rotation(30))
-TaskE2.HTPoseLocal(translation=np.array([35,0,0]))
-TaskE3 = [97.926005, -71.661993, 115.527057, -102.854941, -35.249664, 102.911954]
-TaskE4 = [93.726724, -109.503783, 131.043542, -137.671425, -86.399892, 99.143979]
-
-
-TaskF3 = Pose(UR_T_MZRSCL, points.HT(np.array([[0,0,1],[0,-1,0],[1,0,0]]).T, np.array([-11.9, -18.6, 10.5])))
-TaskF3.HTPoseLocal(translation=np.array([0,0,-30]))
-
-TaskF4 = Pose(UR_T_MZRSCL, points.HT(np.array([[0,0,1],[0,-1,0],[1,0,0]]).T, np.array([-11.9, -18.6, 10.5])))
-
-
-TaskG1 = [140.880000, -77.330000, 126.430000, -49.070000, 71.440000, -219.750000]
-TaskG2 = [142.734961, -83.484909, 133.072035, -54.924018, 53.259946, -216.549003]
-TaskG3 = Pose(UR_T_WDT, points.HT(np.array([[0,0,1],[0,1,0],[-1,0,0]]).T, np.array([108,0,-42.3])))
-TaskG3.HTPoseLocal(rotation=Y_rotation(4))
-TaskG3.HTPoseLocal(translation=np.array([4,0,-6.5]))
-
-
-TaskH1 = Pose(UR_T_WDT, points.HT(np.array([[0,0,1],[0,1,0],[-1,0,0]]).T, np.array([108,0,-42.3])))
-TaskH1.HTPoseLocal(rotation=Y_rotation(4))
-TaskH1.HTPoseLocal(translation=np.array([4,0,-6.5]))
-TaskH1.HTPoseLocal(translation=np.array([0,0,-30]))
-
-TaskH2 = [2.133484, -74.917273, -92.554855, -188.442647, 272.072664, -219.659144]
-
-TaskJ1 = [158.615976, -79.991641, 79.578291, -89.306287, -89.430864, -61.455180]
-
-
-TaskJ2 = [2.280000, -91.960000, -133.900000, -136.210000, 273.150000, -217.3500006]
-
-TaskJ3 = Pose(UR_T_WDT, points.HT(np.array([[0,0,1],[0,1,0],[-1,0,0]]).T, np.array([108,0,-42.3])))
-TaskJ3.HTPoseLocal(rotation=Y_rotation(4))
-TaskJ3.HTPoseLocal(translation=np.array([4,0,-6.5]))
-TaskJ3.HTPoseLocal(translation=np.array([0,0,-40]))
-
 
 #----------------------------------------
 # Defining the Robot Class
@@ -242,6 +167,19 @@ def pullDoseBar():
 ##### Task A #####
 
 def taskA():
+
+    TaskA1 = [152.680000, -101.020000, 73.590000, -62.580000, 90.000000, -230.790000]
+    TaskA2 = [152.680000, -101.020000, 73.590000, 27.420000, 90.000000, -220.000000]
+    TaskA3 = [141.810000, -103.450000, 109.800000, -6.450000, 79.840000, -219.930000]
+    TaskA4 = [144.394079, -72.875336, 116.403388, -43.581263, 82.721026, -220.101657]
+    TaskA5 = [144.970546, -91.289835, 136.484606, -45.245806, 113.103074, -220.090828]
+
+    TaskA6 = Pose(UR_T_MZRSCL, points.HT(np.array([[0,0,1],[0,-1,0],[1,0,0]]).T, np.array([-11.9, -18.6, 10.5])))
+    TaskA6.HTPoseLocal(rotation=Y_rotation(1.2))
+    TaskA6.HTPoseLocal(translation=np.array([10,0,0]))
+
+    TaskA7 = [156.865232, -86.750351, 143.143817, -56.620883, -231.396617, -220.254289]
+    TaskA8 = [157.490000, -110.570000, 106.840000, 3.720000, 128.790000, -219.950000]
     tls.rancilio_tool_attach_l_ati()
     robot.attach_tool("rancilio")
     UR5.MoveJ(TaskA1, blocking=True)
@@ -263,6 +201,14 @@ def taskA():
 
 # # #### Task B #####
 def taskB():
+
+    TaskB1 = [91.891013, -100.368856, 112.670462, -12.301607, -27.498987, -37.820000]
+    TaskB2 = [102.045953, -59.293004, 103.190639, -43.897636, -17.344047, -37.820000]
+    TaskB3 = Pose(UR_T_MZRSCL, points.HT(np.array([[-1,0,0],[0,0,1],[0,1,0]]).T, np.array([[41.5,-59.53, -15]]).T))
+    TaskB3.HTPoseLocal(rotation=X_rotation(30))
+    TaskB4 = [88.250000, -102.260000, 127.470000, -91.160000, -39.870000, 93.720000]
+    TaskB5 = [180.000000, -90.000000, 90.000000, -90.000000, -90.000000, -90.000000]
+    TaskB6 = [-0.000000, -90.000000, -90.000000, -90.000000, 90.000000, -0.000000]
     tls.mazzer_tool_attach_l_ati()
     robot.attach_tool("mazzer_tip")
     time.sleep(0.5)
@@ -287,11 +233,21 @@ def taskB():
 
 # # ##### Task C #####
 
-
 def taskC():
     # KEEP COMMENTED OUT UNLESS SPOTCHECK
     # tls.mazzer_tool_attach_l_ati()
     
+    TaskC1 = [-42.849194, -95.698290, -113.471427, -60.584526, 90.142564, -42.589968]
+    TaskC2 = Pose(UR_T_MZR, points.HT(np.array([[0,1,0],[1,0,0],[0,0,-1]]) , np.array([92, -190.3, -140.4])))
+    TaskC2.HTPoseLocal(X_rotation(40))
+
+    TaskC3 = Pose(UR_T_MZR, points.HT(np.array([[0,1,0],[1,0,0],[0,0,-1]]) , np.array([100, -181.6, -157.5])))
+    TaskC3.HTPoseLocal(translation=np.array([2,2,7]))
+    TaskC3.HTPoseLocal(X_rotation(45))
+    TaskC4 = [-52.800000, -68.640000, -149.880000, 29.420000, 91.050000, -36.100000]
+    TaskC5 = [-12.610000, -32.220000, -149.880000, -9.810000, 91.050000, -36.100000]
+    TaskC6 = [-12.610000, -133.070000, 116.260000, -9.810000, 91.050000, -36.100000]
+
     robot.attach_tool("mazzer_tip")
     UR5.MoveJ(TaskC1, blocking=True)
     #PUSH ON BUTTON
@@ -325,6 +281,9 @@ def taskD():
     # KEEP COMMENTED OUT UNLESS SPOTCHECK
     # tls.mazzer_tool_attach_l_ati()
 
+    TaskD1 = [101.444992, -70.379942, 158.430375, -266.579645, -70.862726, -310.514475]
+    TaskD2 = [114.136301, -50.841598, 107.451488, -235.299191, -83.437184, -310.117521]
+
     robot.attach_tool("mazzer_dose_bar")
     UR5.MoveJ(TaskD1)
     UR5.MoveJ(TaskD2)
@@ -337,6 +296,15 @@ def taskD():
 
 def taskE():
     
+
+    TaskE1 = [91.891013, -100.368856, 112.670462, -12.301607, -27.498987, -37.820000]
+    TaskE1a = [88.414389, -71.995392, 116.088075, -47.164454, -31.124382, -35.069312]
+    TaskE2 = Pose(UR_T_MZRSCL, points.HT(np.array([[-1,0,0],[0,0,1],[0,1,0]]).T, np.array([[41.5,-59.53, -15]]).T))
+    TaskE2.HTPoseLocal(rotation=X_rotation(30))
+    TaskE2.HTPoseLocal(translation=np.array([35,0,0]))
+    TaskE3 = [97.926005, -71.661993, 115.527057, -102.854941, -35.249664, 102.911954]
+    TaskE4 = [93.726724, -109.503783, 131.043542, -137.671425, -86.399892, 99.143979]
+
     robot.attach_tool("mazzer_tip")
     UR5.MoveJ(TaskE1, blocking=True)
     UR5.MoveJ(TaskE1a, blocking=True)
@@ -357,9 +325,17 @@ def taskE():
 def taskF():
     tls.mazzer_tool_detach_l_ati()
 
+
+    
+
+
     # COMMENT OUT USUALLY
     # tls.rancilio_tool_attach_l_ati()
     
+    TaskF3 = Pose(UR_T_MZRSCL, points.HT(np.array([[0,0,1],[0,-1,0],[1,0,0]]).T, np.array([-11.9, -18.6, 10.5])))
+    TaskF3.HTPoseLocal(translation=np.array([0,0,-30]))
+    TaskF4 = Pose(UR_T_MZRSCL, points.HT(np.array([[0,0,1],[0,-1,0],[1,0,0]]).T, np.array([-11.9, -18.6, 10.5])))
+
     robot.attach_tool("rancilio")
 
     TaskF1 = [149.946987, -98.579907, 128.048888, -29.199352, 119.936276, -219.935088]
@@ -383,6 +359,12 @@ def taskF():
 
 def taskG():
 
+    TaskG1 = [140.880000, -77.330000, 126.430000, -49.070000, 71.440000, -219.750000]
+    TaskG2 = [142.734961, -83.484909, 133.072035, -54.924018, 53.259946, -216.549003]
+    TaskG3 = Pose(UR_T_WDT, points.HT(np.array([[0,0,1],[0,1,0],[-1,0,0]]).T, np.array([108,0,-42.3])))
+    TaskG3.HTPoseLocal(rotation=Y_rotation(4))
+    TaskG3.HTPoseLocal(translation=np.array([4,0,-6.5]))
+
     robot.attach_tool("rancilio")
     tls.wdt_open()
     UR5.MoveJ(TaskG1)
@@ -395,6 +377,13 @@ def taskG():
 ##### Task H #####
 
 def taskH():
+
+    TaskH1 = Pose(UR_T_WDT, points.HT(np.array([[0,0,1],[0,1,0],[-1,0,0]]).T, np.array([108,0,-42.3])))
+    TaskH1.HTPoseLocal(rotation=Y_rotation(4))
+    TaskH1.HTPoseLocal(translation=np.array([4,0,-6.5]))
+    TaskH1.HTPoseLocal(translation=np.array([0,0,-30]))
+
+    TaskH2 = [2.133484, -74.917273, -92.554855, -188.442647, 272.072664, -219.659144]
 
     robot.attach_tool("rancilio")
     tls.wdt_shut()
@@ -434,6 +423,13 @@ def turnWDT():
 ##### Task J #####
 
 def taskJ():
+
+    TaskJ1 = [158.615976, -79.991641, 79.578291, -89.306287, -89.430864, -61.455180]
+    TaskJ2 = [2.280000, -91.960000, -133.900000, -136.210000, 273.150000, -217.3500006]
+    TaskJ3 = Pose(UR_T_WDT, points.HT(np.array([[0,0,1],[0,1,0],[-1,0,0]]).T, np.array([108,0,-42.3])))
+    TaskJ3.HTPoseLocal(rotation=Y_rotation(4))
+    TaskJ3.HTPoseLocal(translation=np.array([4,0,-6.5]))
+    TaskJ3.HTPoseLocal(translation=np.array([0,0,-40]))
 
     robot.attach_tool("rancilio")
     UR5.MoveJ(TaskJ1)
