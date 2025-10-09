@@ -4,12 +4,14 @@ import numpy.linalg as la
 from time import sleep
 from robodk.robolink import *
 import robodk.robomath as rm
-import math
+from modbus_scale_client import modbus_scale_client
 
 import tools
 import points as pt
 import frames as fr
 
+IP_MAZZER_3 = "192.168.22.3"
+WATER_SCALE = 28 # This shouldbe 32g, bt giving this some tolerance
 RANCILIO_DEPTH = 21   # mm 
 TC_ACTUATE_DEPTH = 3    # mm
 
@@ -25,6 +27,20 @@ robot_program = RDK.Item("Reset_Simulation_R", ITEM_TYPE_PROGRAM)
 robot_program.RunCode()
 robot_program.WaitFinished()
 
+def hotWaterScale():
+    client = modbus_scale_client.ModbusScaleClient(host = IP_MAZZER_3)
+    if client.server_exists() == False:
+        RDK.ShowMessage("No scale detected, output will be simulated.")
+
+    scale_weight = 0
+    while (1): 
+        scale_weight = client.read()
+        print(f"Current Weight: {scale_weight}")
+        if (scale_weight > WATER_SCALE):
+            print(f"Accepted Weight Reached: {scale_weight}")
+            break
+
+
 
 
 def taskO(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):
@@ -32,6 +48,7 @@ def taskO(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):
 
     J_pt = [-147.080000, -60.560000, -106.460000, -102.660000, 90.500000, -248.060000]
     J_pt_2 = [-141.470000, -107.860000, -113.460000, -35.020000, 107.860000, -235.990000]
+    J_pt_3 = [-151.008515, -90.825565, -125.037576, -50.921888, 110.144087, -220.310449]
 
     UR_T_RS = pt.HT(np.array([[c, -s, 0], [s,  c, 0], [0,  0, 1]]), np.array([[dx, dy, dz]]).T)
     TCP_T_MT = pt.HT(fr.Z_rotation(50),np.zeros((3,1)))
@@ -40,8 +57,8 @@ def taskO(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):
     # Rancilio scale lock left locked position in rancilio scale coordinates
     RS_R_LVR = np.array([[0,1,0],[0,0,1],[1,0,0]])
     RS_T_LVR_HOVER = pt.HT(RS_R_LVR, np.array([[45,-59.53, -15]]).T)
-    RS_T_LVR_PUSH = pt.HT(RS_R_LVR, np.array([[-5,-59.53, -15]]).T)
-    RS_T_LVR_OPEN = pt.HT(RS_R_LVR, np.array([[-5,-59.53,-20]]).T)
+    RS_T_LVR_PUSH = pt.HT(RS_R_LVR, np.array([[4,-59.53, -15]]).T)
+    RS_T_LVR_OPEN = pt.HT(RS_R_LVR, np.array([[4,-59.53,-26]]).T)
 
     LVR_T_LVR_ANGLE = pt.HT(fr.X_rotation(-40) @ fr.Y_rotation(-70), (np.zeros(3)).T)
 
@@ -57,6 +74,7 @@ def taskO(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):
     UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOVER)), blocking=True)
     UR5.MoveL(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_PUSH)), blocking=True)
     UR5.MoveL(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_OPEN)), blocking=True)
+    UR5.MoveJ(J_pt_3, blocking=True)
 
 
 
@@ -65,6 +83,7 @@ def taskP(dx=-412, dy=-478.8, dz=348, s=0.868, c=0.497):
     
     J_pt = [-123.655045, -69.421193, -128.109122, -73.060485, 98.452829, -233.732016]
     J_pt_2 = [-115.950000, -68.640000, -141.480000, -147.080000, -85.930000, 57.480000]
+    J_pt_3 = [-132.313727, -69.790692, -126.970473, -163.431778, -102.363454, 80.461160]
     UR_T_RAN = pt.HT(np.array([[c, -s, 0], [s,  c, 0], [0,  0, 1]]), np.array([[dx, dy, dz]]).T)
     TCP_T_MT = pt.HT(fr.Z_rotation(10),np.zeros((3,1)))
     MT_T_SWTCH = pt.HT(np.identity(3), (np.array([[0,0,102.82]])).T)
@@ -85,8 +104,9 @@ def taskP(dx=-412, dy=-478.8, dz=348, s=0.868, c=0.497):
     UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOVER)), blocking=True)
     UR5.MoveL(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_PUSH)), blocking=True)
     UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOVER)), blocking=True)
-    time.sleep(3)
+    hotWaterScale()
     UR5.MoveL(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_CLOSE)), blocking=True)
+    UR5.MoveJ(J_pt_3, blocking=True)
     
 
 
@@ -103,7 +123,7 @@ def taskQ(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):
     RS_R_LVR = np.array([[0,1,0],[0,0,1],[1,0,0]])
     RS_T_LVR_HOVER = pt.HT(RS_R_LVR, np.array([[-10,-59.53,-15]]).T)
     RS_T_LVR_PUSH = pt.HT(RS_R_LVR, np.array([[46,-59.53, -15]]).T)
-    RS_T_LVR_CLOSE = pt.HT(RS_R_LVR, np.array([[46,-59.53,-20]]).T)
+    RS_T_LVR_CLOSE = pt.HT(RS_R_LVR, np.array([[46,-59.53,-25]]).T)
 
     LVR_T_LVR_ANGLE = pt.HT(fr.X_rotation(-70) @ fr.Y_rotation(-70), (np.zeros(3)).T)
     
@@ -126,9 +146,9 @@ def taskQ(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):
 def taskR(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):
     """Use the cup tool to carefully pick up the cup of coffee and place it in the customer zone.""" 
 
-    J_pt = [-100.860000, -46.230000, -133.070000, -132.470000, 26.960000, -117.700000]
+    J_pt = [-74.197400, -63.314405, -129.524892, -104.971428, 22.248671, -132.909724]
     J_pt_2 = [-158.432910, -58.335301, -130.324943, -170.713769, -128.529875, 140.830660]
-    J_pt_3 = [-233.083704, -55.122120, -152.945366, -151.171783, -142.768980, 140.890225]
+    J_pt_3 = [-236.474578, -60.655689, -155.929671, -143.797531, -146.043122, 140.690648]
     J_pt_4 = [-116.260000, -47.110000, -135.230000, -176.800000, -141.720000, 143.28]
     J_pt_zone = [-198.212656, -59.051435, -143.662733, -157.039215, -107.954827, 140.531521]
 
@@ -145,7 +165,7 @@ def taskR(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):
     # Customer zone in UR coordinates 
     UR_R_ZONE = np.array([[0,0,-1],[0,1,0],[1,0,0]])
     UR_T_ZONE = pt.HT(UR_R_ZONE, np.array([[-420, 150, 65]]).T)
-    UR_T_PLACE = pt.HT(UR_R_ZONE, np.array([[-420, 150, 51]]).T)
+    UR_T_PLACE = pt.HT(UR_R_ZONE, np.array([[-420, 150, 25]]).T)
 
     # Homogeneous Transforms
     UR_T_TCP_HOVER_OPEN = rm.Mat((UR_T_RS @ RS_T_CUP_HOVER @ la.inv(CT_OPEN_T_CUP) @ la.inv(TCP_T_CT)).tolist())
@@ -175,11 +195,8 @@ def taskR(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):
     tls.cup_tool_shut_ur5()
     UR5.MoveJ(J_pt_4, blocking=True)
     tls.cup_tool_detach_r_ati()
+    UR5.MoveJ(RDK.Item("Home_R", ITEM_TYPE_TARGET), True)
     
-
-def taskS():
-    """Remove the Rancilio tool from the group head"""
-    tls.rancilio_tool_attach_r_ati()
 
 
  
@@ -236,10 +253,8 @@ def taskU(dx=-150.80, dy=-542.10, dz=179):
 
 def taskV():
     """Return the Rancilio tool to the tool stand."""
-
-    # Perform task V
     tls.rancilio_tool_detach_r_ati()
-    UR5.MoveJ(RDK.Item("Home_R", ITEM_TYPE_TARGET), True)
+    
 
 
 if __name__ == "__main__":
@@ -249,9 +264,9 @@ if __name__ == "__main__":
     taskP()
     taskQ()
 
-    # Non working tasks (TCP rotations are wrong)
-    taskR()
+    # TODO: Task S (getting the rancilio tool out of the group head)
     taskT()
     taskU()
     taskV()
+    taskR() # Robot may go out of bounds. Need to verify this with a TA
     
