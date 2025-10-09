@@ -17,15 +17,14 @@ TC_ACTUATE_DEPTH = 3    # mm
 
 
 # Setup Robot  
+# RDK.setRunMode(RUNMODE_SIMULATE)
 RDK = Robolink()
-RDK.setRunMode(RUNMODE_SIMULATE)
 UR5 = RDK.Item("UR5", ITEM_TYPE_ROBOT)
-
 tls = tools.Tools(RDK)
 
-robot_program = RDK.Item("Reset_Simulation_R", ITEM_TYPE_PROGRAM)
-robot_program.RunCode()
-robot_program.WaitFinished()
+# robot_program = RDK.Item("Reset_Simulation_R", ITEM_TYPE_PROGRAM)
+# robot_program.RunCode()
+# robot_program.WaitFinished()
 
 def hotWaterScale():
     client = modbus_scale_client.ModbusScaleClient(host = IP_MAZZER_3)

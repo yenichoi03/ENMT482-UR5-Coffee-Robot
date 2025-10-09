@@ -7,6 +7,7 @@ from numpy.linalg import inv
 import pandas as pd
 from time import sleep
 from robodk.robolink import *
+import yeni_tasks as yc
 
 
 import tools
@@ -628,40 +629,37 @@ def pickupCup():
     robot.MoveLFrame(RS_T_CUP_LEAVE, tt)
     robot.tls.cup_tool_shut_ur5()
     
-##### Task O #####
-
-##### Task P #####
-
-##### Task Q #####
-
-##### Task R #####
-
-##### Task S #####
-
-##### Task T #####
-
-##### Task U #####
-
-##### Task V #####
 
 
-robot.run_program("Reset_Simulation_R")
+if __name__ == "__main__":
+    robot.run_program("Reset_Simulation_R")
 
-# taskA()
-# taskB()
-# taskC()
-# taskD()
-# taskE()
-# taskF()
-# taskG()
-# taskH()
-# turnWDT()
-robot.tls.rancilio_tool_attach_r_ati()
-taskJ()
-insertRancilloIntoPUQ()
-insertRancilloIntoGroupHead()
-dispenseCup()
-pickupCup()
+    # taskA()
+    # taskB()
+    # taskC()
+    # taskD()
+    # taskE()
+    # taskF()
+    # taskG()
+    # taskH()
+    # turnWDT()
+    robot.tls.rancilio_tool_attach_r_ati()
+    taskJ()
+    insertRancilloIntoPUQ()
+    insertRancilloIntoGroupHead()
+    dispenseCup()
+    pickupCup()
+
+    # Yeni's Tasks
+    yc.taskO()
+    yc.taskP()
+    yc.taskQ()
+
+    # TODO: Task S (getting the rancilio tool out of the group head)
+    yc.taskT()
+    yc.taskU()
+    yc.taskV()
+    yc.taskR() # Robot may go out of bounds. Need to verify this with a TA
 
 
 
