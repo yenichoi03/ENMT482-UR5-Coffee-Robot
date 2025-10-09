@@ -2,7 +2,12 @@ import numpy as np
 from numpy import cos, sin, pi
 import robodk.robomath as rm
 import numpy.linalg as la
-import math
+from robodk.robolink import *
+from robodk import *
+import tools
+# Importing the UR5 pose conversion functions
+
+
 
 #---------------------------------------------------
 # Helper Functions
@@ -63,16 +68,55 @@ def X_rotation(theta_x):
 #---------------------------------------------------
 # Classes
 #---------------------------------------------------
-
 class Robot:
-    """
-    This class defines the reference frame for the robot which can be updated depending on the tool
-    """
-    def __init__(self):
+    def __init__(self, runmode):
         self.robotPose = HT(np.identity(3), np.zeros(3))
         self.tool = "none"
         self.coordinates = None
+        self.frame = np.identity(4)
+        
+        self.RDK = Robolink()
 
+        self.RDK.setRunMode(runmode)
+
+        self.UR5 = self.RDK.Item("UR5", ITEM_TYPE_ROBOT)
+        self.tls = tools.Tools(self.RDK)
+        
+    def get_robot_objects(self):
+        """Gets the robot objects from the RoboDK station tree"""
+        return self.RDK, self.UR5, self.tls
+        
+    def MoveJ(self, J, wait=True):
+        self.UR5.MoveJ(J, wait)
+        
+    def MoveL(self, mat, wait=True):
+        if isinstance(mat, rm.Mat):
+            roboDk_mat = mat
+        elif isinstance(mat, list):
+            roboDk_mat = rm.Mat(mat)
+        elif isinstance(mat, np.ndarray):
+            roboDk_mat = rm.Mat(mat.tolist())
+        else:
+            raise TypeError("mat must be of type rm.Mat, list, or np.ndarray")
+        self.UR5.MoveL(roboDk_mat, wait)
+
+    def MoveLFrame(self, mat, tool_transform=np.identity(4), wait=True):
+        pose = self.getCoordinates(Pose(self.frame, mat), tool_transform=tool_transform)
+        try:
+            self.MoveL(pose, wait)
+        except TargetReachError:
+            print("Target is out of reach")
+            print("Pose: ")
+            print(pose)
+        
+    def MoveTo(self, target_name, wait=True):
+        target = self.RDK.Item(target_name, ITEM_TYPE_TARGET)
+        self.UR5.MoveJ(target, wait)
+        
+    def run_program(self, name):
+        robot_program = self.RDK.Item(name, ITEM_TYPE_PROGRAM)
+        robot_program.RunCode()
+        
     def pose(self):
         """Returns the pose"""
         return self.robotPose 
@@ -82,44 +126,60 @@ class Robot:
         print(f"Current Robot Tool: {self.tool}" )
         print(f"Current Robot Relative Pose:")
         print(self.robotPose)
+        
+    def set_tool(self, tool: str):
+        self.attach_tool(tool)
+        
+    def set_frame(self, frame: np.ndarray):
+        """ Sets the frame HT"""
+        self.frame = frame
 
     def attach_tool(self, tool: str):
         """Attaches tool head to the robot class and updates the relative pose of the TCP"""
-        TCP_T_TOOL = HT(Z_rotation(-50), np.zeros(3))
+        self.TCP_T_TOOL = HT(Z_rotation(-50), np.zeros(3))
         self.tool = tool
 
         if (tool == "mazzer_tip"):
             TOOL_T_MAZZER_TIP = HT(np.identity(3), np.array([0,0,102.82]))
-            self.robotPose = TCP_T_TOOL @ TOOL_T_MAZZER_TIP
+            self.robotPose = self.TCP_T_TOOL @ TOOL_T_MAZZER_TIP
 
         elif (tool == "mazzer_dose_bar"):
             TOOL_T_MAZZER_DOSE_BAR = HT(np.identity(3), np.array([-50, 0, 67.06]))
-            self.robotPose = TCP_T_TOOL @ TOOL_T_MAZZER_DOSE_BAR
+            self.robotPose = self.TCP_T_TOOL @ TOOL_T_MAZZER_DOSE_BAR
 
         #rancilio tool adaptor
         elif (tool == "rancilio"):
             TOOL_T_RANCILIO = HT(np.identity(3), np.array([-32, 0, 28.07]))
-            self.robotPose = TCP_T_TOOL @ TOOL_T_RANCILIO
+            self.robotPose = self.TCP_T_TOOL @ TOOL_T_RANCILIO
+            
+        elif (tool == "rancilio_base"):
+            TOOL_T_RANCILIO_BASE = HT(np.identity(3), np.array([28.7, 0., 146.3]))
+            self.robotPose = self.TCP_T_TOOL @ TOOL_T_RANCILIO_BASE
 
         elif (tool == "cup_tool_open"):
             TOOL_T_CUP_OPEN = HT(np.identity(3), np.array([-104.5, 0, 186.62]))
-            self.robotPose = TCP_T_TOOL @ TOOL_T_CUP_OPEN
+            self.robotPose = self.TCP_T_TOOL @ TOOL_T_CUP_OPEN
 
         elif (tool == "cup_tool_shut"):
             TOOL_T_CUP_CLOSE = HT(np.identity(3), np.array([-53.5, 0, 186.62]))
-            self.robotPose = TCP_T_TOOL @ TOOL_T_CUP_CLOSE
-
-        
+            self.robotPose = self.TCP_T_TOOL @ TOOL_T_CUP_CLOSE
         elif (tool == "none"):
             self.robotPose = HT(np.identity(3), np.zeros(3))
         else:
-            print("Invalid Tool, Check Spelling")
+            raise ValueError("Invalid Tool, Check Spelling")
 
 
-    def getCoordinates(self, pose):
-        
+
+    def getCoordinates(self, pose, tool_transform=np.identity(4)):
+        robot_coordinates = pose.globalPose() @ la.inv(tool_transform) @ la.inv(self.robotPose)
+
+        return UR_2_Pose(Pose_2_UR(rm.Mat(robot_coordinates.tolist())))
+    
+    def getCoordinates2(self, pose):
+
         robot_coordinates = pose.globalPose() @ la.inv(self.robotPose)
-        return rm.Mat(robot_coordinates.tolist())
+
+        return UR_2_Pose(Pose_2_UR(robot_coordinates))
 
 # class Frame:
 #     """
