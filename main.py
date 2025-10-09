@@ -20,6 +20,7 @@ RANC_BASE_ANGLE = 1.7
 
 IP_MAZZER_3 = "192.168.22.3"
 COFFEE_GROUND_WEIGHT = 19.5 #g
+CUP_HEIGHT = 60 #mm
 
 
 # Defining all the Local Frames
@@ -52,6 +53,13 @@ UR_T_RANC = np.array([[ 4.99880957e-01, -8.66094122e-01,  8.33350603e-08, -4.120
                         [ 6.61744490e-24,  9.62194040e-08,  1.00000000e+00,  3.48000000e+02],
                         [ 0.,              0.,              0.,              1.        ]])
 
+
+UR_T_RS = np.array([
+    [-0.49669412,  0.86792566,  0.0,   -385.8],
+    [-0.86792566, -0.49669412, -0.0,   -330.2],
+    [-0.0,         0.0,         1.0,     41.7],
+    [ 0.0,         0.0,         0.0,      1.0]
+])
 
 UR_P_CDIS = points.get_point(1)
 UR_T_CDIS = transform([0, -90, 0], UR_P_CDIS)
@@ -367,8 +375,6 @@ def taskF():
     TaskF4.HTPoseLocal(translation=np.array([28, 0, 0]))
     UR5.MoveL(robot.getCoordinates2(TaskF4), blocking=True)
 
-
-
 # taskF()
 
 ##### Task G #####
@@ -474,9 +480,10 @@ def insertRancilloIntoPUQ():
 
 def insertRancilloIntoGroupHead():
     # transition joint moves
-    J = [-106.400000, -86.170000, -149.010000, -123.730000, -160.930000, -218.900000]
+    J = [-110.400000, -76.170000, -149.010000, -123.730000, 249.070000, -218.900000]
     robot.MoveJ(J)
-    J_2 = [-106.400000, -86.170000, -149.010000, -123.730000, -60.930000, -218.900000]
+    input("Press Enter to continue...")
+    J_2 = [-86.400000, -96.160000, -139.010000, -123.730000, 329.060000, -218.900000]
     robot.MoveJ(J_2)
     
     robot.set_tool("rancilio_base")
@@ -528,8 +535,6 @@ def dispenseCup():
     
     # J_rancillo = [-131.880000, -75.520000, -136.280000, -28.530000, 71.410000, 90.360000]
     
-    robot.MoveTo("Home_R")
-    
     robot.tls.mazzer_tool_attach_r_ati()
     sleep(SLEEP_TIME)
     
@@ -565,8 +570,6 @@ def dispenseCup():
     
     robot.tls.mazzer_tool_detach_r_ati()
     
-    robot.MoveTo("Home_R")
-    
 # dispenseCup()
     
 ##### Task N #####
@@ -586,6 +589,7 @@ def pickupCup():
     UR_T_CUP = transform(r_cup, CUP_DISP_P_CUP + np.array([21,0,0,0]), rstr="xyz")
     UR_T_CUP_UP = transform(r_cup, CUP_DISP_P_CUP + np.array([50,0,0,0]), rstr="xyz")
     UR_T_CUP_UP_HOVER = transform(r_cup, CUP_DISP_P_CUP + np.array([50,0,-100,0]), rstr="xyz")
+    UR_T_CUP_UP_HOVER_UP = transform(r_cup, CUP_DISP_P_CUP + np.array([100,0,-100,0]), rstr="xyz")
 
     robot.MoveLFrame(UR_T_CUP_HOVER) # hover
     robot.tls.cup_tool_open_ur5()
@@ -593,12 +597,37 @@ def pickupCup():
     robot.tls.cup_tool_shut_ur5()
     robot.MoveLFrame(UR_T_CUP_UP) # up
     robot.MoveLFrame(UR_T_CUP_UP_HOVER) # up and back
+    robot.MoveLFrame(UR_T_CUP_UP_HOVER_UP) # up and back more
     
-    robot.set_frame(UR_T)
+    robot.set_frame(UR_T_RS)
     
+    # print(UR_T_RS)
     
+    RS_P_CUP = points.get_point(41)
     
+    r_cup = [30, -90, 180]
+    
+    RS_T_CUP = transform(r_cup, RS_P_CUP + np.array([0, 0, CUP_HEIGHT + 15, 0]), rstr="xyz")
+    RS_T_CUP_PLACE = transform(r_cup, RS_P_CUP + np.array([0, 0, CUP_HEIGHT, 0]), rstr="xyz")
+    RS_T_CUP_LEAVE = transform(r_cup, RS_P_CUP + np.array([0, 0, CUP_HEIGHT - 6, 0]), rstr="xyz")
+    
+    print(UR_T_RS @ RS_T_CUP)
+    
+    # robot.MoveJ([-127.700000, -79.380000, -139.340000, -141.840000, -47.330000, -219.310000])
+    robot.MoveJ([-127.690000, -73.980000, -134.350000, -152.320000, -67.380000, -219.190000])
 
+    robot.MoveLFrame(RS_T_CUP)
+    
+    robot.MoveLFrame(RS_T_CUP_PLACE)
+    
+    robot.tls.cup_tool_open_ur5()
+    
+    robot.MoveLFrame(RS_T_CUP_LEAVE)
+    
+    tt = transform(np.zeros(3), np.array([0,0,100]))
+    robot.MoveLFrame(RS_T_CUP_LEAVE, tt)
+    robot.tls.cup_tool_shut_ur5()
+    
 ##### Task O #####
 
 ##### Task P #####
@@ -616,19 +645,19 @@ def pickupCup():
 ##### Task V #####
 
 
-# robot.run_program("Reset_Simulation_R")
+robot.run_program("Reset_Simulation_R")
 
-taskA()
-taskB()
-taskC()
-taskD()
-taskE()
-taskF()
-taskG()
-taskH()
-turnWDT()
+# taskA()
+# taskB()
+# taskC()
+# taskD()
+# taskE()
+# taskF()
+# taskG()
+# taskH()
+# turnWDT()
+robot.tls.rancilio_tool_attach_r_ati()
 taskJ()
-# robot.tls.rancilio_tool_attach_r_ati()
 insertRancilloIntoPUQ()
 insertRancilloIntoGroupHead()
 dispenseCup()

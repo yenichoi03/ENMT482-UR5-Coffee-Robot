@@ -87,6 +87,17 @@ def main():
     print("UR_T_RANC = ")
     print(UR_T_RANC)
     print("r = ", r)
+    
+    
+    UR_P_RS = get_point(12)
+    UR_P_RS_TOP_COVER = get_point(13)
+    RS_P_RS_TOP_COVER = get_point(40)
+    
+    UR_T_RS, r = find_transform(UR_P_RS, UR_P_RS_TOP_COVER, RS_P_RS_TOP_COVER, rstr="z")
+    print("UR_T_RS = ")
+    print(UR_T_RS)
+    print("r = ", r)
+    
 
 if __name__ == "__main__":
     main()

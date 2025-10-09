@@ -102,7 +102,13 @@ class Robot:
         self.UR5.MoveL(roboDk_mat, wait)
 
     def MoveLFrame(self, mat, tool_transform=np.identity(4), wait=True):
-        self.MoveL(self.getCoordinates(Pose(self.frame, mat), tool_transform=tool_transform), wait)
+        pose = self.getCoordinates(Pose(self.frame, mat), tool_transform=tool_transform)
+        try:
+            self.MoveL(pose, wait)
+        except TargetReachError:
+            print("Target is out of reach")
+            print("Pose: ")
+            print(pose)
         
     def MoveTo(self, target_name, wait=True):
         target = self.RDK.Item(target_name, ITEM_TYPE_TARGET)
@@ -168,7 +174,7 @@ class Robot:
     def getCoordinates(self, pose, tool_transform=np.identity(4)):
         robot_coordinates = pose.globalPose() @ la.inv(tool_transform) @ la.inv(self.robotPose)
 
-        return rm.Mat(robot_coordinates.tolist())
+        return UR_2_Pose(Pose_2_UR(rm.Mat(robot_coordinates.tolist())))
     
     def getCoordinates2(self, pose):
 
