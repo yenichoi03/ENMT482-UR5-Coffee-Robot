@@ -20,7 +20,7 @@ from modbus_scale_client import modbus_scale_client
 RANC_BASE_ANGLE = 1.7
 
 IP_MAZZER_3 = "192.168.22.3"
-COFFEE_GROUND_WEIGHT = 19.5 #g
+COFFEE_GROUND_WEIGHT = 40 #g
 CUP_HEIGHT = 60 #mm
 
 
@@ -199,7 +199,7 @@ def turnMazzerOn():
 def pullDoseBar():
 
     # KEEP COMMENTED OUT UNLESS SPOTCHECK
-    # tls.mazzer_tool_attach_l_ati()
+    tls.mazzer_tool_attach_l_ati()
 
     TaskD1 = [101.444992, -70.379942, 158.430375, -266.579645, -70.862726, -310.514475]
     TaskD2 = [114.136301, -50.841598, 107.451488, -235.299191, -83.437184, -310.117521]
@@ -250,7 +250,7 @@ def pullDoseBar():
 
         time.sleep(0.2)
         #lever point 4 
-        TaskD3.HTPoseLocal(translation=np.array([0,0,-25]))
+        TaskD3.HTPoseLocal(translation=np.array([-5,0,-30]))
         UR5.MoveL(robot.getCoordinates2(TaskD3), blocking = True)
 
         #check weight
@@ -262,7 +262,7 @@ def pullDoseBar():
 
         time.sleep(0.2)
         #lever point 5
-        TaskD3.HTPoseLocal(translation=np.array([0,0,-30]))
+        TaskD3.HTPoseLocal(translation=np.array([-10,0,-30]))
         UR5.MoveL(robot.getCoordinates2(TaskD3), blocking = True)
 
         #check weight
@@ -597,9 +597,9 @@ def pickupCup():
 if __name__ == "__main__":
     robot.run_program("Reset_Simulation_R")
 
-    rancilioToScale()
-    unlockMazScale()
-    turnMazzerOn()
+    # rancilioToScale()
+    # unlockMazScale()
+    # turnMazzerOn()
     pullDoseBar()
     # taskE()
     # taskF()
