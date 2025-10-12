@@ -284,7 +284,7 @@ def pullDoseBar():
 
 ##### Task E #####
 
-def taskE():
+def lockMazScale():
     
 
     TaskE1 = [91.891013, -100.368856, 112.670462, -12.301607, -27.498987, -37.820000]
@@ -310,13 +310,13 @@ def taskE():
 
 ##### Task F #####
 
-def taskF():
+def removeRancMaz():
 
-    tls.mazzer_tool_detach_l_ati()
+    # tls.mazzer_tool_detach_l_ati()
 
 
     # COMMENT OUT USUALLY
-    # tls.rancilio_tool_attach_l_ati()
+    tls.rancilio_tool_attach_l_ati()
     
     TaskF3 = Pose(UR_T_MZRSCL, points.HT(np.array([[0,0,1],[0,-1,0],[1,0,0]]).T, np.array([-11.9, -18.6, 10.5])))
     TaskF3.HTPoseLocal(translation=np.array([0,0,-30]))
@@ -340,11 +340,11 @@ def taskF():
 
 ##### Task G #####
 
-def taskG():
+def placeRancWDT():
 
     TaskG1 = [140.880000, -77.330000, 126.430000, -49.070000, 71.440000, -219.750000]
     TaskG2 = [142.734961, -83.484909, 133.072035, -54.924018, 53.259946, -216.549003]
-    TaskG3 = Pose(UR_T_WDT, points.HT(np.array([[0,0,1],[0,1,0],[-1,0,0]]).T, np.array([108,0,-42.3])))
+    TaskG3 = Pose(UR_T_WDT, points.HT(np.array([[0,0,1],[0,1,0],[-1,0,0]]).T, np.array([108,0,-48.5])))
     TaskG3.HTPoseLocal(rotation=Y_rotation(4))
     TaskG3.HTPoseLocal(translation=np.array([4,0,-6.5]))
 
@@ -357,7 +357,7 @@ def taskG():
     
 ##### Task H #####
 
-def taskH():
+def lockWDT():
 
     TaskH1 = Pose(UR_T_WDT, points.HT(np.array([[0,0,1],[0,1,0],[-1,0,0]]).T, np.array([108,0,-42.3])))
     TaskH1.HTPoseLocal(rotation=Y_rotation(4))
@@ -397,11 +397,11 @@ def turnWDT():
             
 ##### Task J #####
 
-def taskJ():
+def unlockWDT():
 
     TaskJ1 = [158.615976, -79.991641, 79.578291, -89.306287, -89.430864, -61.455180]
     TaskJ2 = [2.280000, -91.960000, -133.900000, -136.210000, 273.150000, -217.3500006]
-    TaskJ3 = Pose(UR_T_WDT, points.HT(np.array([[0,0,1],[0,1,0],[-1,0,0]]).T, np.array([108,0,-42.3])))
+    TaskJ3 = Pose(UR_T_WDT, points.HT(np.array([[0,0,1],[0,1,0],[-1,0,0]]).T, np.array([108,0,-48.5])))
     TaskJ3.HTPoseLocal(rotation=Y_rotation(4))
     TaskJ3.HTPoseLocal(translation=np.array([4,0,-6.5]))
     TaskJ3.HTPoseLocal(translation=np.array([0,0,-40]))
@@ -600,14 +600,14 @@ if __name__ == "__main__":
     # rancilioToScale()
     # unlockMazScale()
     # turnMazzerOn()
-    pullDoseBar()
-    # taskE()
-    # taskF()
-    # taskG()
-    # taskH()
-    # turnWDT()
+    # pullDoseBar()
+    # lockMazScale()
+    removeRancMaz()
+    placeRancWDT()
+    lockWDT()
+    turnWDT()
     # robot.tls.rancilio_tool_attach_r_ati()
-    # taskJ()
+    unlockWDT()
     # insertRancilloIntoPUQ()
     # insertRancilloIntoGroupHead()
     # dispenseCup()
