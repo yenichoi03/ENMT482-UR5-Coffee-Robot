@@ -22,6 +22,7 @@ RANC_BASE_ANGLE = 1.7
 IP_MAZZER_3 = "192.168.22.3"
 COFFEE_GROUND_WEIGHT = 40 #g
 CUP_HEIGHT = 60 #mm
+RANCILIO_GROUPHEAD_ANGLE = 12
 
 
 # Defining all the Local Frames
@@ -74,7 +75,7 @@ UR_T_CDIS = transform([0, -90, 0], UR_P_CDIS)
 #----------------------------------------
 # Defining the Robot Class
 #----------------------------------------
-robot = Robot(RUNMODE_SIMULATE)
+robot = Robot(RUNMODE_RUN_ROBOT)
 
 RDK, UR5, tls = robot.get_robot_objects()
 
@@ -434,7 +435,7 @@ def insertRancilloIntoPUQ():
     J_PUQ = [-26.408258, -86.174665, -149.019980, -123.736948, 199.07, -218.904732]
 
     PUQ_P_PUQ_CLAMP = points.get_point(34)
-    PUQ_T_PUQ_CLAMP = transform([-0, -90 + RANC_BASE_ANGLE, 0], PUQ_P_PUQ_CLAMP, rstr="xyz")
+    PUQ_T_PUQ_CLAMP = transform([-0, -90 + RANC_BASE_ANGLE, 0], PUQ_P_PUQ_CLAMP + np.array([-3, 0, 0, 0]), rstr="xyz")
     PUQ_T_PUQ_CLAMP_HOVER = transform([-0, -90 + RANC_BASE_ANGLE, 0], PUQ_P_PUQ_CLAMP + np.array([10,0,0,0]), rstr="xyz")
 
     robot.MoveJ(J_PUQ)
@@ -464,7 +465,7 @@ def insertRancilloIntoGroupHead():
     
     print(UR_T_RANC)
     
-    angles = np.linspace(-45, -15, num=15)
+    angles = np.linspace(-45, -RANCILIO_GROUPHEAD_ANGLE, num=15)
     # robot.MoveJ(J_RANC)
 
     RANC_T_GROUPHEAD_HOVER = transform([0, -90 + RANC_BASE_ANGLE, angles[0]], RANC_P_GROUPHEAD + np.array([0,0,-30,0]), rstr="xyz")
@@ -548,11 +549,11 @@ def pickupCup():
     
     r_cup = [0, 0, 0]
     
-    
     robot.MoveJ([-107.520000, -71.610000, -141.390000, -126.960000, -10.000000, -242.520000])
     
-    UR_T_CUP_HOVER = transform(r_cup, CUP_DISP_P_CUP + np.array([21, 0, -60, 0]), rstr="xyz")
-    UR_T_CUP = transform(r_cup, CUP_DISP_P_CUP + np.array([21,0,0,0]), rstr="xyz")
+    CUP_OFFSET = 31
+    UR_T_CUP_HOVER = transform(r_cup, CUP_DISP_P_CUP + np.array([CUP_OFFSET, 0, -60, 0]), rstr="xyz")
+    UR_T_CUP = transform(r_cup, CUP_DISP_P_CUP + np.array([CUP_OFFSET,0,0,0]), rstr="xyz")
     UR_T_CUP_UP = transform(r_cup, CUP_DISP_P_CUP + np.array([50,0,0,0]), rstr="xyz")
     UR_T_CUP_UP_HOVER = transform(r_cup, CUP_DISP_P_CUP + np.array([50,0,-100,0]), rstr="xyz")
     UR_T_CUP_UP_HOVER_UP = transform(r_cup, CUP_DISP_P_CUP + np.array([100,0,-100,0]), rstr="xyz")
@@ -574,8 +575,6 @@ def pickupCup():
     r_cup = [30, -90, 180]
     
     RS_T_CUP = transform(r_cup, RS_P_CUP + np.array([0, 0, CUP_HEIGHT + 15, 0]), rstr="xyz")
-    RS_T_CUP_PLACE = transform(r_cup, RS_P_CUP + np.array([0, 0, CUP_HEIGHT, 0]), rstr="xyz")
-    RS_T_CUP_LEAVE = transform(r_cup, RS_P_CUP + np.array([0, 0, CUP_HEIGHT - 6, 0]), rstr="xyz")
     
     print(UR_T_RS @ RS_T_CUP)
     
@@ -584,16 +583,55 @@ def pickupCup():
 
     robot.MoveLFrame(RS_T_CUP)
     
-    robot.MoveLFrame(RS_T_CUP_PLACE)
-    
     robot.tls.cup_tool_open_ur5()
-    
-    robot.MoveLFrame(RS_T_CUP_LEAVE)
+   
     
     tt = transform(np.zeros(3), np.array([0,0,100]))
-    robot.MoveLFrame(RS_T_CUP_LEAVE, tt)
+    robot.MoveLFrame(RS_T_CUP, tt)
     robot.tls.cup_tool_shut_ur5()
     
+    robot.MoveJ([-107.520000, -71.610000, -141.390000, -126.960000, -10.000000, -242.520000])
+    
+    robot.tls.cup_tool_attach_r_ati()
+    
+def removeRancilioTool():
+    # transition joint moves
+    J = [-110.400000, -76.170000, -149.010000, -123.730000, 249.070000, -218.900000]
+    robot.MoveJ(J)
+    input("Press Enter to continue...")
+    J_2 = [-86.400000, -96.160000, -139.010000, -123.730000, 329.060000, -218.900000]
+    robot.MoveJ(J_2)
+    
+    robot.set_tool("rancilio_base")
+    robot.set_frame(UR_T_RANC)
+    
+    # J_RANC = [-131.550000, -75.490000, -142.920000, -139.920000, -98.940000, 140.440000]
+    
+    RANC_P_GROUPHEAD = points.get_point(38)
+    
+    print(UR_T_RANC)
+    
+    angles = np.linspace(-RANCILIO_GROUPHEAD_ANGLE, -45, num=15)
+    # robot.MoveJ(J_RANC)
+
+    RANC_T_GROUPHEAD_HOVER = transform([0, -90 + RANC_BASE_ANGLE, angles[0]], RANC_P_GROUPHEAD + np.array([0,0,-30,0]), rstr="xyz")
+    robot.MoveLFrame(RANC_T_GROUPHEAD_HOVER)
+    
+    RANC_T_GROUPHEAD_HOVER_FINAL = transform([0, -90 + RANC_BASE_ANGLE, angles[-1]], RANC_P_GROUPHEAD, rstr="xyz")
+    
+    for angle in angles:
+        RANC_T_GROUPHEAD_ROTATED = transform([0, -90 + RANC_BASE_ANGLE, angle], RANC_P_GROUPHEAD, rstr="xyz")
+        robot.MoveLFrame(RANC_T_GROUPHEAD_ROTATED)
+        
+    robot.tls.student_tool_detach()
+    
+    tool_transform = transform(np.zeros(3), np.array([0, 0, 100]))
+    robot.MoveLFrame(RANC_T_GROUPHEAD_HOVER_FINAL, tool_transform=tool_transform)
+    # robot.MoveJ(J_RANC)
+
+
+
+
 if __name__ == "__main__":
     robot.run_program("Reset_Simulation_R")
 
