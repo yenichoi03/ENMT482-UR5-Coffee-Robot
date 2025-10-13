@@ -5,7 +5,6 @@ from time import sleep
 from robodk.robolink import *
 import robodk.robomath as rm
 from modbus_scale_client import modbus_scale_client
-
 import tools
 import points as pt
 import frames as fr
@@ -147,8 +146,9 @@ def taskR(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):
 
     J_pt = [-74.197400, -63.314405, -129.524892, -104.971428, 22.248671, -132.909724]
     J_pt_2 = [-158.432910, -58.335301, -130.324943, -170.713769, -128.529875, 140.830660]
-    J_pt_3 = [-236.474578, -60.655689, -155.929671, -143.797531, -146.043122, 140.690648]
-    J_pt_4 = [-116.260000, -47.110000, -135.230000, -176.800000, -141.720000, 143.28]
+    J_pt_3 = [-205.721418, -63.334072, -155.154467, -141.941346, -115.278439, 140.960286]
+    J_pt_4 = [-229.853278, -48.129226, -141.414054, -170.709563, -139.639195, 140.921038]
+    J_pt_5 = [-127.470000, -74.240000, -141.480000, -144.280000, -141.720000, 143.280000]
     J_pt_zone = [-198.212656, -59.051435, -143.662733, -157.039215, -107.954827, 140.531521]
 
     UR_T_RS = pt.HT(np.array([[c, -s, 0], [s,  c, 0], [0,  0, 1]]), np.array([[dx, dy, dz]]).T)
@@ -191,8 +191,9 @@ def taskR(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):
     UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_PLACE)), blocking=True)
     tls.cup_tool_open_ur5()
     UR5.MoveJ(J_pt_3, blocking=True)
-    tls.cup_tool_shut_ur5()
     UR5.MoveJ(J_pt_4, blocking=True)
+    tls.cup_tool_shut_ur5()
+    UR5.MoveJ(J_pt_5, blocking=True)
     tls.cup_tool_detach_r_ati()
     UR5.MoveJ(RDK.Item("Home_R", ITEM_TYPE_TARGET), True)
     
@@ -260,7 +261,6 @@ if __name__ == "__main__":
     taskO()
     taskP()
     taskQ()
-
     # TODO: Task S (getting the rancilio tool out of the group head)
     taskT()
     taskU()

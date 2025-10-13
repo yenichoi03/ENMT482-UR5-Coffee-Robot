@@ -22,7 +22,7 @@ RANC_BASE_ANGLE = 1.7
 IP_MAZZER_3 = "192.168.22.3"
 COFFEE_GROUND_WEIGHT = 19.5 #g
 CUP_HEIGHT = 60 #mm
-RANCILIO_GROUPHEAD_ANGLE = 12
+RANCILIO_GROUPHEAD_ANGLE = 15
 
 
 # Defining all the Local Frames
@@ -658,7 +658,7 @@ def removeRancilioTool():
 
 
 if __name__ == "__main__":
-    robot.run_program("Reset_Simulation_R")
+    # robot.run_program("Reset_Simulation_R")
 
     rancilioToScale()
     unlockMazScale()
