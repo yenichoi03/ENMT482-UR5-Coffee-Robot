@@ -20,7 +20,7 @@ from modbus_scale_client import modbus_scale_client
 RANC_BASE_ANGLE = 1.7
 
 IP_MAZZER_3 = "192.168.22.3"
-COFFEE_GROUND_WEIGHT = 40 #g
+COFFEE_GROUND_WEIGHT = 19.5 #g
 CUP_HEIGHT = 60 #mm
 
 
@@ -312,11 +312,11 @@ def lockMazScale():
 
 def removeRancMaz():
 
-    # tls.mazzer_tool_detach_l_ati()
+    tls.mazzer_tool_detach_l_ati()
 
 
-    # COMMENT OUT USUALLY
-    tls.rancilio_tool_attach_l_ati()
+    # # COMMENT OUT USUALLY
+    # tls.rancilio_tool_attach_l_ati()
     
     TaskF3 = Pose(UR_T_MZRSCL, points.HT(np.array([[0,0,1],[0,-1,0],[1,0,0]]).T, np.array([-11.9, -18.6, 10.5])))
     TaskF3.HTPoseLocal(translation=np.array([0,0,-30]))
@@ -344,7 +344,7 @@ def placeRancWDT():
 
     TaskG1 = [140.880000, -77.330000, 126.430000, -49.070000, 71.440000, -219.750000]
     TaskG2 = [142.734961, -83.484909, 133.072035, -54.924018, 53.259946, -216.549003]
-    TaskG3 = Pose(UR_T_WDT, points.HT(np.array([[0,0,1],[0,1,0],[-1,0,0]]).T, np.array([108,0,-48.5])))
+    TaskG3 = Pose(UR_T_WDT, points.HT(np.array([[0,0,1],[0,1,0],[-1,0,0]]).T, np.array([108,0,-46.5])))
     TaskG3.HTPoseLocal(rotation=Y_rotation(4))
     TaskG3.HTPoseLocal(translation=np.array([4,0,-6.5]))
 
@@ -401,7 +401,7 @@ def unlockWDT():
 
     TaskJ1 = [158.615976, -79.991641, 79.578291, -89.306287, -89.430864, -61.455180]
     TaskJ2 = [2.280000, -91.960000, -133.900000, -136.210000, 273.150000, -217.3500006]
-    TaskJ3 = Pose(UR_T_WDT, points.HT(np.array([[0,0,1],[0,1,0],[-1,0,0]]).T, np.array([108,0,-48.5])))
+    TaskJ3 = Pose(UR_T_WDT, points.HT(np.array([[0,0,1],[0,1,0],[-1,0,0]]).T, np.array([108,0,-46.5])))
     TaskJ3.HTPoseLocal(rotation=Y_rotation(4))
     TaskJ3.HTPoseLocal(translation=np.array([4,0,-6.5]))
     TaskJ3.HTPoseLocal(translation=np.array([0,0,-40]))
@@ -597,32 +597,32 @@ def pickupCup():
 if __name__ == "__main__":
     robot.run_program("Reset_Simulation_R")
 
-    # rancilioToScale()
-    # unlockMazScale()
-    # turnMazzerOn()
-    # pullDoseBar()
-    # lockMazScale()
+    rancilioToScale()
+    unlockMazScale()
+    turnMazzerOn()
+    pullDoseBar()
+    lockMazScale()
     removeRancMaz()
     placeRancWDT()
     lockWDT()
     turnWDT()
     # robot.tls.rancilio_tool_attach_r_ati()
     unlockWDT()
-    # insertRancilloIntoPUQ()
-    # insertRancilloIntoGroupHead()
-    # dispenseCup()
-    # pickupCup()
+    insertRancilloIntoPUQ()
+    insertRancilloIntoGroupHead()
+    dispenseCup()
+    pickupCup()
 
     # Yeni's Tasks
-    # yc.taskO()
-    # yc.taskP()
-    # yc.taskQ()
+    yc.taskO()
+    yc.taskP()
+    yc.taskQ()
 
     # # TODO: Task S (getting the rancilio tool out of the group head)
-    # yc.taskT()
-    # yc.taskU()
-    # yc.taskV()
-    # yc.taskR() # Robot may go out of bounds. Need to verify this with a TA
+    yc.taskT()
+    yc.taskU()
+    yc.taskV()
+    yc.taskR() # Robot may go out of bounds. Need to verify this with a TA
 
 
 
