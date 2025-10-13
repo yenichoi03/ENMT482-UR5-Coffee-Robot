@@ -200,7 +200,7 @@ def turnMazzerOn():
 def pullDoseBar():
 
     # KEEP COMMENTED OUT UNLESS SPOTCHECK
-    tls.mazzer_tool_attach_l_ati()
+    # tls.mazzer_tool_attach_l_ati()
 
     TaskD1 = [101.444992, -70.379942, 158.430375, -266.579645, -70.862726, -310.514475]
     TaskD2 = [114.136301, -50.841598, 107.451488, -235.299191, -83.437184, -310.117521]
