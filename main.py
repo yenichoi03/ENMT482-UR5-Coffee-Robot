@@ -75,7 +75,7 @@ UR_T_CDIS = transform([0, -90, 0], UR_P_CDIS)
 #----------------------------------------
 # Defining the Robot Class
 #----------------------------------------
-robot = Robot(RUNMODE_RUN_ROBOT)
+robot = Robot(RUNMODE_SIMULATE)
 
 RDK, UR5, tls = robot.get_robot_objects()
 
@@ -452,7 +452,6 @@ def insertRancilloIntoGroupHead():
     # transition joint moves
     J = [-110.400000, -76.170000, -149.010000, -123.730000, 249.070000, -218.900000]
     robot.MoveJ(J)
-    input("Press Enter to continue...")
     J_2 = [-86.400000, -96.160000, -139.010000, -123.730000, 329.060000, -218.900000]
     robot.MoveJ(J_2)
     
@@ -577,28 +576,38 @@ def pickupCup():
     RS_T_CUP = transform(r_cup, RS_P_CUP + np.array([0, 0, CUP_HEIGHT + 15, 0]), rstr="xyz")
     
     print(UR_T_RS @ RS_T_CUP)
-    
-    # robot.MoveJ([-127.700000, -79.380000, -139.340000, -141.840000, -47.330000, -219.310000])
-    robot.MoveJ([-127.690000, -73.980000, -134.350000, -152.320000, -67.380000, -219.190000])
 
+    robot.MoveJ([-136.730000, -75.680000, -133.040000, -154.500000, -79.980000, -222.560000])
+    
     robot.MoveLFrame(RS_T_CUP)
     
     robot.tls.cup_tool_open_ur5()
-   
     
     tt = transform(np.zeros(3), np.array([0,0,100]))
     robot.MoveLFrame(RS_T_CUP, tt)
     robot.tls.cup_tool_shut_ur5()
     
-    robot.MoveJ([-107.520000, -71.610000, -141.390000, -126.960000, -10.000000, -242.520000])
+    r_cup_leave = [30, -90, 180]
+    RS_T_CUP_LEAVE = transform(r_cup_leave, RS_P_CUP + np.array([0, 0, CUP_HEIGHT - 30, 0]), rstr="xyz")
     
-    robot.tls.cup_tool_attach_r_ati()
+    tt = transform(np.zeros(3), np.array([0,0,100]))
+    robot.MoveLFrame(RS_T_CUP_LEAVE, tt)
+    
+    r_cup_leave2 = [0, -90, 180]
+    RS_T_CUP_LEAVE = transform(r_cup_leave2, RS_P_CUP + np.array([0, 0, CUP_HEIGHT - 30, 0]), rstr="xyz")
+    tt_leave2 = transform(np.zeros(3), np.array([0,0,200]))
+    robot.MoveLFrame(RS_T_CUP_LEAVE, tt_leave2)
+    
+    robot.MoveJ([-148.400000, -76.090000, -145.400000, -137.060000, -38.410000, -219.560000])
+    
+    robot.MoveJ([-148.400000, -66.090000, -105.400000, -137.060000, 91.590000, -219.560000])
+    robot.tls.cup_tool_detach_r_ati()
+    
     
 def removeRancilioTool():
     # transition joint moves
     J = [-110.400000, -76.170000, -149.010000, -123.730000, 249.070000, -218.900000]
     robot.MoveJ(J)
-    input("Press Enter to continue...")
     J_2 = [-86.400000, -96.160000, -139.010000, -123.730000, 329.060000, -218.900000]
     robot.MoveJ(J_2)
     
@@ -614,19 +623,35 @@ def removeRancilioTool():
     angles = np.linspace(-RANCILIO_GROUPHEAD_ANGLE, -45, num=15)
     # robot.MoveJ(J_RANC)
 
-    RANC_T_GROUPHEAD_HOVER = transform([0, -90 + RANC_BASE_ANGLE, angles[0]], RANC_P_GROUPHEAD + np.array([0,0,-30,0]), rstr="xyz")
-    robot.MoveLFrame(RANC_T_GROUPHEAD_HOVER)
+    RANC_T_GROUPHEAD_HOVER = transform([0, -90 + RANC_BASE_ANGLE, angles[0]], RANC_P_GROUPHEAD + np.array([0,0,0,0]), rstr="xyz")
+    tool_transform = transform(np.zeros(3), np.array([0, 0, 100]))
+    robot.MoveLFrame(RANC_T_GROUPHEAD_HOVER, tool_transform=tool_transform)
     
-    RANC_T_GROUPHEAD_HOVER_FINAL = transform([0, -90 + RANC_BASE_ANGLE, angles[-1]], RANC_P_GROUPHEAD, rstr="xyz")
+    RANC_T_GROUPHEAD_ROTATED = transform([0, -90 + RANC_BASE_ANGLE, angles[0]], RANC_P_GROUPHEAD, rstr="xyz")
+    robot.MoveLFrame(RANC_T_GROUPHEAD_ROTATED)
+    
+    robot.tls.student_tool_attach()
     
     for angle in angles:
         RANC_T_GROUPHEAD_ROTATED = transform([0, -90 + RANC_BASE_ANGLE, angle], RANC_P_GROUPHEAD, rstr="xyz")
         robot.MoveLFrame(RANC_T_GROUPHEAD_ROTATED)
         
-    robot.tls.student_tool_detach()
-    
+    RANC_T_GROUPHEAD_HOVER_FINAL = transform([0, -90 + RANC_BASE_ANGLE, angles[-1]], RANC_P_GROUPHEAD + np.array([0, 0, -30, 0]), rstr="xyz")
+    robot.MoveLFrame(RANC_T_GROUPHEAD_HOVER_FINAL)
     tool_transform = transform(np.zeros(3), np.array([0, 0, 100]))
     robot.MoveLFrame(RANC_T_GROUPHEAD_HOVER_FINAL, tool_transform=tool_transform)
+    
+    RANC_T_GROUPHEAD_LEAVE = transform([0, -90 + RANC_BASE_ANGLE, angles[0]], RANC_P_GROUPHEAD + np.array([0, 0, -30, 0]), rstr="xyz")
+    tool_transform = transform(np.zeros(3), np.array([0, 0, 200]))
+    robot.MoveLFrame(RANC_T_GROUPHEAD_LEAVE, tool_transform=tool_transform)
+    
+    # robot.MoveJ([-111.580000, -71.650000, -111.650000, -124.920000, 290.810000, -220.280000])
+    
+    # robot.MoveJ([-111.580000, -71.650000, -111.640000, -124.910000, 290.810000, -40.000000])
+    
+    robot.MoveJ([-101.580000, -91.650000, -121.640000, -124.910000, 260.810000, -219])
+    robot.MoveJ([-101.580000, -91.650000, -121.640000, -124.910000, 260.810000, -40])
+    
     # robot.MoveJ(J_RANC)
 
 
@@ -655,8 +680,7 @@ if __name__ == "__main__":
     yc.taskO()
     yc.taskP()
     yc.taskQ()
-
-    # # TODO: Task S (getting the rancilio tool out of the group head)
+    removeRancilioTool()
     yc.taskT()
     yc.taskU()
     yc.taskV()
