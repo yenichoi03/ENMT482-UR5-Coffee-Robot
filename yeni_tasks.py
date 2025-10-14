@@ -25,11 +25,7 @@ tls = tools.Tools(RDK)
 # robot_program.RunCode()
 # robot_program.WaitFinished()
 
-def hotWaterScale():
-    client = modbus_scale_client.ModbusScaleClient(host = IP_MAZZER_3)
-    if client.server_exists() == False:
-        RDK.ShowMessage("No scale detected, output will be simulated.")
-
+def hotWaterScale(client):
     scale_weight = 0
     while (1): 
         scale_weight = client.read()
@@ -78,7 +74,12 @@ def taskO(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):
 
 def taskP(dx=-412, dy=-478.8, dz=348, s=0.868, c=0.497):
     """Use the Mazzer tool to operate the Rancilio hot water switch until the scale reports 32±0.1g of water has been dispensed in the cup."""
-    
+    client = modbus_scale_client.ModbusScaleClient(host = IP_MAZZER_3)
+    if client.server_exists() == False:
+        RDK.ShowMessage("No scale detected, output will be simulated.")
+        
+    client.tare()
+
     J_pt = [-123.655045, -69.421193, -128.109122, -73.060485, 98.452829, -233.732016]
     J_pt_2 = [-115.950000, -68.640000, -141.480000, -147.080000, -85.930000, 57.480000]
     J_pt_3 = [-132.313727, -69.790692, -126.970473, -163.431778, -102.363454, 80.461160]
@@ -102,7 +103,7 @@ def taskP(dx=-412, dy=-478.8, dz=348, s=0.868, c=0.497):
     UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOVER)), blocking=True)
     UR5.MoveL(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_PUSH)), blocking=True)
     UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOVER)), blocking=True)
-    hotWaterScale()
+    hotWaterScale(client)
     UR5.MoveL(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_CLOSE)), blocking=True)
     UR5.MoveJ(J_pt_3, blocking=True)
     

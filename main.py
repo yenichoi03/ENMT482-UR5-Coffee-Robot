@@ -212,6 +212,8 @@ def pullDoseBar():
     client = modbus_scale_client.ModbusScaleClient(host = IP_MAZZER_3)
     if client.server_exists() == False:
         RDK.ShowMessage("No scale detected, output will be simulated.")
+        
+    client.tare()
 
     scale_weight = 0
     while (1):
@@ -282,6 +284,8 @@ def pullDoseBar():
     TaskD3.HTPoseLocal(translation=np.array([30,0,0]))
     UR5.MoveL(robot.getCoordinates2(TaskD3), blocking = True)
     UR5.MoveJ(TaskD1)
+    
+    client.tare()
 
 ##### Task E #####
 
