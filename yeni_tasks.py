@@ -5,7 +5,6 @@ from time import sleep
 from robodk.robolink import *
 import robodk.robomath as rm
 from modbus_scale_client import modbus_scale_client
-
 import tools
 import points as pt
 import frames as fr
@@ -26,11 +25,7 @@ tls = tools.Tools(RDK)
 # robot_program.RunCode()
 # robot_program.WaitFinished()
 
-def hotWaterScale():
-    client = modbus_scale_client.ModbusScaleClient(host = IP_MAZZER_3)
-    if client.server_exists() == False:
-        RDK.ShowMessage("No scale detected, output will be simulated.")
-
+def hotWaterScale(client):
     scale_weight = 0
     while (1): 
         scale_weight = client.read()
@@ -79,7 +74,12 @@ def taskO(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):
 
 def taskP(dx=-412, dy=-478.8, dz=348, s=0.868, c=0.497):
     """Use the Mazzer tool to operate the Rancilio hot water switch until the scale reports 32±0.1g of water has been dispensed in the cup."""
-    
+    client = modbus_scale_client.ModbusScaleClient(host = IP_MAZZER_3)
+    if client.server_exists() == False:
+        RDK.ShowMessage("No scale detected, output will be simulated.")
+        
+    client.tare()
+
     J_pt = [-123.655045, -69.421193, -128.109122, -73.060485, 98.452829, -233.732016]
     J_pt_2 = [-115.950000, -68.640000, -141.480000, -147.080000, -85.930000, 57.480000]
     J_pt_3 = [-132.313727, -69.790692, -126.970473, -163.431778, -102.363454, 80.461160]
@@ -103,7 +103,7 @@ def taskP(dx=-412, dy=-478.8, dz=348, s=0.868, c=0.497):
     UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOVER)), blocking=True)
     UR5.MoveL(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_PUSH)), blocking=True)
     UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOVER)), blocking=True)
-    hotWaterScale()
+    hotWaterScale(client)
     UR5.MoveL(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_CLOSE)), blocking=True)
     UR5.MoveJ(J_pt_3, blocking=True)
     
@@ -147,8 +147,9 @@ def taskR(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):
 
     J_pt = [-74.197400, -63.314405, -129.524892, -104.971428, 22.248671, -132.909724]
     J_pt_2 = [-158.432910, -58.335301, -130.324943, -170.713769, -128.529875, 140.830660]
-    J_pt_3 = [-236.474578, -60.655689, -155.929671, -143.797531, -146.043122, 140.690648]
-    J_pt_4 = [-116.260000, -47.110000, -135.230000, -176.800000, -141.720000, 143.28]
+    J_pt_3 = [-205.721418, -63.334072, -155.154467, -141.941346, -115.278439, 140.960286]
+    J_pt_4 = [-229.853278, -48.129226, -141.414054, -170.709563, -139.639195, 140.921038]
+    J_pt_5 = [-127.470000, -74.240000, -141.480000, -144.280000, -141.720000, 143.280000]
     J_pt_zone = [-198.212656, -59.051435, -143.662733, -157.039215, -107.954827, 140.531521]
 
     UR_T_RS = pt.HT(np.array([[c, -s, 0], [s,  c, 0], [0,  0, 1]]), np.array([[dx, dy, dz]]).T)
@@ -191,8 +192,9 @@ def taskR(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):
     UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_PLACE)), blocking=True)
     tls.cup_tool_open_ur5()
     UR5.MoveJ(J_pt_3, blocking=True)
-    tls.cup_tool_shut_ur5()
     UR5.MoveJ(J_pt_4, blocking=True)
+    tls.cup_tool_shut_ur5()
+    UR5.MoveJ(J_pt_5, blocking=True)
     tls.cup_tool_detach_r_ati()
     UR5.MoveJ(RDK.Item("Home_R", ITEM_TYPE_TARGET), True)
     
@@ -215,8 +217,6 @@ def taskT(dx=-150.80, dy=-542.10, dz=179):
     UR_T_TCP_HOLD = rm.Mat((UR_T_TC @ TC_T_PRESS @ la.inv(RT_T_BRUSH) @ la.inv(TCP_T_RT)).tolist())
     
     # Perform task T
-    tls.rancilio_tool_attach_r_ati()
-    UR5.MoveJ(J_pt, blocking=True)
     UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOVER)), blocking=True)
     UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOLD)), blocking=True)
     time.sleep(5)
@@ -225,8 +225,8 @@ def taskT(dx=-150.80, dy=-542.10, dz=179):
 
 def taskU(dx=-150.80, dy=-542.10, dz=179):
     """Position the Rancilio tool over the Rancilio Tool Cleaner fixture bristle brush, and actuate for 5s.""" 
-    J_pt = [-98.071097, -94.463748, -140.430370, 54.884207, 97.587863, -219.780057]
-    J_pt_2 = [-91.050000, -60.230000, -99.460000, -110.460000, 90.300000, -198.150000]
+    # J_pt = [-98.071097, -94.463748, -140.430370, 54.884207, 97.587863, -219.780057]
+    # J_pt_2 = [-91.050000, -60.230000, -99.460000, -110.460000, 90.300000, -198.150000]
 
     UR_T_TC = pt.HT(np.identity(3), np.array([[dx, dy, dz]]).T)
     TCP_T_RT = pt.HT(fr.Z_rotation(-50), np.zeros((3,1)))
@@ -241,13 +241,13 @@ def taskU(dx=-150.80, dy=-542.10, dz=179):
     UR_T_TCP_HOLD = rm.Mat((UR_T_TC @ TC_T_PRESS @ la.inv(RT_T_BRUSH) @ la.inv(TCP_T_RT)).tolist())
  
     # Perform task U
-    UR5.MoveJ(J_pt, blocking=True)
+    # UR5.MoveJ(J_pt, blocking=True)
     UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOVER)), blocking=True)
     UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOLD)), blocking=True)
     time.sleep(5)
     UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOVER)), blocking=True)
-    UR5.MoveJ(J_pt, blocking=True)
-    UR5.MoveJ(J_pt_2, blocking=True)
+    # UR5.MoveJ(J_pt, blocking=True)
+    # UR5.MoveJ(J_pt_2, blocking=True)
 
 
 def taskV():
@@ -262,7 +262,6 @@ if __name__ == "__main__":
     taskO()
     taskP()
     taskQ()
-
     # TODO: Task S (getting the rancilio tool out of the group head)
     taskT()
     taskU()

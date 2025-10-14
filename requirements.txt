@@ -2,3 +2,5 @@ robodk
 pandas
 openpyxl
 modbus-scale-client
+scipy
+pandas
