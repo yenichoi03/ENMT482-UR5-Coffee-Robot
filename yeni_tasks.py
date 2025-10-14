@@ -248,6 +248,8 @@ def taskU(dx=-150.80, dy=-542.10, dz=179):
     UR5.MoveJ(rm.UR_2_Pose(rm.Pose_2_UR(UR_T_TCP_HOVER)), blocking=True)
     # UR5.MoveJ(J_pt, blocking=True)
     # UR5.MoveJ(J_pt_2, blocking=True)
+    
+    UR5.MoveJ([-88.180296, -58.628549, -141.572796, -159.730663, 272.056602, -39.514554], blocking=True) # Move to a better position for detaching the tool
 
 
 def taskV():
