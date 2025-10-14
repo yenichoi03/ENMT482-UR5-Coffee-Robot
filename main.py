@@ -345,8 +345,8 @@ def placeRancWDT():
 
     TaskG1 = [140.880000, -77.330000, 126.430000, -49.070000, 71.440000, -219.750000]
     TaskG2 = [142.734961, -83.484909, 133.072035, -54.924018, 53.259946, -216.549003]
-    TaskG3 = Pose(UR_T_WDT, points.HT(np.array([[0,0,1],[0,1,0],[-1,0,0]]).T, np.array([108,0,-46.5])))
-    TaskG3.HTPoseLocal(rotation=Y_rotation(4))
+    TaskG3 = Pose(UR_T_WDT, points.HT(np.array([[0,0,1],[0,1,0],[-1,0,0]]).T, np.array([108,0,-42.3])))
+    TaskG3.HTPoseLocal(rotation=Y_rotation(1.6))
     TaskG3.HTPoseLocal(translation=np.array([4,0,-6.5]))
 
     robot.attach_tool("rancilio")
@@ -361,9 +361,9 @@ def placeRancWDT():
 def lockWDT():
 
     TaskH1 = Pose(UR_T_WDT, points.HT(np.array([[0,0,1],[0,1,0],[-1,0,0]]).T, np.array([108,0,-42.3])))
-    TaskH1.HTPoseLocal(rotation=Y_rotation(4))
+    TaskH1.HTPoseLocal(rotation=Y_rotation(1.6))
     TaskH1.HTPoseLocal(translation=np.array([4,0,-6.5]))
-    TaskH1.HTPoseLocal(translation=np.array([0,0,-30]))
+    TaskH1.HTPoseLocal(translation=np.array([0,0,-60]))
 
     TaskH2 = [2.133484, -74.917273, -92.554855, -188.442647, 272.072664, -219.659144]
 
@@ -402,8 +402,8 @@ def unlockWDT():
 
     TaskJ1 = [158.615976, -79.991641, 79.578291, -89.306287, -89.430864, -61.455180]
     TaskJ2 = [2.280000, -91.960000, -133.900000, -136.210000, 273.150000, -217.3500006]
-    TaskJ3 = Pose(UR_T_WDT, points.HT(np.array([[0,0,1],[0,1,0],[-1,0,0]]).T, np.array([108,0,-46.5])))
-    TaskJ3.HTPoseLocal(rotation=Y_rotation(4))
+    TaskJ3 = Pose(UR_T_WDT, points.HT(np.array([[0,0,1],[0,1,0],[-1,0,0]]).T, np.array([108,0,-42.3])))
+    TaskJ3.HTPoseLocal(rotation=Y_rotation(1.6))
     TaskJ3.HTPoseLocal(translation=np.array([4,0,-6.5]))
     TaskJ3.HTPoseLocal(translation=np.array([0,0,-40]))
 
