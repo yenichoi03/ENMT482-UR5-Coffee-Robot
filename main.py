@@ -24,7 +24,6 @@ COFFEE_GROUND_WEIGHT = 19.5 #g
 CUP_HEIGHT = 60 #mm
 RANCILIO_GROUPHEAD_ANGLE = 15
 
-
 # Defining all the Local Frames
 
 # Mazzer Transform in UR Coordinates
@@ -285,7 +284,6 @@ def pullDoseBar():
     UR5.MoveL(robot.getCoordinates2(TaskD3), blocking = True)
     UR5.MoveJ(TaskD1)
     
-    client.tare()
 
 ##### Task E #####
 

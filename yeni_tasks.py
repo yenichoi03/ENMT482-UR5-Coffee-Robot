@@ -9,10 +9,10 @@ import tools
 import points as pt
 import frames as fr
 
-IP_MAZZER_3 = "192.168.22.3"
 WATER_SCALE = 28 # This shouldbe 32g, bt giving this some tolerance
 RANCILIO_DEPTH = 21   # mm 
 TC_ACTUATE_DEPTH = 3    # mm
+IP_RANCILIO_3 = "192.168.22.4"
 
 
 # Setup Robot  
@@ -74,7 +74,7 @@ def taskO(dx=-385.8, dy=-330.2, dz=41.7, s=-0.868, c=-0.497):
 
 def taskP(dx=-412, dy=-478.8, dz=348, s=0.868, c=0.497):
     """Use the Mazzer tool to operate the Rancilio hot water switch until the scale reports 32±0.1g of water has been dispensed in the cup."""
-    client = modbus_scale_client.ModbusScaleClient(host = IP_MAZZER_3)
+    client = modbus_scale_client.ModbusScaleClient(host = IP_RANCILIO_3)
     if client.server_exists() == False:
         RDK.ShowMessage("No scale detected, output will be simulated.")
         
