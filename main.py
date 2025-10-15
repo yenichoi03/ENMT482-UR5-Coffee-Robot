@@ -446,6 +446,8 @@ def insertRancilloIntoPUQ():
     PUQ_P_PUQ_CLAMP = points.get_point(34)
     PUQ_T_PUQ_CLAMP = transform([-0, -90 + RANC_BASE_ANGLE, 0], PUQ_P_PUQ_CLAMP + np.array([-3, 0, 0, 0]), rstr="xyz")
     PUQ_T_PUQ_CLAMP_HOVER = transform([-0, -90 + RANC_BASE_ANGLE, 0], PUQ_P_PUQ_CLAMP + np.array([10,0,0,0]), rstr="xyz")
+    
+    robot.tls.wdt_shut()
 
     robot.MoveJ(J_PUQ)
     robot.MoveLFrame(PUQ_T_PUQ_CLAMP_HOVER)
