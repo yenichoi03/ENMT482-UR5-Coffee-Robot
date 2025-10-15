@@ -24,7 +24,6 @@ COFFEE_GROUND_WEIGHT = 19.5 #g
 CUP_HEIGHT = 60 #mm
 RANCILIO_GROUPHEAD_ANGLE = 15
 
-
 # Defining all the Local Frames
 
 # Mazzer Transform in UR Coordinates
@@ -285,7 +284,6 @@ def pullDoseBar():
     UR5.MoveL(robot.getCoordinates2(TaskD3), blocking = True)
     UR5.MoveJ(TaskD1)
     
-    client.tare()
 
 ##### Task E #####
 
@@ -639,12 +637,12 @@ def removeRancilioTool():
         RANC_T_GROUPHEAD_ROTATED = transform([0, -90 + RANC_BASE_ANGLE, angle], RANC_P_GROUPHEAD, rstr="xyz")
         robot.MoveLFrame(RANC_T_GROUPHEAD_ROTATED)
         
-    RANC_T_GROUPHEAD_HOVER_FINAL = transform([0, -90 + RANC_BASE_ANGLE, angles[-1]], RANC_P_GROUPHEAD + np.array([0, 0, -30, 0]), rstr="xyz")
+    RANC_T_GROUPHEAD_HOVER_FINAL = transform([0, -90 + RANC_BASE_ANGLE, angles[-1]], RANC_P_GROUPHEAD + np.array([0, 0, -25, 0]), rstr="xyz")
     robot.MoveLFrame(RANC_T_GROUPHEAD_HOVER_FINAL)
     tool_transform = transform(np.zeros(3), np.array([0, 0, 100]))
     robot.MoveLFrame(RANC_T_GROUPHEAD_HOVER_FINAL, tool_transform=tool_transform)
     
-    RANC_T_GROUPHEAD_LEAVE = transform([0, -90 + RANC_BASE_ANGLE, angles[0]], RANC_P_GROUPHEAD + np.array([0, 0, -30, 0]), rstr="xyz")
+    RANC_T_GROUPHEAD_LEAVE = transform([0, -90 + RANC_BASE_ANGLE, angles[0]], RANC_P_GROUPHEAD + np.array([0, 0, -25, 0]), rstr="xyz")
     tool_transform = transform(np.zeros(3), np.array([0, 0, 200]))
     robot.MoveLFrame(RANC_T_GROUPHEAD_LEAVE, tool_transform=tool_transform)
     
@@ -663,31 +661,31 @@ def removeRancilioTool():
 if __name__ == "__main__":
     # robot.run_program("Reset_Simulation_R")
 
-    rancilioToScale()
-    unlockMazScale()
-    turnMazzerOn()
-    pullDoseBar()
-    lockMazScale()
-    removeRancMaz()
-    placeRancWDT()
-    lockWDT()
-    turnWDT()
-    # robot.tls.rancilio_tool_attach_r_ati()
-    unlockWDT()
-    insertRancilloIntoPUQ()
-    insertRancilloIntoGroupHead()
-    dispenseCup()
-    pickupCup()
+    # rancilioToScale()
+    # unlockMazScale()
+    # turnMazzerOn()
+    # pullDoseBar()
+    # lockMazScale()
+    # removeRancMaz()
+    # placeRancWDT()
+    # lockWDT()
+    # turnWDT()
+    # unlockWDT()
+    # insertRancilloIntoPUQ()
+    # insertRancilloIntoGroupHead()
+    # dispenseCup()
+    # pickupCup()
 
     # Yeni's Tasks
-    yc.taskO()
-    yc.taskP()
-    yc.taskQ()
+    # yc.taskO()
+    # yc.taskP()
+    # yc.taskQ()
+    robot.tls.rancilio_tool_attach_l_ati()
     removeRancilioTool()
     yc.taskT()
     yc.taskU()
-    yc.taskV()
-    yc.taskR() # Robot may go out of bounds. Need to verify this with a TA
+    # yc.taskV()
+    # yc.taskR() # Robot may go out of bounds. Need to verify this with a TA
 
 
 
