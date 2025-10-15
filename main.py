@@ -672,31 +672,28 @@ def removeRancilioTool():
 if __name__ == "__main__":
     # robot.run_program("Reset_Simulation_R")
 
-    # rancilioToScale()
-    # unlockMazScale()
-    # turnMazzerOn()
-    # pullDoseBar()
-    # lockMazScale()
+    rancilioToScale()
+    unlockMazScale()
+    turnMazzerOn()
+    pullDoseBar()
+    lockMazScale()
     removeRancMaz()
     placeRancWDT()
-    # lockWDT()
-    # turnWDT()
-    # unlockWDT()
-    # insertRancilloIntoPUQ()
-    # insertRancilloIntoGroupHead()
-    # dispenseCup()
-    # pickupCup()
-
-    # Yeni's Tasks
-    # yc.taskO()
-    # yc.taskP()
-    # yc.taskQ()
-    # robot.tls.rancilio_tool_attach_l_ati()
-    # removeRancilioTool()
-    # yc.taskT()
-    # yc.taskU()
-    # yc.taskV()
-    # yc.taskR() # Robot may go out of bounds. Need to verify this with a TA
+    lockWDT()
+    turnWDT()
+    unlockWDT()
+    insertRancilloIntoPUQ()
+    insertRancilloIntoGroupHead()
+    dispenseCup()
+    pickupCup()
+    yc.taskO()
+    yc.taskP()
+    yc.taskQ()
+    removeRancilioTool()
+    yc.taskT()
+    yc.taskU()
+    yc.taskV()
+    yc.taskR() # Robot may go out of bounds. Need to verify this with a TA
 
 
 
