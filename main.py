@@ -331,7 +331,6 @@ def removeRancMaz():
 
     TaskF1 = [149.946987, -98.579907, 128.048888, -29.199352, 119.936276, -219.935088]
     TaskF2 = [149.774620, -85.566114, 137.023133, -51.266059, 119.913678, -220.092291]
-    TaskF5 = []
     UR5.MoveJ(TaskF1)
     UR5.MoveJ(TaskF2)
     UR5.MoveL(robot.getCoordinates2(TaskF3), blocking=True)
@@ -351,7 +350,7 @@ def placeRancWDT():
     TaskG2 = [142.734961, -83.484909, 133.072035, -54.924018, 53.259946, -216.549003]
     TaskG3 = Pose(UR_T_WDT, points.HT(np.array([[0,0,1],[0,1,0],[-1,0,0]]).T, np.array([108,0,-42.3])))
     TaskG3.HTPoseLocal(rotation=Y_rotation(1.6))
-    TaskG3.HTPoseLocal(translation=np.array([4,0,-6.5]))
+    TaskG3.HTPoseLocal(translation=np.array([4.5,0,-8.5]))
 
     robot.attach_tool("rancilio")
     tls.wdt_open()
@@ -366,7 +365,7 @@ def lockWDT():
 
     TaskH1 = Pose(UR_T_WDT, points.HT(np.array([[0,0,1],[0,1,0],[-1,0,0]]).T, np.array([108,0,-42.3])))
     TaskH1.HTPoseLocal(rotation=Y_rotation(1.6))
-    TaskH1.HTPoseLocal(translation=np.array([4,0,-6.5]))
+    TaskH1.HTPoseLocal(translation=np.array([4.5,0,-8.5]))
     TaskH1.HTPoseLocal(translation=np.array([0,0,-60]))
 
     TaskH2 = [2.133484, -74.917273, -92.554855, -188.442647, 272.072664, -219.659144]
@@ -408,7 +407,7 @@ def unlockWDT():
     TaskJ2 = [2.280000, -91.960000, -133.900000, -136.210000, 273.150000, -217.3500006]
     TaskJ3 = Pose(UR_T_WDT, points.HT(np.array([[0,0,1],[0,1,0],[-1,0,0]]).T, np.array([108,0,-42.3])))
     TaskJ3.HTPoseLocal(rotation=Y_rotation(1.6))
-    TaskJ3.HTPoseLocal(translation=np.array([4,0,-6.5]))
+    TaskJ3.HTPoseLocal(translation=np.array([4.5,0,-8.5]))
     TaskJ3.HTPoseLocal(translation=np.array([0,0,-40]))
 
     robot.attach_tool("rancilio")
