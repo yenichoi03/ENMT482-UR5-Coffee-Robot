@@ -315,11 +315,11 @@ def lockMazScale():
 
 def removeRancMaz():
 
-    # tls.mazzer_tool_detach_l_ati()
+    tls.mazzer_tool_detach_l_ati()
 
 
     # # COMMENT OUT USUALLY
-    tls.rancilio_tool_attach_l_ati()
+    # tls.rancilio_tool_attach_l_ati()
     
     TaskF3 = Pose(UR_T_MZRSCL, points.HT(np.array([[0,0,1],[0,-1,0],[1,0,0]]).T, np.array([-11.9, -18.6, 10.5])))
     TaskF3.HTPoseLocal(translation=np.array([0,0,-30]))
