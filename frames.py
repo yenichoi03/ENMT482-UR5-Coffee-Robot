@@ -149,12 +149,17 @@ class Robot:
 
         #rancilio tool adaptor
         elif (tool == "rancilio"):
-            TOOL_T_RANCILIO = HT(np.identity(3), np.array([-32, 0, 28.07]))
+            TOOL_T_RANCILIO = HT(np.identity(3), np.array([-32., 0, 28.07]))
             self.robotPose = self.TCP_T_TOOL @ TOOL_T_RANCILIO
             
         elif (tool == "rancilio_base"):
             TOOL_T_RANCILIO_BASE = HT(np.identity(3), np.array([28.7, 0., 146.3]))
             self.robotPose = self.TCP_T_TOOL @ TOOL_T_RANCILIO_BASE
+
+        elif (tool == "rancilio_2"):
+            TOOL_T_RANCILIO_2 = HT(np.identity(3), np.array([-32., 0, 28.07]))
+            TOOL_T_RANCILIO_ROTATION = HT(Y_rotation(-1.7), np.zeros(3))
+            self.robotPose = self.TCP_T_TOOL  @ TOOL_T_RANCILIO_ROTATION @ TOOL_T_RANCILIO_2
 
         elif (tool == "cup_tool_open"):
             TOOL_T_CUP_OPEN = HT(np.identity(3), np.array([-104.5, 0, 186.62]))
@@ -165,6 +170,7 @@ class Robot:
             self.robotPose = self.TCP_T_TOOL @ TOOL_T_CUP_CLOSE
         elif (tool == "none"):
             self.robotPose = HT(np.identity(3), np.zeros(3))
+
         else:
             raise ValueError("Invalid Tool, Check Spelling")
 

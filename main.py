@@ -179,7 +179,7 @@ def turnMazzerOn():
     TaskC2.HTPoseLocal(translation=np.array([0,0,-14]))
     UR5.MoveL(robot.getCoordinates2(TaskC2), blocking=True)
     #WAIT
-    time.sleep(5)
+    time.sleep(15)
     #PUSH OFF BUTTON
     UR5.MoveL(robot.getCoordinates2(TaskC3), blocking=True)
     TaskC3.HTPoseLocal(translation=np.array([2,3,10]))
@@ -315,11 +315,11 @@ def lockMazScale():
 
 def removeRancMaz():
 
-    tls.mazzer_tool_detach_l_ati()
+    # tls.mazzer_tool_detach_l_ati()
 
 
     # # COMMENT OUT USUALLY
-    # tls.rancilio_tool_attach_l_ati()
+    tls.rancilio_tool_attach_l_ati()
     
     TaskF3 = Pose(UR_T_MZRSCL, points.HT(np.array([[0,0,1],[0,-1,0],[1,0,0]]).T, np.array([-11.9, -18.6, 10.5])))
     TaskF3.HTPoseLocal(translation=np.array([0,0,-30]))
@@ -347,8 +347,8 @@ def placeRancWDT():
     TaskG1 = [140.880000, -77.330000, 126.430000, -49.070000, 71.440000, -219.750000]
     TaskG2 = [142.734961, -83.484909, 133.072035, -54.924018, 53.259946, -216.549003]
     TaskG3 = Pose(UR_T_WDT, points.HT(np.array([[0,0,1],[0,1,0],[-1,0,0]]).T, np.array([108,0,-42.3])))
-    TaskG3.HTPoseLocal(rotation=Y_rotation(1.6))
-    TaskG3.HTPoseLocal(translation=np.array([4.5,0,-8.5]))
+    TaskG3.HTPoseLocal(rotation=Y_rotation(1.7))
+    TaskG3.HTPoseLocal(translation=np.array([5.5,0,-8.5]))
 
     robot.attach_tool("rancilio")
     tls.wdt_open()
@@ -362,14 +362,16 @@ def placeRancWDT():
 def lockWDT():
 
     TaskH1 = Pose(UR_T_WDT, points.HT(np.array([[0,0,1],[0,1,0],[-1,0,0]]).T, np.array([108,0,-42.3])))
-    TaskH1.HTPoseLocal(rotation=Y_rotation(1.6))
-    TaskH1.HTPoseLocal(translation=np.array([4.5,0,-8.5]))
+    TaskH1.HTPoseLocal(rotation=Y_rotation(1.7))
+    TaskH1.HTPoseLocal(translation=np.array([5.5,0,-8.5]))
     TaskH1.HTPoseLocal(translation=np.array([0,0,-60]))
 
     TaskH2 = [2.133484, -74.917273, -92.554855, -188.442647, 272.072664, -219.659144]
 
     robot.attach_tool("rancilio")
+    time.sleep(1)
     tls.wdt_shut()
+    time.sleep(1)
     tls.student_tool_detach()
     time.sleep(1)
     UR5.MoveL(robot.getCoordinates2(TaskH1))
@@ -404,8 +406,8 @@ def unlockWDT():
     TaskJ1 = [158.615976, -79.991641, 79.578291, -89.306287, -89.430864, -61.455180]
     TaskJ2 = [2.280000, -91.960000, -133.900000, -136.210000, 273.150000, -217.3500006]
     TaskJ3 = Pose(UR_T_WDT, points.HT(np.array([[0,0,1],[0,1,0],[-1,0,0]]).T, np.array([108,0,-42.3])))
-    TaskJ3.HTPoseLocal(rotation=Y_rotation(1.6))
-    TaskJ3.HTPoseLocal(translation=np.array([4.5,0,-8.5]))
+    TaskJ3.HTPoseLocal(rotation=Y_rotation(1.7))
+    TaskJ3.HTPoseLocal(translation=np.array([5.5,0,-8.5]))
     TaskJ3.HTPoseLocal(translation=np.array([0,0,-40]))
 
     robot.attach_tool("rancilio")
@@ -666,8 +668,8 @@ if __name__ == "__main__":
     # turnMazzerOn()
     # pullDoseBar()
     # lockMazScale()
-    # removeRancMaz()
-    # placeRancWDT()
+    removeRancMaz()
+    placeRancWDT()
     # lockWDT()
     # turnWDT()
     # unlockWDT()
@@ -680,10 +682,10 @@ if __name__ == "__main__":
     # yc.taskO()
     # yc.taskP()
     # yc.taskQ()
-    robot.tls.rancilio_tool_attach_l_ati()
-    removeRancilioTool()
-    yc.taskT()
-    yc.taskU()
+    # robot.tls.rancilio_tool_attach_l_ati()
+    # removeRancilioTool()
+    # yc.taskT()
+    # yc.taskU()
     # yc.taskV()
     # yc.taskR() # Robot may go out of bounds. Need to verify this with a TA
 
