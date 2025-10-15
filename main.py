@@ -405,6 +405,7 @@ def turnWDT():
         for T in WDT_T_WDT_ROTATIONS:
             robot.MoveL(robot.getCoordinates(Pose(UR_T_WDT, T)))
             
+    robot.MoveL(robot.getCoordinates(Pose(UR_T_WDT, get_wdt_transform(0))))
 ##### Task J #####
 
 def unlockWDT():
