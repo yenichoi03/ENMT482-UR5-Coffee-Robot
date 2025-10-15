@@ -386,13 +386,19 @@ def turnWDT():
     robot.attach_tool("mazzer_tip")
     WDT_P_WDT_ROTOR = points.get_point(46)
     
-    rotations = np.linspace(0, 360, num=10)
+    start_angle = 20.5
+    rotations = np.linspace(start_angle, 360 + start_angle, num=10)
+    
+    def get_wdt_transform(angle):
+        WDT_P_WDT_ROTATION = transform([angle], np.zeros(4), rstr="z") @ WDT_P_WDT_ROTOR
+        return transform([0,-180,0], WDT_P_WDT_ROTATION, rstr="xyz")
+        
+    robot.MoveL(robot.getCoordinates(Pose(UR_T_WDT, get_wdt_transform(0))))
     
     # get transforms around circle by rotating around z axis
     WDT_T_WDT_ROTATIONS = []
     for angle in rotations:
-        WDT_P_WDT_ROTATION = transform([angle], np.zeros(4), rstr="z") @ WDT_P_WDT_ROTOR
-        WDT_T_WDT_ROTATIONS.append(transform([0,-180,0], WDT_P_WDT_ROTATION, rstr="xyz"))
+        WDT_T_WDT_ROTATIONS.append(get_wdt_transform(angle))
     
     # rotate 5 times
     for i in range(5):
