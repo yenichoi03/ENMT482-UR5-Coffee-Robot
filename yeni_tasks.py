@@ -210,7 +210,7 @@ def taskT(dx=-150.80, dy=-542.10, dz=179):
 
     TC_R_BRUSH = np.array([[0,1,0],[0,0,-1],[-1,0,0]])
     TC_T_HOVER = pt.HT(TC_R_BRUSH, np.array([[-45,-51.20, 15.20]]).T)
-    TC_T_PRESS = pt.HT(TC_R_BRUSH, np.array([[-45,-51.20, 8.2 - RANCILIO_DEPTH - TC_ACTUATE_DEPTH]]).T)
+    TC_T_PRESS = pt.HT(TC_R_BRUSH, np.array([[-45,-51.20, 8.2 - RANCILIO_DEPTH - TC_ACTUATE_DEPTH - 2]]).T)
 
     # Homogeneous Transforms
     UR_T_TCP_HOVER = rm.Mat((UR_T_TC @ TC_T_HOVER @ la.inv(RT_T_BRUSH) @ la.inv(TCP_T_RT)).tolist())
